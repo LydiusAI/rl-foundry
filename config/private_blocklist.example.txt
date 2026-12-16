@@ -1,0 +1,8 @@
+# Copy this file to `config/private_blocklist.local.txt` (gitignored).
+# Add one case-insensitive forbidden string per line (client names, internal project codenames,
+# proprietary API domains, NDA terms). Both `foundry validate` and the Antigravity PreToolUse
+# hook scan edits and repo files against `private_blocklist.local.txt` to prevent accidental leaks.
+#
+# Example:
+# acme-internal-client
+# secret-project-codename

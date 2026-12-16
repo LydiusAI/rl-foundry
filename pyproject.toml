@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rl-foundry"
+version = "0.2.0"
+description = "Open-source studio framework for deterministic RL environments, anti-contamination benchmarks, and efficiency-focused agent post-training."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+rl-foundry = "rl_foundry.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["packages"]
+include = ["rl_foundry*"]

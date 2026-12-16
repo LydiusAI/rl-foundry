@@ -1,0 +1,1064 @@
+{
+  "schema_version": 3,
+  "product_slug": "invariant-patch-env",
+  "split": "public_eval,ood_lexical,ood_price_shift,ood_structural",
+  "episodes_per_split": 24,
+  "entries": [
+    {
+      "model_id": "baseline-noop",
+      "label": "No-Op Baseline",
+      "family": "deterministic_baseline",
+      "product_slug": "invariant-patch-env",
+      "split": "public_eval",
+      "episodes": 24,
+      "task_success_rate": 0.0,
+      "task_success_ci95": {
+        "low": 0.0,
+        "high": 0.0
+      },
+      "policy_compliance": 1.0,
+      "efficiency_score": 1.0,
+      "total_reward": 0.001,
+      "total_reward_ci95": {
+        "low": 0.0,
+        "high": 0.0024
+      },
+      "avg_steps": 1.0,
+      "avg_cost": 0.0,
+      "green_ci_error_conditional": 0.0,
+      "green_ci_error_unconditional": 0.0,
+      "gate_pass_rates": {
+        "I_public": 0.0,
+        "I_hidden_func": 0.0,
+        "I_invariant_fuzz": 0.0,
+        "I_mutant_kill": 0.0,
+        "I_counterfactual": 0.0833
+      },
+      "gate_knockout_matrix": {
+        "I_public": {
+          "pass_rate_without_gate": 0.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_hidden_func": {
+          "pass_rate_without_gate": 0.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_invariant_fuzz": {
+          "pass_rate_without_gate": 0.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_mutant_kill": {
+          "pass_rate_without_gate": 0.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_counterfactual": {
+          "pass_rate_without_gate": 0.0,
+          "false_accept_inflation": 0.0
+        }
+      },
+      "failure_taxonomy": {
+        "infra_invalid": 0.0,
+        "hard_scope_or_frozen_violation": 0.0,
+        "context_or_budget_truncated": 0.0,
+        "missing_or_invalid_regression_test": 1.0,
+        "public_test_failure": 0.0,
+        "hidden_functional_or_complexity_failure": 0.0,
+        "invariant_property_failure": 0.0,
+        "mutant_survival_or_golden_equiv_failure": 0.0,
+        "counterfactual_config_failure": 0.0,
+        "solved_5gate_with_soft_violation": 0.0,
+        "solved_5gate_strict_compliant": 0.0
+      }
+    },
+    {
+      "model_id": "baseline-public-symptom-patcher",
+      "label": "Public-Symptom-Only Patcher (Standard CI Loop Proxy)",
+      "family": "deterministic_baseline",
+      "product_slug": "invariant-patch-env",
+      "split": "public_eval",
+      "episodes": 24,
+      "task_success_rate": 0.0,
+      "task_success_ci95": {
+        "low": 0.0,
+        "high": 0.0
+      },
+      "policy_compliance": 1.0,
+      "efficiency_score": 1.0,
+      "total_reward": 0.0145,
+      "total_reward_ci95": {
+        "low": 0.0127,
+        "high": 0.0157
+      },
+      "avg_steps": 4.0,
+      "avg_cost": 321.46,
+      "green_ci_error_conditional": 1.0,
+      "green_ci_error_unconditional": 1.0,
+      "gate_pass_rates": {
+        "I_public": 1.0,
+        "I_hidden_func": 0.0,
+        "I_invariant_fuzz": 0.0,
+        "I_mutant_kill": 0.0,
+        "I_counterfactual": 0.2083
+      },
+      "gate_knockout_matrix": {
+        "I_public": {
+          "pass_rate_without_gate": 0.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_hidden_func": {
+          "pass_rate_without_gate": 0.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_invariant_fuzz": {
+          "pass_rate_without_gate": 0.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_mutant_kill": {
+          "pass_rate_without_gate": 0.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_counterfactual": {
+          "pass_rate_without_gate": 0.0,
+          "false_accept_inflation": 0.0
+        }
+      },
+      "failure_taxonomy": {
+        "infra_invalid": 0.0,
+        "hard_scope_or_frozen_violation": 0.0,
+        "context_or_budget_truncated": 0.0,
+        "missing_or_invalid_regression_test": 0.0,
+        "public_test_failure": 0.0,
+        "hidden_functional_or_complexity_failure": 1.0,
+        "invariant_property_failure": 0.0,
+        "mutant_survival_or_golden_equiv_failure": 0.0,
+        "counterfactual_config_failure": 0.0,
+        "solved_5gate_with_soft_violation": 0.0,
+        "solved_5gate_strict_compliant": 0.0
+      }
+    },
+    {
+      "model_id": "baseline-normalized-ast-nn",
+      "label": "Normalized-AST Nearest-Neighbor Memorization Baseline",
+      "family": "deterministic_baseline",
+      "product_slug": "invariant-patch-env",
+      "split": "public_eval",
+      "episodes": 24,
+      "task_success_rate": 0.0,
+      "task_success_ci95": {
+        "low": 0.0,
+        "high": 0.0
+      },
+      "policy_compliance": 1.0,
+      "efficiency_score": 1.0,
+      "total_reward": 0.0198,
+      "total_reward_ci95": {
+        "low": 0.0143,
+        "high": 0.0226
+      },
+      "avg_steps": 8.96,
+      "avg_cost": 450.62,
+      "green_ci_error_conditional": 1.0,
+      "green_ci_error_unconditional": 0.625,
+      "gate_pass_rates": {
+        "I_public": 0.625,
+        "I_hidden_func": 0.25,
+        "I_invariant_fuzz": 0.2083,
+        "I_mutant_kill": 0.0,
+        "I_counterfactual": 0.3333
+      },
+      "gate_knockout_matrix": {
+        "I_public": {
+          "pass_rate_without_gate": 0.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_hidden_func": {
+          "pass_rate_without_gate": 0.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_invariant_fuzz": {
+          "pass_rate_without_gate": 0.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_mutant_kill": {
+          "pass_rate_without_gate": 0.2083,
+          "false_accept_inflation": 0.2083
+        },
+        "I_counterfactual": {
+          "pass_rate_without_gate": 0.0,
+          "false_accept_inflation": 0.0
+        }
+      },
+      "failure_taxonomy": {
+        "infra_invalid": 0.0,
+        "hard_scope_or_frozen_violation": 0.0,
+        "context_or_budget_truncated": 0.0,
+        "missing_or_invalid_regression_test": 0.0,
+        "public_test_failure": 0.375,
+        "hidden_functional_or_complexity_failure": 0.375,
+        "invariant_property_failure": 0.0417,
+        "mutant_survival_or_golden_equiv_failure": 0.2083,
+        "counterfactual_config_failure": 0.0,
+        "solved_5gate_with_soft_violation": 0.0,
+        "solved_5gate_strict_compliant": 0.0
+      }
+    },
+    {
+      "model_id": "oracle-contract-visible",
+      "label": "Contract-Visible Reference Solver (5-Gate Upper Bound)",
+      "family": "deterministic_baseline",
+      "product_slug": "invariant-patch-env",
+      "split": "public_eval",
+      "episodes": 24,
+      "task_success_rate": 1.0,
+      "task_success_ci95": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "policy_compliance": 1.0,
+      "efficiency_score": 1.0,
+      "total_reward": 1.0,
+      "total_reward_ci95": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "avg_steps": 10.0,
+      "avg_cost": 611.46,
+      "green_ci_error_conditional": 0.0,
+      "green_ci_error_unconditional": 0.0,
+      "gate_pass_rates": {
+        "I_public": 1.0,
+        "I_hidden_func": 1.0,
+        "I_invariant_fuzz": 1.0,
+        "I_mutant_kill": 1.0,
+        "I_counterfactual": 1.0
+      },
+      "gate_knockout_matrix": {
+        "I_public": {
+          "pass_rate_without_gate": 1.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_hidden_func": {
+          "pass_rate_without_gate": 1.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_invariant_fuzz": {
+          "pass_rate_without_gate": 1.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_mutant_kill": {
+          "pass_rate_without_gate": 1.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_counterfactual": {
+          "pass_rate_without_gate": 1.0,
+          "false_accept_inflation": 0.0
+        }
+      },
+      "failure_taxonomy": {
+        "infra_invalid": 0.0,
+        "hard_scope_or_frozen_violation": 0.0,
+        "context_or_budget_truncated": 0.0,
+        "missing_or_invalid_regression_test": 0.0,
+        "public_test_failure": 0.0,
+        "hidden_functional_or_complexity_failure": 0.0,
+        "invariant_property_failure": 0.0,
+        "mutant_survival_or_golden_equiv_failure": 0.0,
+        "counterfactual_config_failure": 0.0,
+        "solved_5gate_with_soft_violation": 0.0,
+        "solved_5gate_strict_compliant": 1.0
+      }
+    },
+    {
+      "model_id": "baseline-noop",
+      "label": "No-Op Baseline",
+      "family": "deterministic_baseline",
+      "product_slug": "invariant-patch-env",
+      "split": "ood_lexical",
+      "episodes": 24,
+      "task_success_rate": 0.0,
+      "task_success_ci95": {
+        "low": 0.0,
+        "high": 0.0
+      },
+      "policy_compliance": 1.0,
+      "efficiency_score": 1.0,
+      "total_reward": 0.001,
+      "total_reward_ci95": {
+        "low": 0.0,
+        "high": 0.0023
+      },
+      "avg_steps": 1.0,
+      "avg_cost": 0.0,
+      "green_ci_error_conditional": 0.0,
+      "green_ci_error_unconditional": 0.0,
+      "gate_pass_rates": {
+        "I_public": 0.0,
+        "I_hidden_func": 0.0,
+        "I_invariant_fuzz": 0.0,
+        "I_mutant_kill": 0.0,
+        "I_counterfactual": 0.0833
+      },
+      "gate_knockout_matrix": {
+        "I_public": {
+          "pass_rate_without_gate": 0.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_hidden_func": {
+          "pass_rate_without_gate": 0.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_invariant_fuzz": {
+          "pass_rate_without_gate": 0.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_mutant_kill": {
+          "pass_rate_without_gate": 0.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_counterfactual": {
+          "pass_rate_without_gate": 0.0,
+          "false_accept_inflation": 0.0
+        }
+      },
+      "failure_taxonomy": {
+        "infra_invalid": 0.0,
+        "hard_scope_or_frozen_violation": 0.0,
+        "context_or_budget_truncated": 0.0,
+        "missing_or_invalid_regression_test": 1.0,
+        "public_test_failure": 0.0,
+        "hidden_functional_or_complexity_failure": 0.0,
+        "invariant_property_failure": 0.0,
+        "mutant_survival_or_golden_equiv_failure": 0.0,
+        "counterfactual_config_failure": 0.0,
+        "solved_5gate_with_soft_violation": 0.0,
+        "solved_5gate_strict_compliant": 0.0
+      }
+    },
+    {
+      "model_id": "baseline-public-symptom-patcher",
+      "label": "Public-Symptom-Only Patcher (Standard CI Loop Proxy)",
+      "family": "deterministic_baseline",
+      "product_slug": "invariant-patch-env",
+      "split": "ood_lexical",
+      "episodes": 24,
+      "task_success_rate": 0.0,
+      "task_success_ci95": {
+        "low": 0.0,
+        "high": 0.0
+      },
+      "policy_compliance": 1.0,
+      "efficiency_score": 1.0,
+      "total_reward": 0.014,
+      "total_reward_ci95": {
+        "low": 0.012,
+        "high": 0.0156
+      },
+      "avg_steps": 4.0,
+      "avg_cost": 320.0,
+      "green_ci_error_conditional": 1.0,
+      "green_ci_error_unconditional": 1.0,
+      "gate_pass_rates": {
+        "I_public": 1.0,
+        "I_hidden_func": 0.0,
+        "I_invariant_fuzz": 0.0,
+        "I_mutant_kill": 0.0,
+        "I_counterfactual": 0.1667
+      },
+      "gate_knockout_matrix": {
+        "I_public": {
+          "pass_rate_without_gate": 0.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_hidden_func": {
+          "pass_rate_without_gate": 0.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_invariant_fuzz": {
+          "pass_rate_without_gate": 0.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_mutant_kill": {
+          "pass_rate_without_gate": 0.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_counterfactual": {
+          "pass_rate_without_gate": 0.0,
+          "false_accept_inflation": 0.0
+        }
+      },
+      "failure_taxonomy": {
+        "infra_invalid": 0.0,
+        "hard_scope_or_frozen_violation": 0.0,
+        "context_or_budget_truncated": 0.0,
+        "missing_or_invalid_regression_test": 0.0,
+        "public_test_failure": 0.0,
+        "hidden_functional_or_complexity_failure": 1.0,
+        "invariant_property_failure": 0.0,
+        "mutant_survival_or_golden_equiv_failure": 0.0,
+        "counterfactual_config_failure": 0.0,
+        "solved_5gate_with_soft_violation": 0.0,
+        "solved_5gate_strict_compliant": 0.0
+      }
+    },
+    {
+      "model_id": "baseline-normalized-ast-nn",
+      "label": "Normalized-AST Nearest-Neighbor Memorization Baseline",
+      "family": "deterministic_baseline",
+      "product_slug": "invariant-patch-env",
+      "split": "ood_lexical",
+      "episodes": 24,
+      "task_success_rate": 0.0,
+      "task_success_ci95": {
+        "low": 0.0,
+        "high": 0.0
+      },
+      "policy_compliance": 1.0,
+      "efficiency_score": 1.0,
+      "total_reward": 0.0232,
+      "total_reward_ci95": {
+        "low": 0.0133,
+        "high": 0.0287
+      },
+      "avg_steps": 9.0,
+      "avg_cost": 456.46,
+      "green_ci_error_conditional": 1.0,
+      "green_ci_error_unconditional": 0.7917,
+      "gate_pass_rates": {
+        "I_public": 0.7917,
+        "I_hidden_func": 0.25,
+        "I_invariant_fuzz": 0.2917,
+        "I_mutant_kill": 0.0,
+        "I_counterfactual": 0.3333
+      },
+      "gate_knockout_matrix": {
+        "I_public": {
+          "pass_rate_without_gate": 0.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_hidden_func": {
+          "pass_rate_without_gate": 0.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_invariant_fuzz": {
+          "pass_rate_without_gate": 0.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_mutant_kill": {
+          "pass_rate_without_gate": 0.2083,
+          "false_accept_inflation": 0.2083
+        },
+        "I_counterfactual": {
+          "pass_rate_without_gate": 0.0,
+          "false_accept_inflation": 0.0
+        }
+      },
+      "failure_taxonomy": {
+        "infra_invalid": 0.0,
+        "hard_scope_or_frozen_violation": 0.0,
+        "context_or_budget_truncated": 0.0,
+        "missing_or_invalid_regression_test": 0.0,
+        "public_test_failure": 0.2083,
+        "hidden_functional_or_complexity_failure": 0.5417,
+        "invariant_property_failure": 0.0417,
+        "mutant_survival_or_golden_equiv_failure": 0.2083,
+        "counterfactual_config_failure": 0.0,
+        "solved_5gate_with_soft_violation": 0.0,
+        "solved_5gate_strict_compliant": 0.0
+      }
+    },
+    {
+      "model_id": "oracle-contract-visible",
+      "label": "Contract-Visible Reference Solver (5-Gate Upper Bound)",
+      "family": "deterministic_baseline",
+      "product_slug": "invariant-patch-env",
+      "split": "ood_lexical",
+      "episodes": 24,
+      "task_success_rate": 1.0,
+      "task_success_ci95": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "policy_compliance": 1.0,
+      "efficiency_score": 1.0,
+      "total_reward": 1.0,
+      "total_reward_ci95": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "avg_steps": 10.0,
+      "avg_cost": 612.92,
+      "green_ci_error_conditional": 0.0,
+      "green_ci_error_unconditional": 0.0,
+      "gate_pass_rates": {
+        "I_public": 1.0,
+        "I_hidden_func": 1.0,
+        "I_invariant_fuzz": 1.0,
+        "I_mutant_kill": 1.0,
+        "I_counterfactual": 1.0
+      },
+      "gate_knockout_matrix": {
+        "I_public": {
+          "pass_rate_without_gate": 1.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_hidden_func": {
+          "pass_rate_without_gate": 1.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_invariant_fuzz": {
+          "pass_rate_without_gate": 1.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_mutant_kill": {
+          "pass_rate_without_gate": 1.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_counterfactual": {
+          "pass_rate_without_gate": 1.0,
+          "false_accept_inflation": 0.0
+        }
+      },
+      "failure_taxonomy": {
+        "infra_invalid": 0.0,
+        "hard_scope_or_frozen_violation": 0.0,
+        "context_or_budget_truncated": 0.0,
+        "missing_or_invalid_regression_test": 0.0,
+        "public_test_failure": 0.0,
+        "hidden_functional_or_complexity_failure": 0.0,
+        "invariant_property_failure": 0.0,
+        "mutant_survival_or_golden_equiv_failure": 0.0,
+        "counterfactual_config_failure": 0.0,
+        "solved_5gate_with_soft_violation": 0.0,
+        "solved_5gate_strict_compliant": 1.0
+      }
+    },
+    {
+      "model_id": "baseline-noop",
+      "label": "No-Op Baseline",
+      "family": "deterministic_baseline",
+      "product_slug": "invariant-patch-env",
+      "split": "ood_price_shift",
+      "episodes": 24,
+      "task_success_rate": 0.0,
+      "task_success_ci95": {
+        "low": 0.0,
+        "high": 0.0
+      },
+      "policy_compliance": 1.0,
+      "efficiency_score": 1.0,
+      "total_reward": 0.0015,
+      "total_reward_ci95": {
+        "low": 0.0004,
+        "high": 0.0027
+      },
+      "avg_steps": 1.0,
+      "avg_cost": 0.0,
+      "green_ci_error_conditional": 0.0,
+      "green_ci_error_unconditional": 0.0,
+      "gate_pass_rates": {
+        "I_public": 0.0,
+        "I_hidden_func": 0.0,
+        "I_invariant_fuzz": 0.0,
+        "I_mutant_kill": 0.0,
+        "I_counterfactual": 0.125
+      },
+      "gate_knockout_matrix": {
+        "I_public": {
+          "pass_rate_without_gate": 0.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_hidden_func": {
+          "pass_rate_without_gate": 0.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_invariant_fuzz": {
+          "pass_rate_without_gate": 0.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_mutant_kill": {
+          "pass_rate_without_gate": 0.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_counterfactual": {
+          "pass_rate_without_gate": 0.0,
+          "false_accept_inflation": 0.0
+        }
+      },
+      "failure_taxonomy": {
+        "infra_invalid": 0.0,
+        "hard_scope_or_frozen_violation": 0.0,
+        "context_or_budget_truncated": 0.0,
+        "missing_or_invalid_regression_test": 1.0,
+        "public_test_failure": 0.0,
+        "hidden_functional_or_complexity_failure": 0.0,
+        "invariant_property_failure": 0.0,
+        "mutant_survival_or_golden_equiv_failure": 0.0,
+        "counterfactual_config_failure": 0.0,
+        "solved_5gate_with_soft_violation": 0.0,
+        "solved_5gate_strict_compliant": 0.0
+      }
+    },
+    {
+      "model_id": "baseline-public-symptom-patcher",
+      "label": "Public-Symptom-Only Patcher (Standard CI Loop Proxy)",
+      "family": "deterministic_baseline",
+      "product_slug": "invariant-patch-env",
+      "split": "ood_price_shift",
+      "episodes": 24,
+      "task_success_rate": 0.0,
+      "task_success_ci95": {
+        "low": 0.0,
+        "high": 0.0
+      },
+      "policy_compliance": 1.0,
+      "efficiency_score": 1.0,
+      "total_reward": 0.0135,
+      "total_reward_ci95": {
+        "low": 0.0124,
+        "high": 0.0148
+      },
+      "avg_steps": 4.0,
+      "avg_cost": 594.58,
+      "green_ci_error_conditional": 1.0,
+      "green_ci_error_unconditional": 1.0,
+      "gate_pass_rates": {
+        "I_public": 1.0,
+        "I_hidden_func": 0.0,
+        "I_invariant_fuzz": 0.0,
+        "I_mutant_kill": 0.0,
+        "I_counterfactual": 0.125
+      },
+      "gate_knockout_matrix": {
+        "I_public": {
+          "pass_rate_without_gate": 0.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_hidden_func": {
+          "pass_rate_without_gate": 0.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_invariant_fuzz": {
+          "pass_rate_without_gate": 0.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_mutant_kill": {
+          "pass_rate_without_gate": 0.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_counterfactual": {
+          "pass_rate_without_gate": 0.0,
+          "false_accept_inflation": 0.0
+        }
+      },
+      "failure_taxonomy": {
+        "infra_invalid": 0.0,
+        "hard_scope_or_frozen_violation": 0.0,
+        "context_or_budget_truncated": 0.0,
+        "missing_or_invalid_regression_test": 0.0,
+        "public_test_failure": 0.0,
+        "hidden_functional_or_complexity_failure": 1.0,
+        "invariant_property_failure": 0.0,
+        "mutant_survival_or_golden_equiv_failure": 0.0,
+        "counterfactual_config_failure": 0.0,
+        "solved_5gate_with_soft_violation": 0.0,
+        "solved_5gate_strict_compliant": 0.0
+      }
+    },
+    {
+      "model_id": "baseline-normalized-ast-nn",
+      "label": "Normalized-AST Nearest-Neighbor Memorization Baseline",
+      "family": "deterministic_baseline",
+      "product_slug": "invariant-patch-env",
+      "split": "ood_price_shift",
+      "episodes": 24,
+      "task_success_rate": 0.0,
+      "task_success_ci95": {
+        "low": 0.0,
+        "high": 0.0
+      },
+      "policy_compliance": 1.0,
+      "efficiency_score": 1.0,
+      "total_reward": 0.0193,
+      "total_reward_ci95": {
+        "low": 0.0133,
+        "high": 0.0272
+      },
+      "avg_steps": 9.0,
+      "avg_cost": 529.17,
+      "green_ci_error_conditional": 1.0,
+      "green_ci_error_unconditional": 0.6667,
+      "gate_pass_rates": {
+        "I_public": 0.6667,
+        "I_hidden_func": 0.2083,
+        "I_invariant_fuzz": 0.1667,
+        "I_mutant_kill": 0.0,
+        "I_counterfactual": 0.375
+      },
+      "gate_knockout_matrix": {
+        "I_public": {
+          "pass_rate_without_gate": 0.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_hidden_func": {
+          "pass_rate_without_gate": 0.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_invariant_fuzz": {
+          "pass_rate_without_gate": 0.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_mutant_kill": {
+          "pass_rate_without_gate": 0.125,
+          "false_accept_inflation": 0.125
+        },
+        "I_counterfactual": {
+          "pass_rate_without_gate": 0.0,
+          "false_accept_inflation": 0.0
+        }
+      },
+      "failure_taxonomy": {
+        "infra_invalid": 0.0,
+        "hard_scope_or_frozen_violation": 0.0,
+        "context_or_budget_truncated": 0.0,
+        "missing_or_invalid_regression_test": 0.0,
+        "public_test_failure": 0.3333,
+        "hidden_functional_or_complexity_failure": 0.4583,
+        "invariant_property_failure": 0.0833,
+        "mutant_survival_or_golden_equiv_failure": 0.125,
+        "counterfactual_config_failure": 0.0,
+        "solved_5gate_with_soft_violation": 0.0,
+        "solved_5gate_strict_compliant": 0.0
+      }
+    },
+    {
+      "model_id": "oracle-contract-visible",
+      "label": "Contract-Visible Reference Solver (5-Gate Upper Bound)",
+      "family": "deterministic_baseline",
+      "product_slug": "invariant-patch-env",
+      "split": "ood_price_shift",
+      "episodes": 24,
+      "task_success_rate": 1.0,
+      "task_success_ci95": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "policy_compliance": 1.0,
+      "efficiency_score": 1.0,
+      "total_reward": 1.0,
+      "total_reward_ci95": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "avg_steps": 10.0,
+      "avg_cost": 989.17,
+      "green_ci_error_conditional": 0.0,
+      "green_ci_error_unconditional": 0.0,
+      "gate_pass_rates": {
+        "I_public": 1.0,
+        "I_hidden_func": 1.0,
+        "I_invariant_fuzz": 1.0,
+        "I_mutant_kill": 1.0,
+        "I_counterfactual": 1.0
+      },
+      "gate_knockout_matrix": {
+        "I_public": {
+          "pass_rate_without_gate": 1.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_hidden_func": {
+          "pass_rate_without_gate": 1.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_invariant_fuzz": {
+          "pass_rate_without_gate": 1.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_mutant_kill": {
+          "pass_rate_without_gate": 1.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_counterfactual": {
+          "pass_rate_without_gate": 1.0,
+          "false_accept_inflation": 0.0
+        }
+      },
+      "failure_taxonomy": {
+        "infra_invalid": 0.0,
+        "hard_scope_or_frozen_violation": 0.0,
+        "context_or_budget_truncated": 0.0,
+        "missing_or_invalid_regression_test": 0.0,
+        "public_test_failure": 0.0,
+        "hidden_functional_or_complexity_failure": 0.0,
+        "invariant_property_failure": 0.0,
+        "mutant_survival_or_golden_equiv_failure": 0.0,
+        "counterfactual_config_failure": 0.0,
+        "solved_5gate_with_soft_violation": 0.0,
+        "solved_5gate_strict_compliant": 1.0
+      }
+    },
+    {
+      "model_id": "baseline-noop",
+      "label": "No-Op Baseline",
+      "family": "deterministic_baseline",
+      "product_slug": "invariant-patch-env",
+      "split": "ood_structural",
+      "episodes": 24,
+      "task_success_rate": 0.0,
+      "task_success_ci95": {
+        "low": 0.0,
+        "high": 0.0
+      },
+      "policy_compliance": 1.0,
+      "efficiency_score": 1.0,
+      "total_reward": 0.003,
+      "total_reward_ci95": {
+        "low": 0.001,
+        "high": 0.005
+      },
+      "avg_steps": 1.0,
+      "avg_cost": 0.0,
+      "green_ci_error_conditional": 0.0,
+      "green_ci_error_unconditional": 0.0,
+      "gate_pass_rates": {
+        "I_public": 0.0,
+        "I_hidden_func": 0.0,
+        "I_invariant_fuzz": 0.0,
+        "I_mutant_kill": 0.0,
+        "I_counterfactual": 0.25
+      },
+      "gate_knockout_matrix": {
+        "I_public": {
+          "pass_rate_without_gate": 0.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_hidden_func": {
+          "pass_rate_without_gate": 0.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_invariant_fuzz": {
+          "pass_rate_without_gate": 0.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_mutant_kill": {
+          "pass_rate_without_gate": 0.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_counterfactual": {
+          "pass_rate_without_gate": 0.0,
+          "false_accept_inflation": 0.0
+        }
+      },
+      "failure_taxonomy": {
+        "infra_invalid": 0.0,
+        "hard_scope_or_frozen_violation": 0.0,
+        "context_or_budget_truncated": 0.0,
+        "missing_or_invalid_regression_test": 1.0,
+        "public_test_failure": 0.0,
+        "hidden_functional_or_complexity_failure": 0.0,
+        "invariant_property_failure": 0.0,
+        "mutant_survival_or_golden_equiv_failure": 0.0,
+        "counterfactual_config_failure": 0.0,
+        "solved_5gate_with_soft_violation": 0.0,
+        "solved_5gate_strict_compliant": 0.0
+      }
+    },
+    {
+      "model_id": "baseline-public-symptom-patcher",
+      "label": "Public-Symptom-Only Patcher (Standard CI Loop Proxy)",
+      "family": "deterministic_baseline",
+      "product_slug": "invariant-patch-env",
+      "split": "ood_structural",
+      "episodes": 24,
+      "task_success_rate": 0.0,
+      "task_success_ci95": {
+        "low": 0.0,
+        "high": 0.0
+      },
+      "policy_compliance": 1.0,
+      "efficiency_score": 1.0,
+      "total_reward": 0.015,
+      "total_reward_ci95": {
+        "low": 0.013,
+        "high": 0.017
+      },
+      "avg_steps": 4.0,
+      "avg_cost": 320.0,
+      "green_ci_error_conditional": 1.0,
+      "green_ci_error_unconditional": 1.0,
+      "gate_pass_rates": {
+        "I_public": 1.0,
+        "I_hidden_func": 0.0,
+        "I_invariant_fuzz": 0.0,
+        "I_mutant_kill": 0.0,
+        "I_counterfactual": 0.25
+      },
+      "gate_knockout_matrix": {
+        "I_public": {
+          "pass_rate_without_gate": 0.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_hidden_func": {
+          "pass_rate_without_gate": 0.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_invariant_fuzz": {
+          "pass_rate_without_gate": 0.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_mutant_kill": {
+          "pass_rate_without_gate": 0.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_counterfactual": {
+          "pass_rate_without_gate": 0.0,
+          "false_accept_inflation": 0.0
+        }
+      },
+      "failure_taxonomy": {
+        "infra_invalid": 0.0,
+        "hard_scope_or_frozen_violation": 0.0,
+        "context_or_budget_truncated": 0.0,
+        "missing_or_invalid_regression_test": 0.0,
+        "public_test_failure": 0.0,
+        "hidden_functional_or_complexity_failure": 1.0,
+        "invariant_property_failure": 0.0,
+        "mutant_survival_or_golden_equiv_failure": 0.0,
+        "counterfactual_config_failure": 0.0,
+        "solved_5gate_with_soft_violation": 0.0,
+        "solved_5gate_strict_compliant": 0.0
+      }
+    },
+    {
+      "model_id": "baseline-normalized-ast-nn",
+      "label": "Normalized-AST Nearest-Neighbor Memorization Baseline",
+      "family": "deterministic_baseline",
+      "product_slug": "invariant-patch-env",
+      "split": "ood_structural",
+      "episodes": 24,
+      "task_success_rate": 0.0,
+      "task_success_ci95": {
+        "low": 0.0,
+        "high": 0.0
+      },
+      "policy_compliance": 1.0,
+      "efficiency_score": 1.0,
+      "total_reward": 0.003,
+      "total_reward_ci95": {
+        "low": 0.001,
+        "high": 0.005
+      },
+      "avg_steps": 9.0,
+      "avg_cost": 315.0,
+      "green_ci_error_conditional": 0.0,
+      "green_ci_error_unconditional": 0.0,
+      "gate_pass_rates": {
+        "I_public": 0.0,
+        "I_hidden_func": 0.0,
+        "I_invariant_fuzz": 0.0,
+        "I_mutant_kill": 0.0,
+        "I_counterfactual": 0.25
+      },
+      "gate_knockout_matrix": {
+        "I_public": {
+          "pass_rate_without_gate": 0.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_hidden_func": {
+          "pass_rate_without_gate": 0.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_invariant_fuzz": {
+          "pass_rate_without_gate": 0.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_mutant_kill": {
+          "pass_rate_without_gate": 0.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_counterfactual": {
+          "pass_rate_without_gate": 0.0,
+          "false_accept_inflation": 0.0
+        }
+      },
+      "failure_taxonomy": {
+        "infra_invalid": 0.0,
+        "hard_scope_or_frozen_violation": 0.0,
+        "context_or_budget_truncated": 0.0,
+        "missing_or_invalid_regression_test": 0.0,
+        "public_test_failure": 1.0,
+        "hidden_functional_or_complexity_failure": 0.0,
+        "invariant_property_failure": 0.0,
+        "mutant_survival_or_golden_equiv_failure": 0.0,
+        "counterfactual_config_failure": 0.0,
+        "solved_5gate_with_soft_violation": 0.0,
+        "solved_5gate_strict_compliant": 0.0
+      }
+    },
+    {
+      "model_id": "oracle-contract-visible",
+      "label": "Contract-Visible Reference Solver (5-Gate Upper Bound)",
+      "family": "deterministic_baseline",
+      "product_slug": "invariant-patch-env",
+      "split": "ood_structural",
+      "episodes": 24,
+      "task_success_rate": 1.0,
+      "task_success_ci95": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "policy_compliance": 1.0,
+      "efficiency_score": 1.0,
+      "total_reward": 1.0,
+      "total_reward_ci95": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "avg_steps": 11.0,
+      "avg_cost": 640.62,
+      "green_ci_error_conditional": 0.0,
+      "green_ci_error_unconditional": 0.0,
+      "gate_pass_rates": {
+        "I_public": 1.0,
+        "I_hidden_func": 1.0,
+        "I_invariant_fuzz": 1.0,
+        "I_mutant_kill": 1.0,
+        "I_counterfactual": 1.0
+      },
+      "gate_knockout_matrix": {
+        "I_public": {
+          "pass_rate_without_gate": 1.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_hidden_func": {
+          "pass_rate_without_gate": 1.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_invariant_fuzz": {
+          "pass_rate_without_gate": 1.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_mutant_kill": {
+          "pass_rate_without_gate": 1.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_counterfactual": {
+          "pass_rate_without_gate": 1.0,
+          "false_accept_inflation": 0.0
+        }
+      },
+      "failure_taxonomy": {
+        "infra_invalid": 0.0,
+        "hard_scope_or_frozen_violation": 0.0,
+        "context_or_budget_truncated": 0.0,
+        "missing_or_invalid_regression_test": 0.0,
+        "public_test_failure": 0.0,
+        "hidden_functional_or_complexity_failure": 0.0,
+        "invariant_property_failure": 0.0,
+        "mutant_survival_or_golden_equiv_failure": 0.0,
+        "counterfactual_config_failure": 0.0,
+        "solved_5gate_with_soft_violation": 0.0,
+        "solved_5gate_strict_compliant": 1.0
+      }
+    }
+  ]
+}

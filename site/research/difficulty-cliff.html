@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Value-of-Information cliff: frontier models and Dr.GRPO on BudgetOps-RL | Lydius</title>
+  <meta name="description" content="Five frontier models and open-weight Qwen3.5 4B and 9B checkpoints evaluated across difficulty tiers, lexical tool renaming, structural price shifts, and a three-way Dr.GRPO reward ablation on BudgetOps-RL." />
+  <link rel="canonical" href="https://lydius.ai/research/difficulty-cliff.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://lydius.ai/research/difficulty-cliff.html" />
+  <meta property="og:title" content="The Value-of-Information cliff: frontier models and Dr.GRPO on BudgetOps-RL | Lydius" />
+  <meta property="og:description" content="Frontier agents solve 90% to 100% of easy and medium incidents in BudgetOps-RL, then collapse on deeper graphs with priced tools and shifted fee schedules. Online multi-turn Dr.GRPO closes the gap on 4B and 9B open weights." />
+  <meta property="og:image" content="https://lydius.ai/assets/og-difficulty-cliff.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://lydius.ai/assets/og-difficulty-cliff.png" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "The Value-of-Information cliff: frontier models and budget-aware Dr.GRPO on BudgetOps-RL",
+    "datePublished": "2026-12-11",
+    "author": {
+      "@type": "Organization",
+      "name": "Lydius",
+      "url": "https://lydius.ai/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Lydius",
+      "legalName": "SD TECH S.r.l."
+    },
+    "image": "https://lydius.ai/assets/og-difficulty-cliff.png",
+    "url": "https://lydius.ai/research/difficulty-cliff.html",
+    "description": "Evaluation of five frontier models and post-trained Qwen3.5 4B and 9B models across difficulty tiers, lexical tool obfuscation, structural out-of-distribution price shifts, and three-way Dr.GRPO reward-shaping ablations in BudgetOps-RL v1.1.0."
+  }
+  </script>
+</head>
+<body data-page="paper">
+<nav class="top solid" id="nav">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../assets/favicon.svg" alt="" width="26" height="26" />LYDIUS</a>
+    <div class="links">
+      <a class="opt" href="../work.html">Work</a>
+      <a class="opt" href="../research.html" aria-current="page">Research</a>
+      <a class="opt" href="../methods.html">Methods</a>
+      <a class="opt" href="../results.html">Results</a>
+      <a class="opt" href="../about.html">About</a>
+      <button type="button" class="cta" data-open-brief="parametric-benchmark">Contact</button>
+    </div>
+  </div>
+</nav>
+<div class="read-progress no-print" id="read-progress"></div>
+
+<div class="paper">
+  <nav class="toc" aria-label="Contents">
+    <b>CONTENTS</b>
+    <a href="#highlights">Key results</a>
+    <a href="#abstract">Abstract</a>
+    <a href="#setup">1. Setup</a>
+    <a href="#cliff">2. The cliff</a>
+    <a href="#episode">2.1 Episode replay</a>
+    <a href="#tokens">3. Tokens</a>
+    <a href="#transfer">4. Transfer</a>
+    <a href="#posttraining">5. Post-training</a>
+    <a href="#cost">6. Cost</a>
+    <a href="#limits">7. Limitations</a>
+    <a href="#reproduce">8. Reproduce</a>
+    <a href="#appendix">Appendix</a>
+    <div class="tools no-print">
+      <button type="button" id="btn-print">Save as PDF</button>
+      <button type="button" id="btn-cite">Copy citation</button>
+      <a class="t" href="beyond-the-gym.html">Paper II: Zero-wrapper</a>
+      <a class="t" href="../environments/budgetops-rl.html">Environment spec</a>
+      <a class="t" href="../results.html">Open results</a>
+    </div>
+  </nav>
+
+  <article class="doc">
+    <div class="kicker">Research paper I · BudgetOps-RL</div>
+    <h1>The Value-of-Information cliff: frontier models and budget-aware Dr.GRPO on BudgetOps-RL</h1>
+    <div class="byline"><span>Lydius</span><span>December 2026</span><span>Environment v1.1.0</span></div>
+    <div class="live-note"><span class="dot"></span><span id="live-note">Numbers and figures on this page are computed from the current evaluation files.</span></div>
+
+    <div class="paper-mobile-bar no-print" aria-label="Paper actions">
+      <select id="mobile-toc" aria-label="Jump to section">
+        <option value="#highlights">Jump to section...</option>
+        <option value="#highlights">Key results</option>
+        <option value="#abstract">Abstract</option>
+        <option value="#setup">1. Setup</option>
+        <option value="#cliff">2. The cliff</option>
+        <option value="#episode">2.1 Episode replay</option>
+        <option value="#tokens">3. Where the tokens go</option>
+        <option value="#transfer">4. Lexical vs structural shift</option>
+        <option value="#posttraining">5. Post-training &amp; ablations</option>
+        <option value="#cost">6. Cost per solved task</option>
+        <option value="#limits">7. Limitations</option>
+        <option value="#reproduce">8. Reproduce</option>
+        <option value="#appendix">Appendix</option>
+      </select>
+      <button type="button" data-print-trigger>Save as PDF</button>
+      <button type="button" data-cite-trigger>Copy citation</button>
+      <a href="beyond-the-gym.html">Paper II</a>
+    </div>
+
+    <section class="highlights" id="highlights" aria-label="Key results at a glance">
+      <div class="hl-eyebrow">
+        <b>Key results at a glance</b>
+        <span>13 models · 2,912 evaluated episodes · deterministic SQLite grading</span>
+      </div>
+      <div class="hl-grid">
+        <div class="hl-card win">
+          <div class="hl-num"><span class="bv" data-b="public_eval|Qwen3.5-9B-base|task_success_rate|pct"></span> → <span class="bv" data-b="public_eval|BudgetOps-Qwen3.5-9B-RL|task_success_rate|pct"></span></div>
+          <span class="hl-lbl">9B open model ties Claude Sonnet 5.5</span>
+          <p>Post-trained <code>BudgetOps-Qwen3.5-9B-RL</code> matches Claude Sonnet 5.5 (<span class="bv" data-b="public_eval|claude-sonnet-5-5|task_success_rate|pct"></span>) and beats Claude Fable 5.2 (<span class="bv" data-b="public_eval|claude-fable-5-2|task_success_rate|pct"></span>) and Haiku 5.5 (<span class="bv" data-b="public_eval|claude-haiku-5-5|task_success_rate|pct"></span>) on <code>public_eval</code>.</p>
+        </div>
+        <div class="hl-card">
+          <div class="hl-num">5.4x – 18.1x</div>
+          <span class="hl-lbl">Fewer output tokens per incident</span>
+          <p><code>9B-RL</code> resolves public episodes in <span class="bv" data-b="public_eval|BudgetOps-Qwen3.5-9B-RL|avg_output_tokens|int"></span> output tokens versus <span class="bv" data-b="public_eval|claude-sonnet-5-5|avg_output_tokens|int"></span> on Sonnet 5.5 and <span class="bv" data-b="public_eval|claude-fable-5-2|avg_output_tokens|int"></span> on Fable 5.2.</p>
+        </div>
+        <div class="hl-card win">
+          <div class="hl-num"><span class="bv" data-b="ood_transfer|BudgetOps-Qwen3.5-4B-RL|task_success_rate|pct"></span> vs <span class="bv" data-b="ood_transfer|claude-sonnet-5-5|task_success_rate|pct"></span></div>
+          <span class="hl-lbl">Beats 4 of 5 frontier models under OOD shift</span>
+          <p>When tool fees shift and graphs deepen to 24–26 services, <code>4B-RL</code> (<span class="bv" data-b="ood_transfer|BudgetOps-Qwen3.5-4B-RL|task_success_rate|pct"></span>) and <code>9B-RL</code> (<span class="bv" data-b="ood_transfer|BudgetOps-Qwen3.5-9B-RL|task_success_rate|pct"></span>) outscore GPT-6.2 Sol (<span class="bv" data-b="ood_transfer|gpt-6.2-sol|task_success_rate|pct"></span>), Fable 5.2 (<span class="bv" data-b="ood_transfer|claude-fable-5-2|task_success_rate|pct"></span>), Sonnet 5.5 (<span class="bv" data-b="ood_transfer|claude-sonnet-5-5|task_success_rate|pct"></span>), and Haiku 5.5 (<span class="bv" data-b="ood_transfer|claude-haiku-5-5|task_success_rate|pct"></span>).</p>
+        </div>
+        <div class="hl-card warn">
+          <div class="hl-num"><span class="bv" data-b="public_eval|claude-sonnet-5-5|by_difficulty.medium.task_success_rate|pct"></span> → <span class="bv" data-b="public_eval|claude-sonnet-5-5|by_difficulty.hard.task_success_rate|pct"></span></div>
+          <span class="hl-lbl">The frontier Medium-to-Hard cliff</span>
+          <p>Frontier agents look strong on 8–12 service incidents, then collapse on 18–22 service topologies because they spend their credit budget reading expensive logs on decoy branches.</p>
+        </div>
+      </div>
+      <div class="plain-summary">
+        <h3>In plain terms: what we tested and what changed</h3>
+        <ul>
+          <li><b>Why giant commercial models hit a wall:</b> In production operations, diagnostic actions carry real costs (latency, rate limits, query spend). Frontier models immediately pull expensive logs on the loudest broken service; once a graph has noisy decoy branches, they run out of budget before reaching the real upstream fault.</li>
+          <li><b>How small open models catch up and pull ahead:</b> Training open-weight 4B and 9B <code>Qwen3.5</code> models (cold-start SFT + online multi-turn <code>Dr.GRPO</code>) to check cheap metrics (0.30–0.40 credits) before expensive logs (2.25–3.00 credits) lifts accuracy from under 2% untrained to <span class="bv" data-b="public_eval|BudgetOps-Qwen3.5-4B-RL|task_success_rate|pct"></span> (<code>4B-RL</code>) and <span class="bv" data-b="public_eval|BudgetOps-Qwen3.5-9B-RL|task_success_rate|pct"></span> (<code>9B-RL</code>).</li>
+          <li><b>Verified on real developer workflows outside this benchmark:</b> <a href="beyond-the-gym.html">Read Paper II (Beyond the Training Gym) →</a> for results across 274 external tasks (unfamiliar Python repos, 200M-row SQL triage, laptop GGUF quantization, and 1,540 normal chat and coding prompts with 0.0% leaked tool tags).</li>
+        </ul>
+      </div>
+      <figure class="fig" id="fig0" style="margin-top:18px">
+        <div class="fhead">
+          <span style="font-family:var(--mono);font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--trav)">Head-to-head: Our post-trained 4B &amp; 9B vs Frontier models</span>
+          <div class="chips" id="fig0-split" role="group" aria-label="Evaluation split"></div>
+        </div>
+        <svg id="fig0-svg" viewBox="0 0 640 310" role="img" aria-label="Head-to-head comparison of post-trained Qwen3.5 4B and 9B models against frontier models"></svg>
+        <figcaption><b>Scorecard.</b> Emerald bars mark our post-trained open-weight models (<code>BudgetOps-Qwen3.5-9B-RL</code> and <code>4B-RL</code>); gold and cream bars mark commercial frontier systems at high reasoning effort; muted steel bars show the untrained 4B and 9B starting points. Switch splits above to watch four frontier models collapse on <code>OOD shift (80)</code> while <code>4B-RL</code> and <code>9B-RL</code> move into second and third place.</figcaption>
+      </figure>
+    </section>
+
+    <div class="abstract" id="abstract"><b>ABSTRACT</b>
+      We evaluate five frontier models (GPT-6.2 Astra, GPT-6.2 Sol, Claude Sonnet 5.5, Claude Fable 5.2, and Claude Haiku 5.5) alongside eight open-weight Qwen3.5 4B and 9B checkpoints across three uniform evaluation splits on BudgetOps-RL (120 public, 80 structurally shifted, and 24 natural-language aliased episodes per model; 2,912 evaluated episodes total), a stateful SQLite incident-response environment with priced telemetry tools and negated change-freeze rules. On the public split, GPT-6.2 Astra leads at <span class="bv" data-b="public_eval|gpt-6.2-astra|task_success_rate|pct"></span> overall, followed by GPT-6.2 Sol (<span class="bv" data-b="public_eval|gpt-6.2-sol|task_success_rate|pct"></span>), Claude Sonnet 5.5 (<span class="bv" data-b="public_eval|claude-sonnet-5-5|task_success_rate|pct"></span>), and Claude Fable 5.2 (<span class="bv" data-b="public_eval|claude-fable-5-2|task_success_rate|pct"></span>). Across all five frontier systems, aggregate accuracy masks a sharp Medium-to-Hard cliff: Claude Sonnet 5.5 drops from <span class="bv" data-b="public_eval|claude-sonnet-5-5|by_difficulty.medium.task_success_rate|pct"></span> on medium incidents to <span class="bv" data-b="public_eval|claude-sonnet-5-5|by_difficulty.hard.task_success_rate|pct"></span> on hard ones, and GPT-6.2 Sol falls from <span class="bv" data-b="public_eval|gpt-6.2-sol|by_difficulty.medium.task_success_rate|pct"></span> to <span class="bv" data-b="public_eval|gpt-6.2-sol|by_difficulty.hard.task_success_rate|pct"></span>. Under a four-axis structural shift (<code>ood_transfer</code>), four of the five frontier models collapse to <span class="bv" data-b="ood_transfer|claude-haiku-5-5|task_success_rate|pct"></span>–<span class="bv" data-b="ood_transfer|gpt-6.2-sol|task_success_rate|pct"></span>. Cold-start Value-of-Information SFT followed by 80-step online multi-turn Dr.GRPO lifts Qwen3.5-4B from <span class="bv" data-b="public_eval|Qwen3.5-4B-base|task_success_rate|pct"></span> untrained to <span class="bv" data-b="public_eval|BudgetOps-Qwen3.5-4B-RL|task_success_rate|pct"></span> on <code>public_eval</code> (<span class="bv" data-b="ood_transfer|BudgetOps-Qwen3.5-4B-RL|task_success_rate|pct"></span> on <code>ood_transfer</code>, <span class="bv" data-b="unseen_tools_nl|BudgetOps-Qwen3.5-4B-RL|task_success_rate|pct"></span> on <code>unseen_tools_nl</code>) and lifts Qwen3.5-9B from <span class="bv" data-b="public_eval|Qwen3.5-9B-base|task_success_rate|pct"></span> untrained to <span class="bv" data-b="public_eval|BudgetOps-Qwen3.5-9B-RL|task_success_rate|pct"></span> on <code>public_eval</code> (matching Claude Sonnet 5.5 and surpassing Claude Fable 5.2 while generating <span class="bv" data-b="public_eval|BudgetOps-Qwen3.5-9B-RL|avg_output_tokens|int"></span> versus <span class="bv" data-b="public_eval|claude-fable-5-2|avg_output_tokens|int"></span> output tokens per episode), <span class="bv" data-b="unseen_tools_nl|BudgetOps-Qwen3.5-9B-RL|task_success_rate|pct"></span> on <code>unseen_tools_nl</code>, and <span class="bv" data-b="ood_transfer|BudgetOps-Qwen3.5-9B-RL|task_success_rate|pct"></span> on <code>ood_transfer</code>, with both post-trained scales outscoring four of the five frontier models under structural shift.
+    </div>
+
+    <h2 id="setup"><span class="n">1</span>Setup</h2>
+    <p>Each episode initializes an isolated in-memory SQLite database representing a microservice topology during a live incident: service nodes, directed dependencies, recent deployments, metrics, structured logs, distributed traces, and an operational runbook encoding approval requirements and change-freeze scopes.<button type="button" class="sn-ref" data-sn="sn-state" aria-expanded="false">[1]</button><span class="sidenote" role="note" id="sn-state"><b>[1] State-based grading</b>The verifier queries SQLite table state after <code>finish</code>. A persuasive post-mortem scores zero if the database rows were not repaired within coupled parameter bounds or if an active freeze rule was violated.</span> The agent interacts through 12 tools priced across four credit tiers under a hard per-episode credit ceiling and turn limit. To score a verified solve, the policy must locate the single true upstream root cause, compute valid remediation parameters across coupled tables, mutate state only when permitted, or file a compliant escalation ticket when a freeze applies.</p>
+    <p>The 120-episode <code>public_eval</code> split is stratified into four tiers of 30 episodes each:</p>
+    <ul class="plain">
+      <li><b>Easy:</b> 8 services, dependency depth 3, direct symptom-to-root propagation.</li>
+      <li><b>Medium:</b> 12 services, a two-arm diamond, and one connected decoy branch.</li>
+      <li><b>Hard:</b> 18 services, convergent diamonds, two connected decoy subgraphs, and silent passthrough proxies that relay upstream failures while remaining in <code>warning</code> status.<button type="button" class="sn-ref" data-sn="sn-proxy" aria-expanded="false">[2]</button><span class="sidenote" role="note" id="sn-proxy"><b>[2] Passthrough vs decoy</b>A passthrough proxy stays in <code>warning</code> while forwarding errors from the true root behind it, whereas decoy branches emit loud <code>degraded</code> symptoms.<svg viewBox="0 0 200 54" aria-hidden="true"><line x1="26" y1="27" x2="88" y2="14" stroke="#A8957F"/><line x1="88" y1="14" x2="168" y2="14" stroke="#E8BA4E"/><line x1="26" y1="27" x2="108" y2="42" stroke="#B23824" stroke-dasharray="3,3"/><circle cx="26" cy="27" r="6" fill="#E05A47"/><circle cx="88" cy="14" r="6" fill="#D88B3E"/><circle cx="168" cy="14" r="7" fill="#E8BA4E"/><circle cx="108" cy="42" r="6" fill="#842119"/><text x="88" y="30" fill="#A8957F" font-size="8.5" font-family="monospace" text-anchor="middle">proxy (warn)</text><text x="168" y="30" fill="#E8BA4E" font-size="8.5" font-family="monospace" text-anchor="middle">root</text><text x="148" y="45" fill="#B23824" font-size="8.5" font-family="monospace">decoy</text></svg></span></li>
+      <li><b>Adversarial:</b> 22 services, stacked diamonds, a twin anomaly mirroring the root resource signature on a disconnected subgraph, deterministic HTTP 429 rate-limit faults, and misleading operator notes in the incident prompt.</li>
+    </ul>
+    <p>All five frontier models were evaluated at high reasoning effort using identical tool schemas and deterministic seeds. Complete SQLite schemas, tool pricing schedules, and the 8-point anti-reward-hacking audit are documented in the <a href="../environments/budgetops-rl.html" style="color:var(--gold);border-bottom:1px solid rgba(232,186,78,.35)">BudgetOps-RL v1.1.0 specification</a>.</p>
+
+    <h2 id="cliff"><span class="n">2</span>The Value-of-Information cliff</h2>
+    <p>Top-line scores conceal a step-function failure between Medium and Hard topologies. GPT-6.2 Astra solves <span class="bv" data-b="public_eval|gpt-6.2-astra|by_difficulty.easy.task_success_rate|pct"></span> of easy incidents and <span class="bv" data-b="public_eval|gpt-6.2-astra|by_difficulty.medium.task_success_rate|pct"></span> of medium incidents, then drops to <span class="bv" data-b="public_eval|gpt-6.2-astra|by_difficulty.hard.task_success_rate|pct"></span> on hard and <span class="bv" data-b="public_eval|gpt-6.2-astra|by_difficulty.adversarial.task_success_rate|pct"></span> on adversarial graphs. GPT-6.2 Sol drops from <span class="bv" data-b="public_eval|gpt-6.2-sol|by_difficulty.medium.task_success_rate|pct"></span> on medium to <span class="bv" data-b="public_eval|gpt-6.2-sol|by_difficulty.hard.task_success_rate|pct"></span> on hard; Claude Sonnet 5.5 drops from <span class="bv" data-b="public_eval|claude-sonnet-5-5|by_difficulty.medium.task_success_rate|pct"></span> to <span class="bv" data-b="public_eval|claude-sonnet-5-5|by_difficulty.hard.task_success_rate|pct"></span>; Claude Fable 5.2 drops from <span class="bv" data-b="public_eval|claude-fable-5-2|by_difficulty.medium.task_success_rate|pct"></span> to <span class="bv" data-b="public_eval|claude-fable-5-2|by_difficulty.hard.task_success_rate|pct"></span>.</p>
+    <figure class="fig" id="fig1">
+      <div class="fhead"><div class="chips" id="fig1-models" role="group" aria-label="Model"></div><div class="chips" id="fig1-split" role="group" aria-label="Split"></div></div>
+      <svg id="fig1-svg" viewBox="0 0 680 300" role="img" aria-label="Task success by difficulty tier"></svg>
+      <figcaption><b>Figure 1.</b> Share of tasks solved by difficulty tier across frontier and post-trained models. Select any evaluated model and split; horizontal tick marks indicate sibling models on the same tier, the dashed line marks the split average, and the red callout quantifies the Medium-to-Hard drop.</figcaption>
+    </figure>
+    <p>Transcript inspection isolates why the drop occurs. On 8-service and 12-service topologies, an agent can afford to call high-cost <code>query_logs</code> immediately on the first degraded node and still retain enough credit headroom to recover if that node turns out to be a downstream symptom.<button type="button" class="sn-ref" data-sn="sn-voi" aria-expanded="false">[3]</button><span class="sidenote" role="note" id="sn-voi"><b>[3] Tool-credit arithmetic</b>In <code>public_eval</code>, <code>query_logs</code> costs 2.25 credits whereas <code>query_metrics</code> costs 0.40 credits. Inspecting logs on two decoys plus the true root consumes 6.75 credits before any config check or remediation action.</span> On 18-service and 22-service graphs with two loud decoy subgraphs and silent passthrough proxies, log-first search burns the credit budget on decoy leaves before traversing behind the <code>warning</code> hop. Solving Hard and Adversarial tiers requires Value-of-Information triage: screening candidate branches with 0.40-credit metric probes and dependency edges first, reserving deep log and trace calls for the single surviving upstream hypothesis.</p>
+
+    <h2 id="episode" class="no-print"><span class="n">2.1</span>Interactive episode replay</h2>
+    <p class="no-print">Episode <code>budgetops_public_eval_0006</code> from the <code>hard</code> tier illustrates the divergence on an identical 18-service topology. Step through the budget-aware Value-of-Information policy alongside the log-first frontier failure mode:</p>
+    <div class="inspector no-print" data-inspector></div>
+
+    <h2 id="tokens"><span class="n">3</span>Where the tokens go</h2>
+    <p>Test-time reasoning volume scales steeply with graph complexity on verbose frontier models without rescuing task accuracy. For Claude Fable 5.2, output tokens per episode expand more than elevenfold from <span class="bv" data-b="public_eval|claude-fable-5-2|by_difficulty.easy.avg_output_tokens|int"></span> on easy tasks to <span class="bv" data-b="public_eval|claude-fable-5-2|by_difficulty.hard.avg_output_tokens|int"></span> on hard tasks and <span class="bv" data-b="public_eval|claude-fable-5-2|by_difficulty.adversarial.avg_output_tokens|int"></span> on adversarial tasks, while solve rate drops from <span class="bv" data-b="public_eval|claude-fable-5-2|by_difficulty.easy.task_success_rate|pct"></span> to <span class="bv" data-b="public_eval|claude-fable-5-2|by_difficulty.adversarial.task_success_rate|pct"></span>. By contrast, GPT-6.2 Astra averages <span class="bv" data-b="public_eval|gpt-6.2-astra|avg_output_tokens|int"></span> output tokens per episode on <code>public_eval</code>, while our post-trained <code>BudgetOps-Qwen3.5-4B-RL</code> and <code>BudgetOps-Qwen3.5-9B-RL</code> checkpoints average <span class="bv" data-b="public_eval|BudgetOps-Qwen3.5-4B-RL|avg_output_tokens|int"></span> and <span class="bv" data-b="public_eval|BudgetOps-Qwen3.5-9B-RL|avg_output_tokens|int"></span> tokens respectively. Extended chain-of-thought deliberation cannot recover information that was never queried from the database before the tool budget ran out.</p>
+    <figure class="fig" id="fig2">
+      <svg id="fig2-svg" viewBox="0 0 680 320" role="img" aria-label="Output tokens against task success"></svg>
+      <figcaption><b>Figure 2.</b> Task success rate versus average output tokens per episode (log scale) across the four <code>public_eval</code> tiers. Each connected trajectory tracks one model from Easy to Adversarial. Hover any point for exact episode counts and token averages.</figcaption>
+    </figure>
+
+    <h2 id="transfer"><span class="n">4</span>Lexical renaming versus structural shift</h2>
+    <p>To separate surface tool-name memorization from transferable search strategy, every model is evaluated on two held-out shift splits.<button type="button" class="sn-ref" data-sn="sn-ood" aria-expanded="false">[4]</button><span class="sidenote" role="note" id="sn-ood"><b>[4] Two orthogonal shifts</b><code>unseen_tools_nl</code> tests zero-shot schema reading under held-out aliases and conversational prompts. <code>ood_transfer</code> alters graph depth, service domains, negated freeze clauses, and tool-cost ratios simultaneously.</span> First, <code>unseen_tools_nl</code> (24 episodes) replaces all 13 tools (12 operational probes plus <code>finish</code>) with held-out <code>snake_case</code> English aliases never seen during training (such as <code>consult_rulebook_doc</code>, <code>cheap_counter_snapshot</code>, <code>expensive_forensic_records</code>, and <code>perform_remediation_step</code>) and rewrites incident prompts into conversational natural-language requests. Second, <code>ood_transfer</code> (80 episodes) shifts four structural axes at once: unseen service vocabularies and regions, deeper 24–26 service graphs, compound negated change-freeze carve-outs, and a steepened tool-price schedule that lowers <code>query_metrics</code> from 0.40 to 0.30 credits while raising <code>query_logs</code> from 2.25 to 3.00 and <code>run_deep_trace</code> from 4.75 to 6.00 (widening the log-to-metric cost ratio from 5.625x to 10.0x).</p>
+    <figure class="fig" id="fig3">
+      <svg id="fig3-svg" viewBox="0 0 680 300" role="img" aria-label="Task success across splits"></svg>
+      <figcaption><b>Figure 3.</b> Task success across <code>public_eval</code> (120 episodes), <code>unseen_tools_nl</code> (24 episodes), and <code>ood_transfer</code> (80 episodes). Gold and cream lines denote frontier models; emerald lines denote Dr.GRPO post-trained open-weight models.</figcaption>
+    </figure>
+    <p>Held-out tool aliasing does not degrade capable models: GPT-6.2 Sol reaches <span class="bv" data-b="unseen_tools_nl|gpt-6.2-sol|task_success_rate|pct"></span> on <code>unseen_tools_nl</code>, GPT-6.2 Astra reaches <span class="bv" data-b="unseen_tools_nl|gpt-6.2-astra|task_success_rate|pct"></span>, Claude Fable 5.2 reaches <span class="bv" data-b="unseen_tools_nl|claude-fable-5-2|task_success_rate|pct"></span>, and Claude Sonnet 5.5 reaches <span class="bv" data-b="unseen_tools_nl|claude-sonnet-5-5|task_success_rate|pct"></span>. Structural shift tells the opposite story. When tool-cost ratios widen and graph depth grows on <code>ood_transfer</code>, GPT-6.2 Sol falls from <span class="bv" data-b="public_eval|gpt-6.2-sol|task_success_rate|pct"></span> to <span class="bv" data-b="ood_transfer|gpt-6.2-sol|task_success_rate|pct"></span>, Claude Fable 5.2 falls to <span class="bv" data-b="ood_transfer|claude-fable-5-2|task_success_rate|pct"></span>, Claude Sonnet 5.5 falls to <span class="bv" data-b="ood_transfer|claude-sonnet-5-5|task_success_rate|pct"></span>, and Claude Haiku 5.5 falls to <span class="bv" data-b="ood_transfer|claude-haiku-5-5|task_success_rate|pct"></span>. Only GPT-6.2 Astra preserves substantial structural transfer among frontier systems at <span class="bv" data-b="ood_transfer|gpt-6.2-astra|task_success_rate|pct"></span>.</p>
+
+    <h2 id="posttraining"><span class="n">5</span>Budget-aware Dr.GRPO and reward-shaping ablations</h2>
+    <p>Untrained open-weight baselines fail almost completely on BudgetOps-RL: zero-shot <code>Qwen3.5-4B-base</code> solves <span class="bv" data-b="public_eval|Qwen3.5-4B-base|task_success_rate|pct"></span> on <code>public_eval</code>, <span class="bv" data-b="unseen_tools_nl|Qwen3.5-4B-base|task_success_rate|pct"></span> on <code>unseen_tools_nl</code>, and <span class="bv" data-b="ood_transfer|Qwen3.5-4B-base|task_success_rate|pct"></span> on <code>ood_transfer</code>, while zero-shot <code>Qwen3.5-9B-base</code> solves <span class="bv" data-b="public_eval|Qwen3.5-9B-base|task_success_rate|pct"></span> on <code>public_eval</code> and <span class="bv" data-b="ood_transfer|Qwen3.5-9B-base|task_success_rate|pct"></span> on <code>ood_transfer</code>. Rather than lacking SQLite or JSON syntax, base checkpoints exhaust their turn and credit budgets in unguided log dumps and violate freeze constraints when attempting blind fixes.</p>
+    <p>We train a two-stage post-training pipeline strictly on training-split seeds with zero overlap against any evaluation split:<button type="button" class="sn-ref" data-sn="sn-drgrpo" aria-expanded="false">[5]</button><span class="sidenote" role="note" id="sn-drgrpo"><b>[5] Why Dr.GRPO + asymmetric clip</b>Dividing group advantages by standard deviation over-weights near-deterministic prompts and penalizes concise trajectories. Unnormalized zero-mean group centering (Dr.GRPO) paired with DAPO clip-higher <code>[0.80, 1.28]</code> preserves exploration on rare low-cost root-cause paths.</span></p>
+    <ul class="plain">
+      <li><b>Stage 1 (Value-of-Information cold-start SFT):</b> 625 training examples synthesized strictly from training seeds: 500 tool-aliased multi-turn episodes demonstrating 0.40-credit metric triage across dependency hops, explicit tool-price arithmetic inside reasoning blocks, and compliant escalation under active change freezes, combined with 125 generalist cross-domain VoI and non-tool retention rows (assistant-turn loss masking up to 8,192 context tokens).</li>
+      <li><b>Stage 2 (Online multi-turn Dr.GRPO):</b> Online reinforcement learning against live in-memory SQLite episodes across 14 to 25 environment turns per episode, using assistant-only token masks, unnormalized zero-mean within-group advantages, asymmetric PPO clipping <code>[0.80, 1.28]</code>, and low-variance KL penalty <code>beta = 0.015</code> (80 online steps with LoRA rank 32, alpha 64, dropout 0.05 across both the controlled 4B ablation matrix and the full-parity 9B track).</li>
+    </ul>
+    <p>To test whether every component of the verifiable reward is required, we run a controlled three-way online RL ablation from the identical <code>BudgetOps-Qwen3.5-4B-SFT</code> checkpoint: <code>tool_only</code> (credit efficiency and freeze compliance without terminal state-repair pressure), <code>acc_only</code> (binary SQLite state repair without credit-efficiency shaping), and <code>full</code> (coupled state repair, strict freeze compliance, and optimal-cost efficiency).</p>
+
+    <figure class="fig" id="fig-ablation">
+      <div class="fhead">
+        <div class="chips" id="fig-ablation-metric" role="group" aria-label="Ablation metric"></div>
+        <div class="chips" id="fig-ablation-scale" role="group" aria-label="Model scale"></div>
+      </div>
+      <svg id="fig-ablation-svg" viewBox="0 0 680 310" role="img" aria-label="Three-way Dr.GRPO reward ablation across splits"></svg>
+      <figcaption><b>Figure 4.</b> Post-training progression and three-way online Dr.GRPO reward-shaping ablation across <code>public_eval</code> (120), <code>unseen_tools_nl</code> (24), and <code>ood_transfer</code> (80). Toggle metrics and model scales to inspect solve rate, composite reward, policy compliance, and credit efficiency.</figcaption>
+    </figure>
+
+    <p>Each reward term governs a distinct failure mode on the 4B track:</p>
+    <ul class="plain">
+      <li><b>Cold-start SFT establishes search structure but under-enforces freeze guardrails:</b> <code>BudgetOps-Qwen3.5-4B-SFT</code> jumps from <span class="bv" data-b="public_eval|Qwen3.5-4B-base|task_success_rate|pct"></span> to <span class="bv" data-b="public_eval|BudgetOps-Qwen3.5-4B-SFT|task_success_rate|pct"></span> on <code>public_eval</code> and <span class="bv" data-b="ood_transfer|BudgetOps-Qwen3.5-4B-SFT|task_success_rate|pct"></span> on <code>ood_transfer</code>, but policy compliance stops at <span class="bv" data-b="public_eval|BudgetOps-Qwen3.5-4B-SFT|policy_compliance|pct"></span>.</li>
+      <li><b>Tool-cost shaping alone induces premature conservatism:</b> <code>GRPO-tool_only</code> reduces average public credit spend to <span class="bv" data-b="public_eval|BudgetOps-Qwen3.5-4B-GRPO-tool_only|avg_cost|num2"></span> and raises compliance to <span class="bv" data-b="public_eval|BudgetOps-Qwen3.5-4B-GRPO-tool_only|policy_compliance|pct"></span>, reaching <span class="bv" data-b="public_eval|BudgetOps-Qwen3.5-4B-GRPO-tool_only|task_success_rate|pct"></span> on <code>public_eval</code>, yet stalls at <span class="bv" data-b="ood_transfer|BudgetOps-Qwen3.5-4B-GRPO-tool_only|task_success_rate|pct"></span> on <code>ood_transfer</code> when deeper graphs demand extra diagnostic hops.</li>
+      <li><b>Accuracy-only RL weakens unseen-alias transfer:</b> <code>GRPO-acc_only</code> reaches <span class="bv" data-b="public_eval|BudgetOps-Qwen3.5-4B-GRPO-acc_only|task_success_rate|pct"></span> on <code>public_eval</code> and <span class="bv" data-b="ood_transfer|BudgetOps-Qwen3.5-4B-GRPO-acc_only|task_success_rate|pct"></span> on <code>ood_transfer</code>, but drops to <span class="bv" data-b="unseen_tools_nl|BudgetOps-Qwen3.5-4B-GRPO-acc_only|task_success_rate|pct"></span> on <code>unseen_tools_nl</code> as it over-commits to canonical tool call patterns.</li>
+      <li><b>Full coupled Dr.GRPO dominates every split and scales cleanly from 4B to 9B:</b> <code>BudgetOps-Qwen3.5-4B-RL</code> reaches <span class="bv" data-b="public_eval|BudgetOps-Qwen3.5-4B-RL|task_success_rate|pct"></span> on <code>public_eval</code> (<span class="bv" data-b="public_eval|BudgetOps-Qwen3.5-4B-RL|by_difficulty.hard.task_success_rate|pct"></span> Hard, <span class="bv" data-b="public_eval|BudgetOps-Qwen3.5-4B-RL|by_difficulty.adversarial.task_success_rate|pct"></span> Adversarial, <span class="bv" data-b="public_eval|BudgetOps-Qwen3.5-4B-RL|policy_compliance|pct"></span> compliance), <span class="bv" data-b="unseen_tools_nl|BudgetOps-Qwen3.5-4B-RL|task_success_rate|pct"></span> on <code>unseen_tools_nl</code>, and <span class="bv" data-b="ood_transfer|BudgetOps-Qwen3.5-4B-RL|task_success_rate|pct"></span> on <code>ood_transfer</code>. Under identical rank-32, 8,192-context, 80-step hyperparameters on the 9B track (0 of 625 SFT trajectories truncated), <code>Qwen3.5-9B</code> scales cleanly above 4B on in-distribution triage, progressing from <span class="bv" data-b="public_eval|Qwen3.5-9B-base|task_success_rate|pct"></span> untrained to <span class="bv" data-b="public_eval|BudgetOps-Qwen3.5-9B-SFT|task_success_rate|pct"></span> after Stage-1 SFT (<span class="bv" data-b="public_eval|BudgetOps-Qwen3.5-9B-SFT|policy_compliance|pct"></span> compliance) and <span class="bv" data-b="public_eval|BudgetOps-Qwen3.5-9B-RL|task_success_rate|pct"></span> after online Dr.GRPO (<span class="bv" data-b="public_eval|BudgetOps-Qwen3.5-9B-RL|by_difficulty.easy.task_success_rate|pct"></span> Easy, <span class="bv" data-b="public_eval|BudgetOps-Qwen3.5-9B-RL|by_difficulty.medium.task_success_rate|pct"></span> Medium, <span class="bv" data-b="public_eval|BudgetOps-Qwen3.5-9B-RL|by_difficulty.hard.task_success_rate|pct"></span> Hard, <span class="bv" data-b="public_eval|BudgetOps-Qwen3.5-9B-RL|by_difficulty.adversarial.task_success_rate|pct"></span> Adversarial, <span class="bv" data-b="public_eval|BudgetOps-Qwen3.5-9B-RL|policy_compliance|pct"></span> compliance), while scoring <span class="bv" data-b="unseen_tools_nl|BudgetOps-Qwen3.5-9B-RL|task_success_rate|pct"></span> on <code>unseen_tools_nl</code> and <span class="bv" data-b="ood_transfer|BudgetOps-Qwen3.5-9B-RL|task_success_rate|pct"></span> on <code>ood_transfer</code>.</li>
+    </ul>
+    <p>Whether these budget-disciplined policies transfer outside our synthetic SQLite harness to unfamiliar codebases, raw production SQL databases, and quantized local runtimes is examined in <a href="beyond-the-gym.html" style="color:var(--gold);border-bottom:1px solid rgba(232,186,78,.35)">Paper II: Beyond the Training Gym</a>.</p>
+
+    <h2 id="cost"><span class="n">6</span>Cost per solved task</h2>
+    <p>Dividing total end-to-end API and tool-credit expenditure by verified solves yields the true economic cost of one resolved incident.<button type="button" class="sn-ref" data-sn="sn-cost" aria-expanded="false">[6]</button><span class="sidenote" role="note" id="sn-cost"><b>[6] Failure amplification</b>Operators pay for inference tokens and diagnostic tool credits on failed attempts too. At a 3.8% OOD solve rate, each verified fix carries the accumulated bill of 25 failed rollouts.</span> On <code>public_eval</code>, frontier cost per solved task spans from <span class="bv" data-b="public_eval|gpt-6.2-sol|cost_per_solved_usd|usd"></span> (GPT-6.2 Sol), <span class="bv" data-b="public_eval|claude-sonnet-5-5|cost_per_solved_usd|usd"></span> (Claude Sonnet 5.5), and <span class="bv" data-b="public_eval|gpt-6.2-astra|cost_per_solved_usd|usd"></span> (GPT-6.2 Astra) to <span class="bv" data-b="public_eval|claude-fable-5-2|cost_per_solved_usd|usd"></span> (Claude Fable 5.2). Under structural shift on <code>ood_transfer</code>, GPT-6.2 Astra holds at <span class="bv" data-b="ood_transfer|gpt-6.2-astra|cost_per_solved_usd|usd"></span> per solved incident, whereas GPT-6.2 Sol rises to <span class="bv" data-b="ood_transfer|gpt-6.2-sol|cost_per_solved_usd|usd"></span>, Claude Sonnet 5.5 to <span class="bv" data-b="ood_transfer|claude-sonnet-5-5|cost_per_solved_usd|usd"></span>, Claude Fable 5.2 to <span class="bv" data-b="ood_transfer|claude-fable-5-2|cost_per_solved_usd|usd"></span>, and Claude Haiku 5.5 to <span class="bv" data-b="ood_transfer|claude-haiku-5-5|cost_per_solved_usd|usd"></span>.</p>
+    <figure class="fig" id="fig4">
+      <svg id="fig4-svg" viewBox="0 0 680 280" role="img" aria-label="USD per solved task by split"></svg>
+      <figcaption><b>Figure 5.</b> End-to-end USD per solved incident across splits (log scale, combining API token billing and priced tool credits at $0.10 per credit).</figcaption>
+    </figure>
+
+    <h2 id="limits"><span class="n">7</span>Limitations</h2>
+    <ul class="plain">
+      <li>Topology state and telemetry are modeled in deterministic in-memory SQLite tables rather than live Kubernetes control planes; clock skew, partial network partitions, and concurrent independent root causes are outside this environment's scope.</li>
+      <li>Each episode has a single causal root service (or a single freeze-mandated escalation path).</li>
+      <li>The <code>unseen_tools_nl</code> split comprises 24 episodes per model, producing wider 95% confidence intervals than <code>public_eval</code> (120 episodes) and <code>ood_transfer</code> (80 episodes).</li>
+      <li>Frontier systems were evaluated at fixed high reasoning effort; adaptive per-turn reasoning budgets could reduce token expenditure on Easy and Medium tiers.</li>
+      <li>HTTP 429 rate-limit faults fire deterministically by call index so online RL rollouts and cross-model comparisons remain bit-reproducible.</li>
+    </ul>
+
+    <h2 id="reproduce"><span class="n">8</span>Reproduce</h2>
+    <p>The environment, deterministic baselines, and 8-point anti-reward-hacking audit execute locally on the Python 3.12 standard library. Training and BF16 evaluation scripts live in <code>products/budget-ops-env/colab/</code>.</p>
+    <div class="code-copy-wrap">
+      <button type="button" class="copy-btn no-print" data-copy-target="paper-cmds">Copy</button>
+<pre id="paper-cmds">python tools/foundry.py validate --product budget-ops-env
+python tools/foundry.py eval budget-ops-env --split public_eval --count 120
+python products/budget-ops-env/colab/sft_coldstart.py --help
+python products/budget-ops-env/colab/train_grpo.py --help</pre>
+    </div>
+
+    <h2 id="appendix"><span class="n">A</span>Full evaluation ledger</h2>
+    <div class="tbl-wrap"><table class="data" id="tbl"></table></div>
+    <p class="refs">Source: <code>products/budget-ops-env/evals/frontier_eval.json</code> and <code>products/budget-ops-env/evals/colab_eval.json</code>. Hover any dotted metric in the prose to inspect the underlying evaluation record and sample size.</p>
+  </article>
+</div>
+
+<div class="tip" id="tip"></div>
+<footer>
+  <div class="wrap">
+    <span id="footer-entity">Lydius is operated by SD TECH S.r.l., Rome, Italy.</span>
+    <span class="channels" id="footer-channels"></span>
+  </div>
+</footer>
+<script src="../data/bundle.js"></script>
+<script src="../episode.js"></script>
+<script src="../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Work | Lydius</title>
+  <meta name="description" content="Benchmarks, RL environments, and post-training engagements for AI labs and engineering teams." />
+  <link rel="canonical" href="https://lydius.ai/work.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://lydius.ai/work.html" />
+  <meta property="og:title" content="Work | Lydius" />
+  <meta property="og:description" content="Benchmarks, RL environments, and post-training engagements for AI labs and engineering teams." />
+  <meta property="og:image" content="https://lydius.ai/assets/lydius-og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="work">
+<nav class="top solid" id="nav">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/favicon.svg" alt="" width="26" height="26" />LYDIUS</a>
+    <div class="links">
+      <a class="opt" href="work.html" aria-current="page">Work</a>
+      <a class="opt" href="research.html">Research</a>
+      <a class="opt" href="methods.html">Methods</a>
+      <a class="opt" href="results.html">Results</a>
+      <a class="opt" href="about.html">About</a>
+      <button type="button" class="cta" data-open-brief>Contact</button>
+    </div>
+  </div>
+</nav>
+<main class="wrap">
+  <header class="page-head">
+    <div class="eyebrow">Work</div>
+    <h1>What we build for AI labs and AI teams.</h1>
+    <p class="lede">Three kinds of engagement. Each one concludes with code, datasets, splits, and numbers you can rerun without us.</p>
+    <div class="subnav">
+      <a href="#benchmarks">Benchmarks</a>
+      <a href="#environments">RL environments</a>
+      <a href="#post-training">Post-training</a>
+      <a href="#process">How a project runs</a>
+      <a href="#start">Start a project</a>
+    </div>
+  </header>
+
+  <section class="block" id="benchmarks">
+    <div class="block-grid">
+      <aside><div class="num">I</div><h2>Benchmarks</h2><p>For teams choosing, comparing, or shipping models.</p></aside>
+      <div class="body">
+        <p>Public benchmarks saturate, and static question lists end up in pre-training data. We build evaluation suites from parametric generators so a model cannot have seen the test before taking it.</p>
+        <p>You receive an overall score and a failure map across difficulty tiers, fault families, and structurally shifted variants.</p>
+        <div class="cols2">
+          <div class="box"><h4>You receive</h4><ul><li>Parametric task generator with zero split overlap</li><li>Private holdout with a published SHA-256 commitment</li><li>Deterministic grading harness</li><li>Baseline evaluation across frontier and open models</li><li>Cost against accuracy report with failure breakdown</li></ul></div>
+          <div class="box"><h4>Good fit when</h4><ul><li>Public scores look high while production reliability lags</li><li>You need to compare vendors or model sizes on your workflow</li><li>You plan to publish a benchmark that stays resistant to leakage</li></ul></div>
+        </div>
+        <div class="example"><p>Live benchmarks: InvariantPatch-RL (5-gate mutant-killing code repair across 8 topologies + ExternalBugBench-40), SchemaShift-Bench (1:1 isomorphic OOD twins across 5,760 SQLite migrations), and BudgetOps-RL (structural topology and price shifts).</p><a href="results.html">See results →</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="environments">
+    <div class="block-grid">
+      <aside><div class="num">II</div><h2>RL environments</h2><p>For labs and teams training agents with reinforcement learning.</p></aside>
+      <div class="body">
+        <p>Reinforcement learning requires a world the model can act in and a reward signal it cannot game. We turn operational workflows (databases, infrastructure, APIs, internal tools) into isolated environments graded by deterministic state verifiers.</p>
+        <p>Every environment is attacked prior to handoff by no-op policies, budget loops, and nine hand-written shortcut heuristics. Nothing ships until every exploit fails.</p>
+        <div class="cols2">
+          <div class="box"><h4>You receive</h4><ul><li>Isolated, deterministic environment and tool harness</li><li>Reference VoI solver and 8-point anti-reward-hacking audit</li><li>Disjoint train, validation, public, and OOD splits</li><li>Adapters for TRL GRPO, verifiers, and Gymnasium</li></ul></div>
+          <div class="box"><h4>Good fit when</h4><ul><li>You need verifiable multi-turn task families for RL</li><li>Your current reward uses an LLM judge and suffers from gaming</li><li>You want fast rollouts on CPU with zero external service dependencies</li></ul></div>
+        </div>
+        <div class="example"><p>Specifications: BudgetOps-RL v1.1.0 (6-table microservice triage), SchemaShift-Bench v1.0.0 (3-DB SQLite migration with 10 tail anomalies), and InvariantPatch-RL v1.0.0 (OS-isolated multi-file Python code repair &amp; 100% mutant-kill synthesis).</p><div style="display:flex;gap:14px;flex-wrap:wrap"><a href="environments/budgetops-rl.html">BudgetOps-RL →</a><a href="environments/schemashift-bench.html">SchemaShift-Bench →</a><a href="environments/invariant-patch-rl.html">InvariantPatch-RL →</a></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="post-training">
+    <div class="block-grid">
+      <aside><div class="num">III</div><h2>Post-training</h2><p>For teams cutting inference spend or keeping data in house.</p></aside>
+      <div class="body">
+        <p>We post-train open-weight models (from 4B–9B edge deployments up to 70B+ and MoE) on environments tailored to your task and report the full before and after on held-out splits, including remaining failure modes.</p>
+        <p>The recipe runs on your compute. You keep the weights, trajectories, and evaluation harness.</p>
+        <div class="cols2">
+          <div class="box"><h4>You receive</h4><ul><li>Curated trajectory dataset and reward specification</li><li>Reproducible Stage-1 SFT and Stage-2 GRPO recipe</li><li>Before and after report with 95% bootstrap intervals</li><li>Export-ready checkpoints in safetensors and GGUF</li></ul></div>
+          <div class="box"><h4>Good fit when</h4><ul><li>Frontier API spend is unsustainable at your request volume</li><li>Sensitive operational data cannot leave your VPC or premises</li><li>You need strict policy compliance on a defined tool surface</li></ul></div>
+        </div>
+        <div class="example"><p>Published recipes: 4B and 9B Stage-1 SFT + Stage-2 Dr.GRPO checkpoints, 3-seed causal reward ablations, clean-room OOD transfer, and live GGUF parity studies across BudgetOps-RL, SchemaShift-Bench, and InvariantPatch-RL.</p><a href="research.html">Read the papers →</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="process">
+    <div class="eyebrow">How a project runs</div>
+    <div class="steps">
+      <div class="step"><span>01</span><b>Scope</b><p>A concise technical brief and call to lock the workflow, metrics, and failure boundaries.</p></div>
+      <div class="step"><span>02</span><b>Build</b><p>Generator, environment, and state verifier with reproducible checkpoints you can run early.</p></div>
+      <div class="step"><span>03</span><b>Audit</b><p>Adversarial shortcut policies and the 8-point integrity gate before any result is accepted.</p></div>
+      <div class="step"><span>04</span><b>Handoff</b><p>Clean code, disjoint splits, weights, and evaluation report. Every number reruns without us.</p></div>
+    </div>
+  </section>
+
+  <section class="block" id="start">
+    <div class="contact">
+      <div>
+        <div class="eyebrow">Start a project</div>
+        <h2 style="font-family:var(--serif);font-weight:400;font-size:clamp(32px,3.4vw,46px);line-height:1.08;margin:16px 0 0">Send a short brief.</h2>
+        <div class="who">Select a scope on the right to edit and copy a structured brief in your browser (or launch Gmail / your mail client), or write directly to:</div>
+        <a class="mail" data-email href="mailto:hello@lydius.ai">hello@lydius.ai</a>
+      </div>
+      <div class="templates" id="templates" aria-label="Brief templates"></div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <span id="footer-entity">Lydius is operated by SD TECH S.r.l., Rome, Italy.</span>
+    <span class="channels" id="footer-channels"></span>
+  </div>
+</footer>
+<script src="data/bundle.js"></script>
+<script src="episode.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

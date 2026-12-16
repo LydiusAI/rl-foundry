@@ -1,0 +1,34 @@
+{
+  "slug": "budget-ops-env",
+  "name": "BudgetOps-RL",
+  "kind": "environment",
+  "version": "1.1.0",
+  "status": "trained",
+  "summary": "Deterministic 6-table SQLite multi-turn SRE & FinOps RL environment with connected decoy subgraphs, silent warning passthrough proxies, 4-tier 12-tool Value-of-Information cost pyramid, 7 coupled multi-table fault equations, negated Change Freeze carve-outs, transient HTTP 429 recovery, no feedback oracle, and OOD structural transfer.",
+  "tags": ["rl-environment", "efficiency-rl", "anti-contamination", "multi-turn", "tool-use", "diamond-dag", "change-freeze", "ood-transfer", "sqlite"],
+  "license_code": "Apache-2.0",
+  "license_data": "CC-BY-4.0",
+  "verifier_type": "deterministic_state",
+  "provenance": {
+    "clean_room_attested": true,
+    "origin": "100% synthetic parametric DAG & runbook generator authored in-house",
+    "external_datasets_used": [],
+    "holdout_commitment_sha256": "pending-private-seed"
+  },
+  "entrypoints": {
+    "env_module": "env:BudgetOpsEnv",
+    "generator_module": "generator:BudgetOpsGenerator",
+    "eval_runner": "baselines:run_baseline_suite"
+  },
+  "colab": {
+    "train_script": "products/budget-ops-env/colab/train_grpo.py",
+    "requirements": "products/budget-ops-env/colab/requirements.txt",
+    "recommended_gpu": "L4",
+    "estimated_cu_per_run": 45
+  },
+  "links": {
+    "github": "https://github.com/LydiusAI/rl-foundry/tree/main/products/budget-ops-env",
+    "huggingface_dataset": "",
+    "huggingface_model": ""
+  }
+}

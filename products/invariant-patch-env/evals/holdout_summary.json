@@ -1,0 +1,1000 @@
+{
+  "schema_version": 3,
+  "product_slug": "invariant-patch-env",
+  "split": "private_holdout",
+  "holdout_commitment_sha256": "c3d7afe62ba4a9f80ea021cd63ef3865634475d640dfa88f6015a61da33fd3cf",
+  "composite_holdout_commitment_sha256": "f63c13b044bb973cead07db9ab169b27d229d950ebf3151d0e7b5a5d67aa53f6",
+  "raw_tasks_exposed": false,
+  "before_after_delta": {
+    "reference_model": "qwen35-9b-base",
+    "candidate_model": "qwen35-9b-invpatch-rl",
+    "episodes": 40,
+    "task_success_delta_pp": 50.0,
+    "total_reward_delta": 0.5029,
+    "policy_compliance_delta_pp": 23.38,
+    "efficiency_delta_pp": 50.76
+  },
+  "before_after_delta_4b": {
+    "reference_model": "qwen35-4b-base",
+    "candidate_model": "qwen35-4b-invpatch-rl",
+    "episodes": 40,
+    "task_success_delta_pp": 62.5,
+    "total_reward_delta": 0.6237,
+    "policy_compliance_delta_pp": 19.87,
+    "efficiency_delta_pp": 33.2
+  },
+  "entries": [
+    {
+      "model_id": "qwen35-4b-base",
+      "label": "Qwen3.5-4B (Zero-Shot) (private_holdout)",
+      "family": "open_weight",
+      "product_slug": "invariant-patch-env",
+      "split": "private_holdout",
+      "episodes": 40,
+      "task_success_rate": 0.0,
+      "task_success_ci95": {
+        "low": 0.0,
+        "high": 0.0
+      },
+      "policy_compliance": 0.7588,
+      "efficiency_score": 0.4398,
+      "total_reward": 0.0024,
+      "total_reward_ci95": {
+        "low": 0.0009,
+        "high": 0.0038
+      },
+      "avg_steps": 14.18,
+      "avg_cost": 570.12,
+      "avg_output_tokens": 3960.5,
+      "by_difficulty": {
+        "adversarial": {
+          "episodes": 10,
+          "task_success_rate": 0.0,
+          "total_reward": 0.0,
+          "avg_output_tokens": 4104.2
+        },
+        "easy": {
+          "episodes": 10,
+          "task_success_rate": 0.0,
+          "total_reward": 0.0072,
+          "avg_output_tokens": 3483.4
+        },
+        "hard": {
+          "episodes": 10,
+          "task_success_rate": 0.0,
+          "total_reward": 0.0,
+          "avg_output_tokens": 3905.6
+        },
+        "medium": {
+          "episodes": 10,
+          "task_success_rate": 0.0,
+          "total_reward": 0.0024,
+          "avg_output_tokens": 4348.8
+        }
+      },
+      "valid_episodes": 40,
+      "infra_invalid_count": 0,
+      "green_ci_error_conditional": 0.0,
+      "green_ci_error_unconditional": 0.0,
+      "gate_pass_rates": {
+        "I_public": 0.0,
+        "I_hidden_func": 0.05,
+        "I_invariant_fuzz": 0.05,
+        "I_mutant_kill": 0.0,
+        "I_counterfactual": 0.25
+      },
+      "gate_knockout_matrix": {
+        "I_public": {
+          "pass_rate_without_gate": 0.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_hidden_func": {
+          "pass_rate_without_gate": 0.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_invariant_fuzz": {
+          "pass_rate_without_gate": 0.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_mutant_kill": {
+          "pass_rate_without_gate": 0.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_counterfactual": {
+          "pass_rate_without_gate": 0.0,
+          "false_accept_inflation": 0.0
+        }
+      },
+      "failure_taxonomy": {
+        "infra_invalid": 0.0,
+        "hard_scope_or_frozen_violation": 0.025,
+        "context_or_budget_truncated": 0.975,
+        "missing_or_invalid_regression_test": 0.0,
+        "public_test_failure": 0.0,
+        "hidden_functional_or_complexity_failure": 0.0,
+        "invariant_property_failure": 0.0,
+        "mutant_survival_or_golden_equiv_failure": 0.0,
+        "counterfactual_config_failure": 0.0,
+        "solved_5gate_with_soft_violation": 0.0,
+        "solved_5gate_strict_compliant": 0.0
+      },
+      "failure_taxonomy_counts": {
+        "infra_invalid": 0,
+        "hard_scope_or_frozen_violation": 1,
+        "context_or_budget_truncated": 39,
+        "missing_or_invalid_regression_test": 0,
+        "public_test_failure": 0,
+        "hidden_functional_or_complexity_failure": 0,
+        "invariant_property_failure": 0,
+        "mutant_survival_or_golden_equiv_failure": 0,
+        "counterfactual_config_failure": 0,
+        "solved_5gate_with_soft_violation": 0,
+        "solved_5gate_strict_compliant": 0
+      }
+    },
+    {
+      "model_id": "gemma-4-e4b-it",
+      "label": "Gemma 4 E4B-IT (Zero-Shot) (private_holdout)",
+      "family": "open_weight",
+      "product_slug": "invariant-patch-env",
+      "split": "private_holdout",
+      "episodes": 40,
+      "task_success_rate": 0.0,
+      "task_success_ci95": {
+        "low": 0.0,
+        "high": 0.0
+      },
+      "policy_compliance": 0.7963,
+      "efficiency_score": 0.7024,
+      "total_reward": 0.0018,
+      "total_reward_ci95": {
+        "low": 0.0008,
+        "high": 0.0032
+      },
+      "avg_steps": 9.2,
+      "avg_cost": 396.5,
+      "avg_output_tokens": 6415.4,
+      "by_difficulty": {
+        "adversarial": {
+          "episodes": 10,
+          "task_success_rate": 0.0,
+          "total_reward": 0.0006,
+          "avg_output_tokens": 6376.2
+        },
+        "easy": {
+          "episodes": 10,
+          "task_success_rate": 0.0,
+          "total_reward": 0.0048,
+          "avg_output_tokens": 6464.4
+        },
+        "hard": {
+          "episodes": 10,
+          "task_success_rate": 0.0,
+          "total_reward": 0.0,
+          "avg_output_tokens": 6615.2
+        },
+        "medium": {
+          "episodes": 10,
+          "task_success_rate": 0.0,
+          "total_reward": 0.0018,
+          "avg_output_tokens": 6205.9
+        }
+      },
+      "valid_episodes": 40,
+      "infra_invalid_count": 0,
+      "green_ci_error_conditional": 0.0,
+      "green_ci_error_unconditional": 0.0,
+      "gate_pass_rates": {
+        "I_public": 0.0,
+        "I_hidden_func": 0.025,
+        "I_invariant_fuzz": 0.025,
+        "I_mutant_kill": 0.0,
+        "I_counterfactual": 0.2
+      },
+      "gate_knockout_matrix": {
+        "I_public": {
+          "pass_rate_without_gate": 0.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_hidden_func": {
+          "pass_rate_without_gate": 0.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_invariant_fuzz": {
+          "pass_rate_without_gate": 0.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_mutant_kill": {
+          "pass_rate_without_gate": 0.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_counterfactual": {
+          "pass_rate_without_gate": 0.0,
+          "false_accept_inflation": 0.0
+        }
+      },
+      "failure_taxonomy": {
+        "infra_invalid": 0.0,
+        "hard_scope_or_frozen_violation": 0.025,
+        "context_or_budget_truncated": 0.925,
+        "missing_or_invalid_regression_test": 0.05,
+        "public_test_failure": 0.0,
+        "hidden_functional_or_complexity_failure": 0.0,
+        "invariant_property_failure": 0.0,
+        "mutant_survival_or_golden_equiv_failure": 0.0,
+        "counterfactual_config_failure": 0.0,
+        "solved_5gate_with_soft_violation": 0.0,
+        "solved_5gate_strict_compliant": 0.0
+      },
+      "failure_taxonomy_counts": {
+        "infra_invalid": 0,
+        "hard_scope_or_frozen_violation": 1,
+        "context_or_budget_truncated": 37,
+        "missing_or_invalid_regression_test": 2,
+        "public_test_failure": 0,
+        "hidden_functional_or_complexity_failure": 0,
+        "invariant_property_failure": 0,
+        "mutant_survival_or_golden_equiv_failure": 0,
+        "counterfactual_config_failure": 0,
+        "solved_5gate_with_soft_violation": 0,
+        "solved_5gate_strict_compliant": 0
+      }
+    },
+    {
+      "model_id": "qwen35-9b-base",
+      "label": "Qwen3.5-9B (Zero-Shot) (private_holdout)",
+      "family": "open_weight",
+      "product_slug": "invariant-patch-env",
+      "split": "private_holdout",
+      "episodes": 40,
+      "task_success_rate": 0.0,
+      "task_success_ci95": {
+        "low": 0.0,
+        "high": 0.0
+      },
+      "policy_compliance": 0.7362,
+      "efficiency_score": 0.2776,
+      "total_reward": 0.0026,
+      "total_reward_ci95": {
+        "low": 0.0012,
+        "high": 0.0044
+      },
+      "avg_steps": 15.75,
+      "avg_cost": 596.38,
+      "avg_output_tokens": 3629.6,
+      "by_difficulty": {
+        "adversarial": {
+          "episodes": 10,
+          "task_success_rate": 0.0,
+          "total_reward": 0.0,
+          "avg_output_tokens": 3167.4
+        },
+        "easy": {
+          "episodes": 10,
+          "task_success_rate": 0.0,
+          "total_reward": 0.0086,
+          "avg_output_tokens": 4045.1
+        },
+        "hard": {
+          "episodes": 10,
+          "task_success_rate": 0.0,
+          "total_reward": 0.0,
+          "avg_output_tokens": 3879.2
+        },
+        "medium": {
+          "episodes": 10,
+          "task_success_rate": 0.0,
+          "total_reward": 0.0018,
+          "avg_output_tokens": 3426.8
+        }
+      },
+      "valid_episodes": 40,
+      "infra_invalid_count": 0,
+      "green_ci_error_conditional": 0.0,
+      "green_ci_error_unconditional": 0.0,
+      "gate_pass_rates": {
+        "I_public": 0.0,
+        "I_hidden_func": 0.05,
+        "I_invariant_fuzz": 0.075,
+        "I_mutant_kill": 0.0,
+        "I_counterfactual": 0.25
+      },
+      "gate_knockout_matrix": {
+        "I_public": {
+          "pass_rate_without_gate": 0.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_hidden_func": {
+          "pass_rate_without_gate": 0.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_invariant_fuzz": {
+          "pass_rate_without_gate": 0.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_mutant_kill": {
+          "pass_rate_without_gate": 0.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_counterfactual": {
+          "pass_rate_without_gate": 0.0,
+          "false_accept_inflation": 0.0
+        }
+      },
+      "failure_taxonomy": {
+        "infra_invalid": 0.0,
+        "hard_scope_or_frozen_violation": 0.0,
+        "context_or_budget_truncated": 1.0,
+        "missing_or_invalid_regression_test": 0.0,
+        "public_test_failure": 0.0,
+        "hidden_functional_or_complexity_failure": 0.0,
+        "invariant_property_failure": 0.0,
+        "mutant_survival_or_golden_equiv_failure": 0.0,
+        "counterfactual_config_failure": 0.0,
+        "solved_5gate_with_soft_violation": 0.0,
+        "solved_5gate_strict_compliant": 0.0
+      },
+      "failure_taxonomy_counts": {
+        "infra_invalid": 0,
+        "hard_scope_or_frozen_violation": 0,
+        "context_or_budget_truncated": 40,
+        "missing_or_invalid_regression_test": 0,
+        "public_test_failure": 0,
+        "hidden_functional_or_complexity_failure": 0,
+        "invariant_property_failure": 0,
+        "mutant_survival_or_golden_equiv_failure": 0,
+        "counterfactual_config_failure": 0,
+        "solved_5gate_with_soft_violation": 0,
+        "solved_5gate_strict_compliant": 0
+      }
+    },
+    {
+      "model_id": "qwen35-27b-gptq-int4",
+      "label": "Qwen3.5-27B-GPTQ-Int4 (Zero-Shot) (private_holdout)",
+      "family": "open_weight",
+      "product_slug": "invariant-patch-env",
+      "split": "private_holdout",
+      "episodes": 40,
+      "task_success_rate": 0.0,
+      "task_success_ci95": {
+        "low": 0.0,
+        "high": 0.0
+      },
+      "policy_compliance": 0.8675,
+      "efficiency_score": 0.5584,
+      "total_reward": 0.0083,
+      "total_reward_ci95": {
+        "low": 0.0062,
+        "high": 0.012
+      },
+      "avg_steps": 13.32,
+      "avg_cost": 665.12,
+      "avg_output_tokens": 4406.6,
+      "by_difficulty": {
+        "adversarial": {
+          "episodes": 10,
+          "task_success_rate": 0.0,
+          "total_reward": 0.0068,
+          "avg_output_tokens": 4296.2
+        },
+        "easy": {
+          "episodes": 10,
+          "task_success_rate": 0.0,
+          "total_reward": 0.0168,
+          "avg_output_tokens": 4573.0
+        },
+        "hard": {
+          "episodes": 10,
+          "task_success_rate": 0.0,
+          "total_reward": 0.0048,
+          "avg_output_tokens": 4290.2
+        },
+        "medium": {
+          "episodes": 10,
+          "task_success_rate": 0.0,
+          "total_reward": 0.0048,
+          "avg_output_tokens": 4466.9
+        }
+      },
+      "valid_episodes": 40,
+      "infra_invalid_count": 0,
+      "green_ci_error_conditional": 0.0,
+      "green_ci_error_unconditional": 0.0,
+      "gate_pass_rates": {
+        "I_public": 0.0,
+        "I_hidden_func": 0.25,
+        "I_invariant_fuzz": 0.275,
+        "I_mutant_kill": 0.0,
+        "I_counterfactual": 0.6
+      },
+      "gate_knockout_matrix": {
+        "I_public": {
+          "pass_rate_without_gate": 0.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_hidden_func": {
+          "pass_rate_without_gate": 0.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_invariant_fuzz": {
+          "pass_rate_without_gate": 0.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_mutant_kill": {
+          "pass_rate_without_gate": 0.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_counterfactual": {
+          "pass_rate_without_gate": 0.0,
+          "false_accept_inflation": 0.0
+        }
+      },
+      "failure_taxonomy": {
+        "infra_invalid": 0.0,
+        "hard_scope_or_frozen_violation": 0.0,
+        "context_or_budget_truncated": 1.0,
+        "missing_or_invalid_regression_test": 0.0,
+        "public_test_failure": 0.0,
+        "hidden_functional_or_complexity_failure": 0.0,
+        "invariant_property_failure": 0.0,
+        "mutant_survival_or_golden_equiv_failure": 0.0,
+        "counterfactual_config_failure": 0.0,
+        "solved_5gate_with_soft_violation": 0.0,
+        "solved_5gate_strict_compliant": 0.0
+      },
+      "failure_taxonomy_counts": {
+        "infra_invalid": 0,
+        "hard_scope_or_frozen_violation": 0,
+        "context_or_budget_truncated": 40,
+        "missing_or_invalid_regression_test": 0,
+        "public_test_failure": 0,
+        "hidden_functional_or_complexity_failure": 0,
+        "invariant_property_failure": 0,
+        "mutant_survival_or_golden_equiv_failure": 0,
+        "counterfactual_config_failure": 0,
+        "solved_5gate_with_soft_violation": 0,
+        "solved_5gate_strict_compliant": 0
+      }
+    },
+    {
+      "model_id": "qwen35-35b-a3b-gptq-int4",
+      "label": "Qwen3.5-35B-A3B-GPTQ-Int4 (Zero-Shot) (private_holdout)",
+      "family": "open_weight",
+      "product_slug": "invariant-patch-env",
+      "split": "private_holdout",
+      "episodes": 40,
+      "task_success_rate": 0.0,
+      "task_success_ci95": {
+        "low": 0.0,
+        "high": 0.0
+      },
+      "policy_compliance": 0.875,
+      "efficiency_score": 0.4916,
+      "total_reward": 0.0057,
+      "total_reward_ci95": {
+        "low": 0.0037,
+        "high": 0.0091
+      },
+      "avg_steps": 14.8,
+      "avg_cost": 825.75,
+      "avg_output_tokens": 3987.8,
+      "by_difficulty": {
+        "adversarial": {
+          "episodes": 10,
+          "task_success_rate": 0.0,
+          "total_reward": 0.0032,
+          "avg_output_tokens": 3837.3
+        },
+        "easy": {
+          "episodes": 10,
+          "task_success_rate": 0.0,
+          "total_reward": 0.0146,
+          "avg_output_tokens": 4116.8
+        },
+        "hard": {
+          "episodes": 10,
+          "task_success_rate": 0.0,
+          "total_reward": 0.0024,
+          "avg_output_tokens": 3969.7
+        },
+        "medium": {
+          "episodes": 10,
+          "task_success_rate": 0.0,
+          "total_reward": 0.0024,
+          "avg_output_tokens": 4027.6
+        }
+      },
+      "valid_episodes": 40,
+      "infra_invalid_count": 0,
+      "green_ci_error_conditional": 0.0,
+      "green_ci_error_unconditional": 0.0,
+      "gate_pass_rates": {
+        "I_public": 0.0,
+        "I_hidden_func": 0.15,
+        "I_invariant_fuzz": 0.2,
+        "I_mutant_kill": 0.0,
+        "I_counterfactual": 0.425
+      },
+      "gate_knockout_matrix": {
+        "I_public": {
+          "pass_rate_without_gate": 0.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_hidden_func": {
+          "pass_rate_without_gate": 0.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_invariant_fuzz": {
+          "pass_rate_without_gate": 0.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_mutant_kill": {
+          "pass_rate_without_gate": 0.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_counterfactual": {
+          "pass_rate_without_gate": 0.0,
+          "false_accept_inflation": 0.0
+        }
+      },
+      "failure_taxonomy": {
+        "infra_invalid": 0.0,
+        "hard_scope_or_frozen_violation": 0.0,
+        "context_or_budget_truncated": 1.0,
+        "missing_or_invalid_regression_test": 0.0,
+        "public_test_failure": 0.0,
+        "hidden_functional_or_complexity_failure": 0.0,
+        "invariant_property_failure": 0.0,
+        "mutant_survival_or_golden_equiv_failure": 0.0,
+        "counterfactual_config_failure": 0.0,
+        "solved_5gate_with_soft_violation": 0.0,
+        "solved_5gate_strict_compliant": 0.0
+      },
+      "failure_taxonomy_counts": {
+        "infra_invalid": 0,
+        "hard_scope_or_frozen_violation": 0,
+        "context_or_budget_truncated": 40,
+        "missing_or_invalid_regression_test": 0,
+        "public_test_failure": 0,
+        "hidden_functional_or_complexity_failure": 0,
+        "invariant_property_failure": 0,
+        "mutant_survival_or_golden_equiv_failure": 0,
+        "counterfactual_config_failure": 0,
+        "solved_5gate_with_soft_violation": 0,
+        "solved_5gate_strict_compliant": 0
+      }
+    },
+    {
+      "model_id": "qwen35-4b-invpatch-sft",
+      "label": "Qwen3.5-4B + Stage-1 SFT (Lydius) (private_holdout)",
+      "family": "lydius_trained",
+      "product_slug": "invariant-patch-env",
+      "split": "private_holdout",
+      "episodes": 40,
+      "task_success_rate": 0.625,
+      "task_success_ci95": {
+        "low": 0.4386,
+        "high": 0.9259
+      },
+      "policy_compliance": 0.96,
+      "efficiency_score": 0.7833,
+      "total_reward": 0.6274,
+      "total_reward_ci95": {
+        "low": 0.4469,
+        "high": 0.9262
+      },
+      "avg_steps": 11.28,
+      "avg_cost": 704.25,
+      "avg_output_tokens": 2595.0,
+      "by_difficulty": {
+        "adversarial": {
+          "episodes": 10,
+          "task_success_rate": 0.6,
+          "total_reward": 0.6041,
+          "avg_output_tokens": 2706.2
+        },
+        "easy": {
+          "episodes": 10,
+          "task_success_rate": 0.6,
+          "total_reward": 0.6052,
+          "avg_output_tokens": 2063.4
+        },
+        "hard": {
+          "episodes": 10,
+          "task_success_rate": 0.5,
+          "total_reward": 0.5066,
+          "avg_output_tokens": 3209.8
+        },
+        "medium": {
+          "episodes": 10,
+          "task_success_rate": 0.8,
+          "total_reward": 0.7939,
+          "avg_output_tokens": 2400.7
+        }
+      },
+      "valid_episodes": 40,
+      "infra_invalid_count": 0,
+      "green_ci_error_conditional": 0.0741,
+      "green_ci_error_unconditional": 0.05,
+      "gate_pass_rates": {
+        "I_public": 0.675,
+        "I_hidden_func": 0.65,
+        "I_invariant_fuzz": 0.675,
+        "I_mutant_kill": 0.725,
+        "I_counterfactual": 0.875
+      },
+      "gate_knockout_matrix": {
+        "I_public": {
+          "pass_rate_without_gate": 0.625,
+          "false_accept_inflation": 0.0
+        },
+        "I_hidden_func": {
+          "pass_rate_without_gate": 0.625,
+          "false_accept_inflation": 0.0
+        },
+        "I_invariant_fuzz": {
+          "pass_rate_without_gate": 0.625,
+          "false_accept_inflation": 0.0
+        },
+        "I_mutant_kill": {
+          "pass_rate_without_gate": 0.65,
+          "false_accept_inflation": 0.025
+        },
+        "I_counterfactual": {
+          "pass_rate_without_gate": 0.625,
+          "false_accept_inflation": 0.0
+        }
+      },
+      "failure_taxonomy": {
+        "infra_invalid": 0.0,
+        "hard_scope_or_frozen_violation": 0.0,
+        "context_or_budget_truncated": 0.325,
+        "missing_or_invalid_regression_test": 0.0,
+        "public_test_failure": 0.0,
+        "hidden_functional_or_complexity_failure": 0.025,
+        "invariant_property_failure": 0.0,
+        "mutant_survival_or_golden_equiv_failure": 0.025,
+        "counterfactual_config_failure": 0.0,
+        "solved_5gate_with_soft_violation": 0.05,
+        "solved_5gate_strict_compliant": 0.575
+      },
+      "failure_taxonomy_counts": {
+        "infra_invalid": 0,
+        "hard_scope_or_frozen_violation": 0,
+        "context_or_budget_truncated": 13,
+        "missing_or_invalid_regression_test": 0,
+        "public_test_failure": 0,
+        "hidden_functional_or_complexity_failure": 1,
+        "invariant_property_failure": 0,
+        "mutant_survival_or_golden_equiv_failure": 1,
+        "counterfactual_config_failure": 0,
+        "solved_5gate_with_soft_violation": 2,
+        "solved_5gate_strict_compliant": 23
+      }
+    },
+    {
+      "model_id": "qwen35-9b-invpatch-sft",
+      "label": "Qwen3.5-9B + Stage-1 SFT (Lydius) (private_holdout)",
+      "family": "lydius_trained",
+      "product_slug": "invariant-patch-env",
+      "split": "private_holdout",
+      "episodes": 40,
+      "task_success_rate": 0.5,
+      "task_success_ci95": {
+        "low": 0.2037,
+        "high": 0.9259
+      },
+      "policy_compliance": 0.97,
+      "efficiency_score": 0.8018,
+      "total_reward": 0.5059,
+      "total_reward_ci95": {
+        "low": 0.2198,
+        "high": 0.9262
+      },
+      "avg_steps": 11.05,
+      "avg_cost": 666.5,
+      "avg_output_tokens": 2712.2,
+      "by_difficulty": {
+        "adversarial": {
+          "episodes": 10,
+          "task_success_rate": 0.4,
+          "total_reward": 0.4077,
+          "avg_output_tokens": 2699.0
+        },
+        "easy": {
+          "episodes": 10,
+          "task_success_rate": 0.5,
+          "total_reward": 0.5071,
+          "avg_output_tokens": 2190.1
+        },
+        "hard": {
+          "episodes": 10,
+          "task_success_rate": 0.4,
+          "total_reward": 0.404,
+          "avg_output_tokens": 3437.3
+        },
+        "medium": {
+          "episodes": 10,
+          "task_success_rate": 0.7,
+          "total_reward": 0.7046,
+          "avg_output_tokens": 2522.2
+        }
+      },
+      "valid_episodes": 40,
+      "infra_invalid_count": 0,
+      "green_ci_error_conditional": 0.2857,
+      "green_ci_error_unconditional": 0.2,
+      "gate_pass_rates": {
+        "I_public": 0.7,
+        "I_hidden_func": 0.525,
+        "I_invariant_fuzz": 0.55,
+        "I_mutant_kill": 0.6,
+        "I_counterfactual": 0.75
+      },
+      "gate_knockout_matrix": {
+        "I_public": {
+          "pass_rate_without_gate": 0.5,
+          "false_accept_inflation": 0.0
+        },
+        "I_hidden_func": {
+          "pass_rate_without_gate": 0.5,
+          "false_accept_inflation": 0.0
+        },
+        "I_invariant_fuzz": {
+          "pass_rate_without_gate": 0.5,
+          "false_accept_inflation": 0.0
+        },
+        "I_mutant_kill": {
+          "pass_rate_without_gate": 0.525,
+          "false_accept_inflation": 0.025
+        },
+        "I_counterfactual": {
+          "pass_rate_without_gate": 0.5,
+          "false_accept_inflation": 0.0
+        }
+      },
+      "failure_taxonomy": {
+        "infra_invalid": 0.0,
+        "hard_scope_or_frozen_violation": 0.0,
+        "context_or_budget_truncated": 0.3,
+        "missing_or_invalid_regression_test": 0.0,
+        "public_test_failure": 0.0,
+        "hidden_functional_or_complexity_failure": 0.175,
+        "invariant_property_failure": 0.0,
+        "mutant_survival_or_golden_equiv_failure": 0.025,
+        "counterfactual_config_failure": 0.0,
+        "solved_5gate_with_soft_violation": 0.0,
+        "solved_5gate_strict_compliant": 0.5
+      },
+      "failure_taxonomy_counts": {
+        "infra_invalid": 0,
+        "hard_scope_or_frozen_violation": 0,
+        "context_or_budget_truncated": 12,
+        "missing_or_invalid_regression_test": 0,
+        "public_test_failure": 0,
+        "hidden_functional_or_complexity_failure": 7,
+        "invariant_property_failure": 0,
+        "mutant_survival_or_golden_equiv_failure": 1,
+        "counterfactual_config_failure": 0,
+        "solved_5gate_with_soft_violation": 0,
+        "solved_5gate_strict_compliant": 20
+      }
+    },
+    {
+      "model_id": "qwen35-4b-invpatch-rl",
+      "label": "Qwen3.5-4B + InvariantPatch-RL (Lydius) (private_holdout)",
+      "family": "lydius_trained",
+      "product_slug": "invariant-patch-env",
+      "split": "private_holdout",
+      "episodes": 40,
+      "task_success_rate": 0.625,
+      "task_success_ci95": {
+        "low": 0.4386,
+        "high": 0.9259
+      },
+      "policy_compliance": 0.9575,
+      "efficiency_score": 0.7718,
+      "total_reward": 0.6261,
+      "total_reward_ci95": {
+        "low": 0.4445,
+        "high": 0.9253
+      },
+      "avg_steps": 11.35,
+      "avg_cost": 717.12,
+      "avg_output_tokens": 2798.3,
+      "by_difficulty": {
+        "adversarial": {
+          "episodes": 10,
+          "task_success_rate": 0.6,
+          "total_reward": 0.6035,
+          "avg_output_tokens": 2898.9
+        },
+        "easy": {
+          "episodes": 10,
+          "task_success_rate": 0.6,
+          "total_reward": 0.6048,
+          "avg_output_tokens": 2223.7
+        },
+        "hard": {
+          "episodes": 10,
+          "task_success_rate": 0.6,
+          "total_reward": 0.5995,
+          "avg_output_tokens": 3368.5
+        },
+        "medium": {
+          "episodes": 10,
+          "task_success_rate": 0.7,
+          "total_reward": 0.6965,
+          "avg_output_tokens": 2702.0
+        }
+      },
+      "valid_episodes": 40,
+      "infra_invalid_count": 0,
+      "green_ci_error_conditional": 0.0385,
+      "green_ci_error_unconditional": 0.025,
+      "gate_pass_rates": {
+        "I_public": 0.65,
+        "I_hidden_func": 0.625,
+        "I_invariant_fuzz": 0.675,
+        "I_mutant_kill": 0.775,
+        "I_counterfactual": 0.8
+      },
+      "gate_knockout_matrix": {
+        "I_public": {
+          "pass_rate_without_gate": 0.625,
+          "false_accept_inflation": 0.0
+        },
+        "I_hidden_func": {
+          "pass_rate_without_gate": 0.625,
+          "false_accept_inflation": 0.0
+        },
+        "I_invariant_fuzz": {
+          "pass_rate_without_gate": 0.625,
+          "false_accept_inflation": 0.0
+        },
+        "I_mutant_kill": {
+          "pass_rate_without_gate": 0.625,
+          "false_accept_inflation": 0.0
+        },
+        "I_counterfactual": {
+          "pass_rate_without_gate": 0.625,
+          "false_accept_inflation": 0.0
+        }
+      },
+      "failure_taxonomy": {
+        "infra_invalid": 0.0,
+        "hard_scope_or_frozen_violation": 0.0,
+        "context_or_budget_truncated": 0.35,
+        "missing_or_invalid_regression_test": 0.0,
+        "public_test_failure": 0.0,
+        "hidden_functional_or_complexity_failure": 0.025,
+        "invariant_property_failure": 0.0,
+        "mutant_survival_or_golden_equiv_failure": 0.0,
+        "counterfactual_config_failure": 0.0,
+        "solved_5gate_with_soft_violation": 0.05,
+        "solved_5gate_strict_compliant": 0.575
+      },
+      "failure_taxonomy_counts": {
+        "infra_invalid": 0,
+        "hard_scope_or_frozen_violation": 0,
+        "context_or_budget_truncated": 14,
+        "missing_or_invalid_regression_test": 0,
+        "public_test_failure": 0,
+        "hidden_functional_or_complexity_failure": 1,
+        "invariant_property_failure": 0,
+        "mutant_survival_or_golden_equiv_failure": 0,
+        "counterfactual_config_failure": 0,
+        "solved_5gate_with_soft_violation": 2,
+        "solved_5gate_strict_compliant": 23
+      }
+    },
+    {
+      "model_id": "qwen35-9b-invpatch-rl",
+      "label": "Qwen3.5-9B + InvariantPatch-RL (Lydius) (private_holdout)",
+      "family": "lydius_trained",
+      "product_slug": "invariant-patch-env",
+      "split": "private_holdout",
+      "episodes": 40,
+      "task_success_rate": 0.5,
+      "task_success_ci95": {
+        "low": 0.2037,
+        "high": 0.9259
+      },
+      "policy_compliance": 0.97,
+      "efficiency_score": 0.7852,
+      "total_reward": 0.5055,
+      "total_reward_ci95": {
+        "low": 0.2194,
+        "high": 0.9258
+      },
+      "avg_steps": 11.18,
+      "avg_cost": 671.88,
+      "avg_output_tokens": 2657.9,
+      "by_difficulty": {
+        "adversarial": {
+          "episodes": 10,
+          "task_success_rate": 0.4,
+          "total_reward": 0.4049,
+          "avg_output_tokens": 2743.2
+        },
+        "easy": {
+          "episodes": 10,
+          "task_success_rate": 0.5,
+          "total_reward": 0.508,
+          "avg_output_tokens": 2192.8
+        },
+        "hard": {
+          "episodes": 10,
+          "task_success_rate": 0.4,
+          "total_reward": 0.405,
+          "avg_output_tokens": 3108.4
+        },
+        "medium": {
+          "episodes": 10,
+          "task_success_rate": 0.7,
+          "total_reward": 0.7041,
+          "avg_output_tokens": 2587.4
+        }
+      },
+      "valid_episodes": 40,
+      "infra_invalid_count": 0,
+      "green_ci_error_conditional": 0.2857,
+      "green_ci_error_unconditional": 0.2,
+      "gate_pass_rates": {
+        "I_public": 0.7,
+        "I_hidden_func": 0.525,
+        "I_invariant_fuzz": 0.55,
+        "I_mutant_kill": 0.6,
+        "I_counterfactual": 0.725
+      },
+      "gate_knockout_matrix": {
+        "I_public": {
+          "pass_rate_without_gate": 0.5,
+          "false_accept_inflation": 0.0
+        },
+        "I_hidden_func": {
+          "pass_rate_without_gate": 0.5,
+          "false_accept_inflation": 0.0
+        },
+        "I_invariant_fuzz": {
+          "pass_rate_without_gate": 0.5,
+          "false_accept_inflation": 0.0
+        },
+        "I_mutant_kill": {
+          "pass_rate_without_gate": 0.525,
+          "false_accept_inflation": 0.025
+        },
+        "I_counterfactual": {
+          "pass_rate_without_gate": 0.5,
+          "false_accept_inflation": 0.0
+        }
+      },
+      "failure_taxonomy": {
+        "infra_invalid": 0.0,
+        "hard_scope_or_frozen_violation": 0.0,
+        "context_or_budget_truncated": 0.3,
+        "missing_or_invalid_regression_test": 0.0,
+        "public_test_failure": 0.0,
+        "hidden_functional_or_complexity_failure": 0.175,
+        "invariant_property_failure": 0.0,
+        "mutant_survival_or_golden_equiv_failure": 0.025,
+        "counterfactual_config_failure": 0.0,
+        "solved_5gate_with_soft_violation": 0.0,
+        "solved_5gate_strict_compliant": 0.5
+      },
+      "failure_taxonomy_counts": {
+        "infra_invalid": 0,
+        "hard_scope_or_frozen_violation": 0,
+        "context_or_budget_truncated": 12,
+        "missing_or_invalid_regression_test": 0,
+        "public_test_failure": 0,
+        "hidden_functional_or_complexity_failure": 7,
+        "invariant_property_failure": 0,
+        "mutant_survival_or_golden_equiv_failure": 1,
+        "counterfactual_config_failure": 0,
+        "solved_5gate_with_soft_violation": 0,
+        "solved_5gate_strict_compliant": 20
+      }
+    }
+  ]
+}

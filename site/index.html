@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lydius | Benchmarks and training environments for AI labs</title>
+  <meta name="description" content="Lydius is an independent AI lab in Rome. We build contamination-resistant benchmarks, deterministic RL environments, and post-training pipelines for AI labs." />
+  <link rel="canonical" href="https://lydius.ai/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://lydius.ai/" />
+  <meta property="og:title" content="Lydius | Benchmarks and training environments for AI labs" />
+  <meta property="og:description" content="Independent AI lab in Rome. We build the tests that measure what models can do, and the environments where they learn to do it." />
+  <meta property="og:image" content="https://lydius.ai/assets/lydius-og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://lydius.ai/assets/lydius-og.png" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Lydius",
+    "legalName": "SD TECH S.r.l.",
+    "url": "https://lydius.ai/",
+    "logo": "https://lydius.ai/assets/lydius-avatar.png",
+    "email": "hello@lydius.ai",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Rome",
+      "addressCountry": "IT"
+    },
+    "sameAs": [
+      "https://github.com/LydiusAI",
+      "https://huggingface.co/LydiusAI",
+      "https://x.com/LydiusAI",
+      "https://www.reddit.com/user/LydiusAI"
+    ]
+  }
+  </script>
+</head>
+<body data-page="home">
+
+<nav class="top" id="nav">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/favicon.svg" alt="" width="26" height="26" />LYDIUS</a>
+    <div class="links">
+      <a class="opt" href="work.html">Work</a>
+      <a class="opt" href="research.html">Research</a>
+      <a class="opt" href="methods.html">Methods</a>
+      <a class="opt" href="results.html">Results</a>
+      <a class="opt" href="about.html">About</a>
+      <button type="button" class="cta" data-open-brief>Contact</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="hero">
+  <canvas id="dome" aria-hidden="true"></canvas>
+  <div class="hero-copy">
+    <div class="eyebrow">Independent AI lab · Rome</div>
+    <h1>Benchmarks and training environments for AI labs.</h1>
+    <p>We build the tests that measure what models can do, and the environments where they learn to do it.</p>
+    <div class="actions">
+      <a class="btn gold" href="#research">Latest findings</a>
+      <button type="button" class="btn ghost mono" data-open-brief>Send a technical brief</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="sec" id="research">
+    <div class="wrap">
+      <div class="eyebrow reveal">Latest Research</div>
+      <h2 class="reveal">Where frontier models hit the wall.</h2>
+      <div class="cliff-showcase reveal">
+        <div class="cliff-copy">
+          <div class="kicker">December 2026 · BudgetOps-RL v1.1.0 · Live figures</div>
+          <h3>The difficulty cliff on stateful incident triage</h3>
+          <p>On BudgetOps-RL, our deterministic 6-table SQLite environment with priced tools and change-freeze rules, Claude Sonnet 5.5 averages <span id="home-avg-val" class="tnum">52.5%</span> overall. That average hides an abrupt collapse once convergent diamonds, connected decoy subgraphs, and silent warning proxies appear.</p>
+          <div class="cliff-stats">
+            <div class="cliff-stat"><b id="home-easy-val">100.0%</b><small>Easy tier (8 svc)</small></div>
+            <div class="cliff-stat"><b id="home-med-val">96.7%</b><small>Medium tier (12 svc)</small></div>
+            <div class="cliff-stat"><b class="drop" id="home-hard-val">3.3%</b><small>Hard tier (18 svc)</small></div>
+          </div>
+          <div class="paper-kpis" style="margin:0 0 20px">
+            <span class="kpi-pill">Our 9B-RL: 0.8% → 52.5% (ties Sonnet 5.5, 5.4x fewer tokens)</span>
+            <span class="kpi-pill">Our 4B-RL: 28.8% OOD (beats 4 of 5 frontier models)</span>
+            <span class="kpi-pill gold">0 / 1,540 tool leaks on 274 real-world tasks</span>
+          </div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+            <a class="btn gold sm" href="research/difficulty-cliff.html">Paper I: Frontier cliff &amp; RL →</a>
+            <a class="btn ghost sm mono" href="research/beyond-the-gym.html">Paper II: Real-world transfer →</a>
+            <a class="btn ghost sm mono" href="environments/budgetops-rl.html#inspector">Replay 18-service episode</a>
+          </div>
+        </div>
+        <div class="cliff-fig">
+          <div class="fig-cap">
+            <span>CLAUDE SONNET 5.5 · PUBLIC SPLIT (N=120)</span>
+            <span>HIGH REASONING EFFORT</span>
+          </div>
+          <svg id="home-cliff-svg" viewBox="0 0 500 245" role="img" aria-label="Task success across easy, medium, hard, and adversarial tiers"></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt" id="work">
+    <div class="wrap">
+      <div class="eyebrow reveal">What we build</div>
+      <h2 class="reveal">Three kinds of work, one standard.</h2>
+      <div class="cards">
+        <article class="card reveal">
+          <div class="num">I</div>
+          <h3>Benchmarks</h3>
+          <p>Evaluation suites generated from seeds, so questions cannot leak into pre-training corpora. Each release ships with a private holdout.</p>
+          <details class="more"><summary>Specifications</summary><ul><li>Parametric task generators</li><li>Disjoint SHA-256 splits</li><li>Structural out-of-distribution twins</li><li>Canary markers &amp; holdout commitments</li></ul></details>
+          <p style="margin-top:18px"><a class="link-arrow" href="work.html#benchmarks">How we build them →</a></p>
+        </article>
+        <article class="card reveal">
+          <div class="num">II</div>
+          <h3>RL environments</h3>
+          <p>Multi-turn worlds with tools, budgets, and operational rules, graded directly on final database state. Ready to train on.</p>
+          <details class="more"><summary>Specifications</summary><ul><li>Deterministic, seeded episodes</li><li>State-based verifiers, no LLM judge</li><li>Gymnasium, TRL GRPO, verifiers adapters</li><li>8-point anti-reward-hacking audit</li></ul></details>
+          <p style="margin-top:18px"><a class="link-arrow" href="work.html#environments">How we build them →</a></p>
+        </article>
+        <article class="card reveal">
+          <div class="num">III</div>
+          <h3>Post-training</h3>
+          <p>We train open-weight models on verifiable domain rewards and publish the full before and after, including what still fails.</p>
+          <details class="more"><summary>Specifications</summary><ul><li>SFT cold start + multi-turn GRPO</li><li>4B edge to 70B+ and MoE scales</li><li>safetensors and GGUF deliverables</li><li>Committed eval JSONs for every metric</li></ul></details>
+          <p style="margin-top:18px"><a class="link-arrow" href="work.html#post-training">How we run it →</a></p>
+        </article>
+      </div>
+
+      <div class="artifacts-grid reveal">
+        <div class="artifact-plate">
+          <div>
+            <div class="head"><span class="pill">Audited · v1.1.0</span><span style="font-family:var(--mono);font-size:11.5px;color:var(--mute)">Apache-2.0 / CC-BY-4.0</span></div>
+            <h3>BudgetOps-RL</h3>
+            <p>Six-table SQLite microservice triage and FinOps RL environment with 12 priced tools, 7 coupled multi-table fault equations, negated change-freeze carve-outs, and OOD transfer.</p>
+          </div>
+          <div>
+            <div class="artifact-Specs"><span>18–26 services</span><span>12 tools + finish</span><span>58 eval rows</span><span>8/8 audit checks</span></div>
+            <div style="display:flex;gap:18px;flex-wrap:wrap">
+              <a class="link-arrow" href="environments/budgetops-rl.html">Environment specification &amp; replay →</a>
+              <a class="link-arrow" href="results.html">Leaderboard →</a>
+            </div>
+          </div>
+        </div>
+        <div class="artifact-plate">
+          <div>
+            <div class="head"><span class="pill">Audited · v1.0.0</span><span style="font-family:var(--mono);font-size:11.5px;color:var(--mute)">Apache-2.0 / CC-BY-4.0</span></div>
+            <h3>SchemaShift-Bench</h3>
+            <p>Three-database SQLite stateful schema migration and dirty-data reconciliation benchmark with 10 composable long-tail anomaly operators past row 400 and 1:1 isomorphic OOD twins across 6 disjoint enterprise ontologies.</p>
+          </div>
+          <div>
+            <div class="artifact-Specs"><span>480–2,480 rows</span><span>8 priced tools</span><span>46 eval rows</span><span>8/8 audit checks</span></div>
+            <div style="display:flex;gap:18px;flex-wrap:wrap">
+              <a class="link-arrow" href="environments/schemashift-bench.html">Environment specification &amp; replay →</a>
+              <a class="link-arrow" href="research/schemashift-bench.html">Paper III →</a>
+              <a class="link-arrow" href="results.html?product=schemashift-bench">Leaderboard →</a>
+            </div>
+          </div>
+        </div>
+        <div class="artifact-plate">
+          <div>
+            <div class="head"><span class="pill">Audited · v1.0.0</span><span style="font-family:var(--mono);font-size:11.5px;color:var(--mute)">Apache-2.0 / CC-BY-4.0</span></div>
+            <h3>InvariantPatch-RL</h3>
+            <p>Multi-file Python code-repair and mutant-killing test-synthesis RL environment across 8 topologies inside OS-isolated disposable workers, verified against an abstract spec oracle, 3 golden implementations, 100% semantic mutant kills, and ExternalBugBench-40.</p>
+          </div>
+          <div>
+            <div class="artifact-Specs"><span>8 topologies</span><span>9 priced tools</span><span>98 eval rows</span><span>8/8 audit checks</span></div>
+            <div style="display:flex;gap:18px;flex-wrap:wrap">
+              <a class="link-arrow" href="environments/invariant-patch-rl.html">Environment specification &amp; replay →</a>
+              <a class="link-arrow" href="research/invariant-patch-rl.html">Paper IV →</a>
+              <a class="link-arrow" href="results.html?product=invariant-patch-env">Leaderboard →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="approach">
+    <div class="wrap">
+      <div class="eyebrow reveal">Approach</div>
+      <h2 class="reveal">How we make a score hold up.</h2>
+      <div class="principles">
+        <div class="principle reveal"><span class="rn">I</span><h3>Generated tasks</h3><p>Every task is synthesized from a seed and split salt. There is no static question bank to memorize.</p></div>
+        <div class="principle reveal"><span class="rn">II</span><h3>Deterministic scoring</h3><p>The same actions on the same seed produce the exact same score, graded on final state rather than model prose.</p></div>
+        <div class="principle reveal"><span class="rn">III</span><h3>Attacked before release</h3><p>Every environment must defeat nine shortcut adversaries and pass an 8-point integrity gate before release.</p></div>
+      </div>
+      <p class="reveal" style="margin-top:30px"><a class="link-arrow" href="methods.html">Inspect the methods and live 8-point audit →</a></p>
+    </div>
+  </section>
+
+  <section class="name reveal">
+    <div class="wrap">
+      <div class="eyebrow">The name</div>
+      <p>Lydius comes from <em>lapis Lydius</em>, the dark fine-grained stone Roman assayers used to test gold alloys.</p>
+      <small>PLINY THE ELDER · NATURALIS HISTORIA 33.126</small>
+      <p style="font-family:var(--sans);font-size:14.5px;margin-top:22px"><a class="link-arrow" href="about.html">About the studio →</a></p>
+    </div>
+  </section>
+
+  <section class="sec alt" id="contact" style="padding:92px 0">
+    <div class="wrap contact-strip reveal">
+      <div>
+        <div class="eyebrow">Start a conversation</div>
+        <h2 style="margin-top:12px">Working on a model or evaluation bottleneck?</h2>
+        <p style="color:var(--mute);margin:12px 0 0;max-width:580px">Compose a structured technical brief directly in the browser (copy, Gmail, or mail app), or write to <a data-email href="mailto:hello@lydius.ai" style="color:var(--gold);border-bottom:1px solid rgba(232,186,78,.35)">hello@lydius.ai</a>.</p>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <button type="button" class="btn gold" data-open-brief>Compose a technical brief</button>
+        <a class="btn ghost" href="work.html">Engagement scopes →</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span id="footer-entity">Lydius is operated by SD TECH S.r.l., Rome, Italy.</span>
+    <span class="channels" id="footer-channels"></span>
+  </div>
+</footer>
+
+<script src="data/bundle.js"></script>
+<script src="episode.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

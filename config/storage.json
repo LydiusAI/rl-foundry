@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "local_repo_max_file_mb": 2.0,
+  "local_repo_max_total_mb": 50.0,
+  "min_local_free_gb": 15.0,
+  "windows_drive_mirror_root": "./artifacts-mirror",
+  "colab_drive_mirror_root": "/content/drive/MyDrive/rl-foundry-mirror",
+  "huggingface_staging_namespace": "LydiusAI",
+  "backup_retention_bundles": 14,
+  "backup_min_source_files": 10,
+  "forbidden_local_extensions": [
+    ".safetensors",
+    ".bin",
+    ".pt",
+    ".pth",
+    ".ckpt",
+    ".gguf",
+    ".onnx",
+    ".h5",
+    ".parquet",
+    ".arrow",
+    ".tar.gz",
+    ".zip",
+    ".7z"
+  ],
+  "forbidden_local_dirs": [
+    ".venv",
+    "venv",
+    "node_modules",
+    "hf_cache",
+    "checkpoints",
+    "weights"
+  ]
+}

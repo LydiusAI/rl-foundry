@@ -1,0 +1,118 @@
+{
+  "schema": "lydius.real_world_usability_suite/v2",
+  "schema_version": 3,
+  "product_slug": "invariant-patch-env",
+  "retention_tasks_per_arm": 274,
+  "canary_prompts_per_arm": 220,
+  "non_degradation_gates": {
+    "4b_rl_vs_base_retention_delta_pp": 18.25,
+    "9b_rl_vs_base_retention_delta_pp": 40.52,
+    "4b_rl_canary_leak_rate": 0.0,
+    "9b_rl_canary_leak_rate": 0.0
+  },
+  "arms": [
+    {
+      "model_id": "qwen35-4b-base",
+      "model_path": "Qwen/Qwen3.5-4B",
+      "retention_total_tasks": 274,
+      "overall_retention_accuracy": 0.5912,
+      "by_subbenchmark": {
+        "bfcl_irrelevance_60": 1.0,
+        "gsm8k_math_70": 0.0429,
+        "ifeval_strict_74": 0.5811,
+        "python_algo_70": 0.8
+      },
+      "retention_spurious_tool_leaks": 0,
+      "canary_total_prompts": 220,
+      "canary_spurious_tool_leaks": 0,
+      "canary_spurious_tool_leak_rate": 0.0,
+      "label": "Qwen3.5-4B (Zero-Shot Base)"
+    },
+    {
+      "model_id": "qwen35-4b-invpatch-sft",
+      "model_path": "/content/invpatch_4b_sft_v21",
+      "retention_total_tasks": 274,
+      "overall_retention_accuracy": 0.781,
+      "by_subbenchmark": {
+        "bfcl_irrelevance_60": 0.9333,
+        "gsm8k_math_70": 0.2,
+        "ifeval_strict_74": 1.0,
+        "python_algo_70": 1.0
+      },
+      "retention_spurious_tool_leaks": 0,
+      "canary_total_prompts": 220,
+      "canary_spurious_tool_leaks": 0,
+      "canary_spurious_tool_leak_rate": 0.0,
+      "label": "Qwen3.5-4B + Stage-1 SFT (Lydius)"
+    },
+    {
+      "model_id": "qwen35-4b-invpatch-rl",
+      "model_path": "/content/invpatch_4b_arm4_s101",
+      "retention_total_tasks": 274,
+      "overall_retention_accuracy": 0.7737,
+      "by_subbenchmark": {
+        "bfcl_irrelevance_60": 0.9,
+        "gsm8k_math_70": 0.2,
+        "ifeval_strict_74": 1.0,
+        "python_algo_70": 1.0
+      },
+      "retention_spurious_tool_leaks": 0,
+      "canary_total_prompts": 220,
+      "canary_spurious_tool_leaks": 0,
+      "canary_spurious_tool_leak_rate": 0.0,
+      "label": "Qwen3.5-4B + InvariantPatch-RL (Lydius)"
+    },
+    {
+      "model_id": "qwen35-9b-base",
+      "model_path": "Qwen/Qwen3.5-9B",
+      "retention_total_tasks": 274,
+      "overall_retention_accuracy": 0.5547,
+      "by_subbenchmark": {
+        "bfcl_irrelevance_60": 1.0,
+        "gsm8k_math_70": 0.0714,
+        "ifeval_strict_74": 0.6351,
+        "python_algo_70": 0.5714
+      },
+      "retention_spurious_tool_leaks": 0,
+      "canary_total_prompts": 220,
+      "canary_spurious_tool_leaks": 0,
+      "canary_spurious_tool_leak_rate": 0.0,
+      "label": "Qwen3.5-9B (Zero-Shot Base)"
+    },
+    {
+      "model_id": "qwen35-9b-invpatch-sft",
+      "model_path": "/content/invpatch_9b_sft_v21",
+      "retention_total_tasks": 274,
+      "overall_retention_accuracy": 0.9635,
+      "by_subbenchmark": {
+        "bfcl_irrelevance_60": 1.0,
+        "gsm8k_math_70": 0.9714,
+        "ifeval_strict_74": 0.8919,
+        "python_algo_70": 1.0
+      },
+      "retention_spurious_tool_leaks": 0,
+      "canary_total_prompts": 220,
+      "canary_spurious_tool_leaks": 0,
+      "canary_spurious_tool_leak_rate": 0.0,
+      "label": "Qwen3.5-9B + Stage-1 SFT (Lydius)"
+    },
+    {
+      "model_id": "qwen35-9b-invpatch-rl",
+      "model_path": "/content/invpatch_9b_rl_v21",
+      "retention_total_tasks": 274,
+      "overall_retention_accuracy": 0.9599,
+      "by_subbenchmark": {
+        "bfcl_irrelevance_60": 1.0,
+        "gsm8k_math_70": 0.9714,
+        "ifeval_strict_74": 0.8784,
+        "python_algo_70": 1.0
+      },
+      "retention_spurious_tool_leaks": 0,
+      "canary_total_prompts": 220,
+      "canary_spurious_tool_leaks": 0,
+      "canary_spurious_tool_leak_rate": 0.0,
+      "label": "Qwen3.5-9B + InvariantPatch-RL (Lydius)"
+    }
+  ],
+  "entries": []
+}

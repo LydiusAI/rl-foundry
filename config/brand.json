@@ -1,0 +1,115 @@
+{
+  "schema_version": 2,
+  "studio_name": "Lydius",
+  "legal_entity": "SD TECH S.r.l.",
+  "location": "Rome, Italy (EU)",
+  "pronunciation": "LI-di-us",
+  "tagline": "Deterministic RL environments, anti-contamination benchmarks, and verifiable agentic systems across model scales.",
+  "description": "Independent AI research and engineering studio based in Rome. We build deterministic RL environments, anti-reward-hacking verifiers, contamination-resistant benchmarks, and custom agentic systems, from 4B-9B open models to large frontier deployments.",
+  "website_url": "https://lydius.ai",
+  "github_org": "https://github.com/LydiusAI",
+  "huggingface_org": "https://huggingface.co/LydiusAI",
+  "contact_email": "hello@lydius.ai",
+  "accent_color": "#E8BA4E",
+  "accent_secondary": "#A89480",
+  "channels": {
+    "github": "https://github.com/LydiusAI",
+    "huggingface": "https://huggingface.co/LydiusAI",
+    "x": "https://x.com/LydiusAI",
+    "reddit": "https://www.reddit.com/user/LydiusAI"
+  },
+  "visual_signature": {
+    "bg": "#120D0C",
+    "panel": "#1A1312",
+    "panel_alt": "#241A18",
+    "border": "#3D2723",
+    "grid": "#2C1E1B",
+    "text": "#F2E7D4",
+    "muted": "#B09D87",
+    "gold": "#E8BA4E",
+    "gold_dim": "#916E32",
+    "cinnabar": "#842119",
+    "steel": "#A89480",
+    "success": "#47B881",
+    "danger": "#E05A47",
+    "watermark": "lydius",
+    "font_sans": "Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+    "font_mono": "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+  },
+  "origin": {
+    "latin_term": "Lydius lapis",
+    "headline": "Named after the Roman touchstone.",
+    "summary": "In first-century Rome, Pliny the Elder (Naturalis Historia 33.126) described the Lydius lapis, a dark, fine-grained stone used by assayers to take a metallic streak from a coin or ore and read its gold, silver, and copper proportions down to a scruple. Surface shine meant nothing; friction against the stone exposed the true alloy immediately.",
+    "connection": "AI evaluation and post-training have the same problem today. Saturated benchmarks and demo videos hide reward hacking and data leakage. Lydius exists to provide plain, repeatable tests and verifiable environments that show what a model can actually do."
+  },
+  "request_templates": [
+    {
+      "id": "rl-env-verifier",
+      "title": "Deterministic RL Environment & Verifier Suite",
+      "audience": "AI Labs & Post-Training Teams",
+      "summary": "Turn a multi-step domain workflow (SQL, Ops, APIs, Tool-Use, internal software) into an isolated, deterministic RL gym with anti-reward-hacking audits.",
+      "deliverables": [
+        "Isolated deterministic environment & tool harness",
+        "Reference oracle solver & 8-point anti-reward-hacking audit suite",
+        "Disjoint train/val/public_eval/OOD splits + holdout commitment",
+        "Optional verifiers (Prime Intellect) / TRL / GRPO integration bridge"
+      ],
+      "subject": "[Lydius Scope] Deterministic RL Environment & Verifier Suite",
+      "body_template": "Hi Lydius team,\n\nWe would like to scope a deterministic RL environment and verifier suite.\n\n1. Target workflow & tools:\n2. Target model family / scale (e.g. 4B-9B, 30B-70B, MoE, frontier):\n3. Determinism, sandboxing, or data-privacy constraints:\n4. Desired training/eval integration (TRL, prime-rl/verifiers, custom):\n5. Additional context:\n"
+    },
+    {
+      "id": "parametric-benchmark",
+      "title": "Anti-Contamination Parametric Benchmark & Model Audit",
+      "audience": "AI Labs, Agent Startups & CTOs",
+      "summary": "Measure real agent reliability when public benchmarks are saturated or leaked into pre-training corpora.",
+      "deliverables": [
+        "Parametric / isomorphic task generator with zero split overlap",
+        "Private holdout commitment protocol & deterministic grading harness",
+        "Multi-model baseline evaluation across selected frontier and open models",
+        "Pareto cost-vs-accuracy report with explicit failure-mode breakdown"
+      ],
+      "subject": "[Lydius Scope] Anti-Contamination Parametric Benchmark & Audit",
+      "body_template": "Hi Lydius team,\n\nWe would like to scope an anti-contamination benchmark and model audit.\n\n1. Domain / workflow to evaluate:\n2. Models or internal agents to benchmark:\n3. Key failure modes or policy constraints to detect:\n4. Reporting / reproducibility requirements:\n5. Additional context:\n"
+    },
+    {
+      "id": "custom-post-training",
+      "title": "Custom Post-Training / RLVR Pipeline (Any Scale)",
+      "audience": "AI Startups & Engineering Scaleups",
+      "summary": "Improve task reliability or reduce inference cost by post-training an open-weight model (from 4B-9B edge up to 70B+ or MoE) on verifiable domain rewards.",
+      "deliverables": [
+        "Curated trajectory dataset & reward-shaping specification",
+        "Reproducible SFT + GRPO/RLVR recipe runnable on client compute",
+        "Before/after public and OOD evaluation report with confidence intervals",
+        "Export-ready checkpoints (safetensors / GGUF)"
+      ],
+      "subject": "[Lydius Scope] Custom Post-Training / RLVR Pipeline",
+      "body_template": "Hi Lydius team,\n\nWe would like to scope a custom post-training / RLVR pipeline.\n\n1. Target task and current baseline (model, accuracy, cost/latency):\n2. Target model scale and serving environment (cloud GPU, VPC, on-prem):\n3. Available compute or GPU constraints:\n4. Success criteria (accuracy, compliance, cost target):\n5. Additional context:\n"
+    },
+    {
+      "id": "verifiable-agentic-system",
+      "title": "Bespoke Verifiable Agentic System",
+      "audience": "Tech Companies & Enterprises",
+      "summary": "Design and build a custom agentic system for internal or customer-facing workflows with deterministic regression tests and budget guardrails before deployment.",
+      "deliverables": [
+        "Production agent architecture (frontier, open-weight, or hybrid)",
+        "Deterministic test suite and policy/budget guardrails",
+        "Measured accuracy, latency, and cost trade-offs prior to rollout",
+        "Deployment blueprint (cloud VPC or private/on-prem)"
+      ],
+      "subject": "[Lydius Scope] Bespoke Verifiable Agentic System",
+      "body_template": "Hi Lydius team,\n\nWe would like to scope a bespoke verifiable agentic system.\n\n1. Internal or product workflow to automate:\n2. Existing APIs, databases, or tools to integrate:\n3. Data residency, security, or on-prem constraints:\n4. Primary operational risk (hallucinations, policy violations, API cost):\n5. Additional context:\n"
+    },
+    {
+      "id": "custom-scope",
+      "title": "Custom Engineering Scope",
+      "audience": "Any Technical Team",
+      "summary": "Have a specific evaluation bottleneck, verifier design challenge, or multi-turn agent failure mode that does not fit the templates above? Send a short technical brief.",
+      "deliverables": [
+        "Direct technical scope review with a principal engineer",
+        "Clear problem breakdown, verification plan, and proposed deliverables"
+      ],
+      "subject": "[Lydius Scope] Custom Technical Brief",
+      "body_template": "Hi Lydius team,\n\nHere is the technical bottleneck we are working on:\n\n1. Problem statement:\n2. Current stack / models:\n3. Constraints (privacy, latency, compute, compliance):\n4. What a useful outcome looks like:\n"
+    }
+  ]
+}

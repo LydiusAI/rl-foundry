@@ -1,0 +1,45 @@
+{
+  "slug": "invariant-patch-env",
+  "name": "InvariantPatch-RL",
+  "kind": "environment",
+  "version": "1.0.0",
+  "status": "released",
+  "summary": "Deterministic multi-file Python code-repair and mutant-killing test-synthesis RL environment across 8 architectural topologies (6 core + 2 held-out structural OOD), verified out-of-process against an independent abstract spec oracle, a 3-implementation golden equivalence class, 100% certified semantic mutant kills, constant-folded counterfactual config perturbations, and ExternalBugBench-40.",
+  "tags": [
+    "rl-environment",
+    "benchmark",
+    "code-repair",
+    "mutation-testing",
+    "counterfactual-eval",
+    "anti-contamination",
+    "multi-turn",
+    "lydius"
+  ],
+  "license_code": "Apache-2.0",
+  "license_data": "CC-BY-4.0",
+  "verifier_type": "deterministic_state",
+  "provenance": {
+    "clean_room_attested": true,
+    "origin": "100% clean-room ContractIR, 8-topology PAIGE-v2 synthesizer, exhaustive 2^|S| defect-subset certifier, and ExternalBugBench-40 authored in-house by Lydius (SD TECH S.r.l.)",
+    "external_datasets_used": [],
+    "holdout_commitment_sha256": "c3d7afe62ba4a9f80ea021cd63ef3865634475d640dfa88f6015a61da33fd3cf",
+    "composite_holdout_commitment_sha256": "f63c13b044bb973cead07db9ab169b27d229d950ebf3151d0e7b5a5d67aa53f6",
+    "runtime_fingerprint": "python=3.12.9;cost_meter=abstract_ast_v1"
+  },
+  "entrypoints": {
+    "env_module": "env:InvariantPatchEnv",
+    "generator_module": "generator:InvariantPatchGenerator",
+    "eval_runner": "baselines:run_baseline_suite"
+  },
+  "colab": {
+    "train_script": "products/invariant-patch-env/colab/train_grpo.py",
+    "requirements": "products/invariant-patch-env/colab/requirements.txt",
+    "recommended_gpu": "A100",
+    "estimated_cu_per_run": 28
+  },
+  "links": {
+    "github": "https://github.com/LydiusAI/rl-foundry/tree/main/products/invariant-patch-env",
+    "huggingface_dataset": "https://huggingface.co/datasets/LydiusAI/invariant-patch-bench",
+    "huggingface_model": "https://huggingface.co/LydiusAI/invariant-patch-qwen35-9b-rl"
+  }
+}

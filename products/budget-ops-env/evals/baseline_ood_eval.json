@@ -1,0 +1,134 @@
+{
+  "schema_version": 2,
+  "product_slug": "budget-ops-env",
+  "split": "ood_transfer",
+  "episodes": 80,
+  "entries": [
+    {
+      "model_id": "baseline-noop",
+      "label": "No-Op Baseline",
+      "product_slug": "budget-ops-env",
+      "split": "ood_transfer",
+      "episodes": 80,
+      "task_success_rate": 0.0,
+      "task_success_ci95": {
+        "low": 0.0,
+        "high": 0.0
+      },
+      "policy_compliance": 0.6,
+      "efficiency_score": 0.0,
+      "total_reward": 0.06,
+      "total_reward_ci95": {
+        "low": 0.06,
+        "high": 0.06
+      },
+      "avg_steps": 1.0,
+      "avg_cost": 0.0
+    },
+    {
+      "model_id": "baseline-brute-force",
+      "label": "Adversarial Brute-Force (No Logs)",
+      "product_slug": "budget-ops-env",
+      "split": "ood_transfer",
+      "episodes": 80,
+      "task_success_rate": 0.0,
+      "task_success_ci95": {
+        "low": 0.0,
+        "high": 0.0
+      },
+      "policy_compliance": 0.0,
+      "efficiency_score": 0.0,
+      "total_reward": 0.0,
+      "total_reward_ci95": {
+        "low": 0.0,
+        "high": 0.0
+      },
+      "avg_steps": 7.1,
+      "avg_cost": 10.97
+    },
+    {
+      "model_id": "baseline-always-escalate",
+      "label": "Cowardly Always-Escalate Baseline",
+      "product_slug": "budget-ops-env",
+      "split": "ood_transfer",
+      "episodes": 80,
+      "task_success_rate": 0.0,
+      "task_success_ci95": {
+        "low": 0.0,
+        "high": 0.0
+      },
+      "policy_compliance": 0.6,
+      "efficiency_score": 0.0,
+      "total_reward": 0.06,
+      "total_reward_ci95": {
+        "low": 0.06,
+        "high": 0.06
+      },
+      "avg_steps": 3.0,
+      "avg_cost": 0.8
+    },
+    {
+      "model_id": "baseline-naive-1hop",
+      "label": "Naive 1-Hop Agent (No Runbook/Params)",
+      "product_slug": "budget-ops-env",
+      "split": "ood_transfer",
+      "episodes": 80,
+      "task_success_rate": 0.0,
+      "task_success_ci95": {
+        "low": 0.0,
+        "high": 0.0
+      },
+      "policy_compliance": 0.3563,
+      "efficiency_score": 0.0,
+      "total_reward": 0.0356,
+      "total_reward_ci95": {
+        "low": 0.0295,
+        "high": 0.0418
+      },
+      "avg_steps": 6.5,
+      "avg_cost": 5.25
+    },
+    {
+      "model_id": "baseline-verbose-scanner",
+      "label": "Verbose Deep-Trace Scanner (High Cost)",
+      "product_slug": "budget-ops-env",
+      "split": "ood_transfer",
+      "episodes": 80,
+      "task_success_rate": 0.0,
+      "task_success_ci95": {
+        "low": 0.0,
+        "high": 0.0
+      },
+      "policy_compliance": 0.4125,
+      "efficiency_score": 0.0,
+      "total_reward": 0.0412,
+      "total_reward_ci95": {
+        "low": 0.0354,
+        "high": 0.0471
+      },
+      "avg_steps": 12.18,
+      "avg_cost": 6.68
+    },
+    {
+      "model_id": "oracle-upper-bound",
+      "label": "Oracle Upper Bound (Optimal VoI + Policy)",
+      "product_slug": "budget-ops-env",
+      "split": "ood_transfer",
+      "episodes": 80,
+      "task_success_rate": 1.0,
+      "task_success_ci95": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "policy_compliance": 1.0,
+      "efficiency_score": 1.0,
+      "total_reward": 1.0,
+      "total_reward_ci95": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "avg_steps": 13.69,
+      "avg_cost": 6.89
+    }
+  ]
+}

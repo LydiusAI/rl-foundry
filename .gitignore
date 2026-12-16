@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments (NEVER install heavy ML venvs locally on C:\)
+.venv/
+venv/
+env/
+node_modules/
+
+# Secrets & local-only configs (NEVER commit or push)
+.env
+.env.*
+*.local.*
+config/private_blocklist.local.txt
+secrets/
+*.pem
+*.key
+
+# Runtime status & scratch
+ops/backup/backup_status.json
+.colab-scratch/
+*.log
+
+# Heavy ML / Dataset binaries (MUST live in Google Drive mirror or HuggingFace Hub)
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.gguf
+*.onnx
+*.h5
+*.parquet
+*.arrow
+*.tar.gz
+*.tgz
+*.zip
+*.7z
+*.db
+*.sqlite
+*.sqlite3

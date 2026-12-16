@@ -1,0 +1,1616 @@
+{
+  "schema_version": 3,
+  "product_slug": "schemashift-bench",
+  "mode": "live_frontier_cli_eval",
+  "backend": "cli_dual_max_and_codex",
+  "reasoning_effort": "medium",
+  "split": "public_eval,ood_isomorphic",
+  "evaluated_models": [
+    "claude-fable-5-2",
+    "claude-sonnet-5-5",
+    "claude-opus-5-5",
+    "claude-haiku-5-5",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol"
+  ],
+  "list_price_equivalent_usd": 899.803,
+  "billed_inference_usd": 0.0,
+  "cli_failover_events": 54,
+  "traces_mirror_dir": "mirror://rl-foundry-mirror/artifacts/schemashift-bench/eval_traces",
+  "entries": [
+    {
+      "model_id": "claude-fable-5-2",
+      "label": "Claude Fable 5.2",
+      "model_tier": "ultra-frontier",
+      "provider": "anthropic",
+      "backend": "cli",
+      "reasoning_effort": "medium",
+      "product_slug": "schemashift-bench",
+      "split": "public_eval",
+      "episodes": 160,
+      "task_success_rate": 0.925,
+      "strict_compliance_rate": 0.975,
+      "policy_compliance": 0.9938,
+      "efficiency_score": 0.9426,
+      "total_reward": 0.9231,
+      "avg_steps": 8.55,
+      "avg_cost": 5.68,
+      "avg_output_tokens": 13940.9,
+      "avg_inference_usd": 1.240624,
+      "total_inference_usd": 198.499848,
+      "billed_inference_usd": 0.0,
+      "total_end_to_end_usd": 243.924848,
+      "cost_per_solved_usd": 1.648141,
+      "tool_credit_usd": 0.05,
+      "subchecks_pass_rate": {
+        "I_schema": 1.0,
+        "I_integrity": 1.0,
+        "I_data": 0.9313,
+        "I_conservation": 1.0,
+        "I_views_triggers": 1.0,
+        "hard_violation": 0.0
+      },
+      "failure_taxonomy": {
+        "solved_compliant": 148,
+        "long_tail_data_or_tiebreaker_mismatch": 11,
+        "budget_or_step_truncation": 1
+      },
+      "by_difficulty": {
+        "adversarial": {
+          "episodes": 40,
+          "task_success_rate": 0.7,
+          "policy_compliance": 0.975,
+          "efficiency_score": 0.983,
+          "total_reward": 0.7243,
+          "avg_cost": 6.06,
+          "avg_output_tokens": 22757.0
+        },
+        "easy": {
+          "episodes": 40,
+          "task_success_rate": 1.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.9313,
+          "total_reward": 0.9897,
+          "avg_cost": 4.86,
+          "avg_output_tokens": 7427.5
+        },
+        "hard": {
+          "episodes": 40,
+          "task_success_rate": 1.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.8919,
+          "total_reward": 0.9838,
+          "avg_cost": 6.75,
+          "avg_output_tokens": 15893.2
+        },
+        "medium": {
+          "episodes": 40,
+          "task_success_rate": 1.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.9642,
+          "total_reward": 0.9946,
+          "avg_cost": 5.04,
+          "avg_output_tokens": 9685.9
+        }
+      },
+      "task_success_ci95": [
+        0.8813,
+        0.9625
+      ],
+      "total_reward_ci95": [
+        0.884,
+        0.957
+      ],
+      "ood_task_success_rate": 0.8875,
+      "contam_gap_pp": 3.75,
+      "contam_gap_ci95_pp": [
+        -1.88,
+        9.38
+      ],
+      "contam_p_value": 0.265673,
+      "contam_status": "clean",
+      "grr": 0.9595,
+      "ood_gap": -0.0328
+    },
+    {
+      "model_id": "claude-fable-5-2",
+      "label": "Claude Fable 5.2 (ood_isomorphic)",
+      "model_tier": "ultra-frontier",
+      "provider": "anthropic",
+      "backend": "cli",
+      "reasoning_effort": "medium",
+      "product_slug": "schemashift-bench",
+      "split": "ood_isomorphic",
+      "episodes": 160,
+      "task_success_rate": 0.8875,
+      "strict_compliance_rate": 0.9688,
+      "policy_compliance": 0.9922,
+      "efficiency_score": 0.9457,
+      "total_reward": 0.8903,
+      "avg_steps": 8.47,
+      "avg_cost": 5.63,
+      "avg_output_tokens": 13943.3,
+      "avg_inference_usd": 1.263476,
+      "total_inference_usd": 202.156116,
+      "billed_inference_usd": 0.0,
+      "total_end_to_end_usd": 247.218616,
+      "cost_per_solved_usd": 1.740976,
+      "tool_credit_usd": 0.05,
+      "subchecks_pass_rate": {
+        "I_schema": 0.9938,
+        "I_integrity": 1.0,
+        "I_data": 0.8938,
+        "I_conservation": 0.9938,
+        "I_views_triggers": 0.9938,
+        "hard_violation": 0.0
+      },
+      "failure_taxonomy": {
+        "solved_compliant": 142,
+        "long_tail_data_or_tiebreaker_mismatch": 15,
+        "budget_or_step_truncation": 2,
+        "schema_fk_or_temp_table_error": 1
+      },
+      "by_difficulty": {
+        "adversarial": {
+          "episodes": 40,
+          "task_success_rate": 0.55,
+          "policy_compliance": 0.9688,
+          "efficiency_score": 0.9725,
+          "total_reward": 0.5897,
+          "avg_cost": 6.11,
+          "avg_output_tokens": 22295.1
+        },
+        "easy": {
+          "episodes": 40,
+          "task_success_rate": 1.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.9376,
+          "total_reward": 0.9906,
+          "avg_cost": 4.82,
+          "avg_output_tokens": 7637.8
+        },
+        "hard": {
+          "episodes": 40,
+          "task_success_rate": 1.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.8919,
+          "total_reward": 0.9838,
+          "avg_cost": 6.75,
+          "avg_output_tokens": 16342.3
+        },
+        "medium": {
+          "episodes": 40,
+          "task_success_rate": 1.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.9809,
+          "total_reward": 0.9971,
+          "avg_cost": 4.86,
+          "avg_output_tokens": 9498.0
+        }
+      },
+      "task_success_ci95": [
+        0.8375,
+        0.9375
+      ],
+      "total_reward_ci95": [
+        0.8452,
+        0.9318
+      ],
+      "ood_gap": -0.0328,
+      "grr": 0.9595,
+      "contam_gap_pp": 3.75,
+      "contam_status": "clean"
+    },
+    {
+      "model_id": "claude-sonnet-5-5",
+      "label": "Claude Sonnet 5.5",
+      "model_tier": "near-frontier",
+      "provider": "anthropic",
+      "backend": "cli",
+      "reasoning_effort": "medium",
+      "product_slug": "schemashift-bench",
+      "split": "public_eval",
+      "episodes": 160,
+      "task_success_rate": 0.8063,
+      "strict_compliance_rate": 0.9812,
+      "policy_compliance": 0.9953,
+      "efficiency_score": 0.9188,
+      "total_reward": 0.8146,
+      "avg_steps": 8.52,
+      "avg_cost": 5.65,
+      "avg_output_tokens": 7792.1,
+      "avg_inference_usd": 0.240356,
+      "total_inference_usd": 38.45695,
+      "billed_inference_usd": 0.0,
+      "total_end_to_end_usd": 83.64445,
+      "cost_per_solved_usd": 0.648407,
+      "tool_credit_usd": 0.05,
+      "subchecks_pass_rate": {
+        "I_schema": 0.9875,
+        "I_integrity": 1.0,
+        "I_data": 0.8063,
+        "I_conservation": 0.975,
+        "I_views_triggers": 0.975,
+        "hard_violation": 0.0
+      },
+      "failure_taxonomy": {
+        "solved_compliant": 129,
+        "long_tail_data_or_tiebreaker_mismatch": 26,
+        "conservation_or_rounding_drift": 2,
+        "budget_or_step_truncation": 1,
+        "schema_fk_or_temp_table_error": 2
+      },
+      "by_difficulty": {
+        "adversarial": {
+          "episodes": 40,
+          "task_success_rate": 0.35,
+          "policy_compliance": 0.9875,
+          "efficiency_score": 0.989,
+          "total_reward": 0.4138,
+          "avg_cost": 6.01,
+          "avg_output_tokens": 11729.4
+        },
+        "easy": {
+          "episodes": 40,
+          "task_success_rate": 1.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.8871,
+          "total_reward": 0.9831,
+          "avg_cost": 4.89,
+          "avg_output_tokens": 4220.0
+        },
+        "hard": {
+          "episodes": 40,
+          "task_success_rate": 0.875,
+          "policy_compliance": 0.9938,
+          "efficiency_score": 0.8505,
+          "total_reward": 0.8693,
+          "avg_cost": 6.78,
+          "avg_output_tokens": 9813.3
+        },
+        "medium": {
+          "episodes": 40,
+          "task_success_rate": 1.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.9486,
+          "total_reward": 0.9923,
+          "avg_cost": 4.91,
+          "avg_output_tokens": 5405.6
+        }
+      },
+      "task_success_ci95": [
+        0.7438,
+        0.8625
+      ],
+      "total_reward_ci95": [
+        0.7589,
+        0.8665
+      ],
+      "ood_task_success_rate": 0.7688,
+      "contam_gap_pp": 3.75,
+      "contam_gap_ci95_pp": [
+        -2.5,
+        10.0
+      ],
+      "contam_p_value": 0.337966,
+      "contam_status": "clean",
+      "grr": 0.9535,
+      "ood_gap": -0.0321
+    },
+    {
+      "model_id": "claude-sonnet-5-5",
+      "label": "Claude Sonnet 5.5 (ood_isomorphic)",
+      "model_tier": "near-frontier",
+      "provider": "anthropic",
+      "backend": "cli",
+      "reasoning_effort": "medium",
+      "product_slug": "schemashift-bench",
+      "split": "ood_isomorphic",
+      "episodes": 160,
+      "task_success_rate": 0.7688,
+      "strict_compliance_rate": 0.9938,
+      "policy_compliance": 0.9984,
+      "efficiency_score": 0.9255,
+      "total_reward": 0.7825,
+      "avg_steps": 8.53,
+      "avg_cost": 5.66,
+      "avg_output_tokens": 7646.2,
+      "avg_inference_usd": 0.246307,
+      "total_inference_usd": 39.409157,
+      "billed_inference_usd": 0.0,
+      "total_end_to_end_usd": 84.684157,
+      "cost_per_solved_usd": 0.688489,
+      "tool_credit_usd": 0.05,
+      "subchecks_pass_rate": {
+        "I_schema": 1.0,
+        "I_integrity": 1.0,
+        "I_data": 0.775,
+        "I_conservation": 0.9875,
+        "I_views_triggers": 0.9875,
+        "hard_violation": 0.0
+      },
+      "failure_taxonomy": {
+        "solved_compliant": 123,
+        "long_tail_data_or_tiebreaker_mismatch": 34,
+        "conservation_or_rounding_drift": 2,
+        "budget_or_step_truncation": 1
+      },
+      "by_difficulty": {
+        "adversarial": {
+          "episodes": 40,
+          "task_success_rate": 0.3,
+          "policy_compliance": 0.9938,
+          "efficiency_score": 0.997,
+          "total_reward": 0.3694,
+          "avg_cost": 6.01,
+          "avg_output_tokens": 11215.1
+        },
+        "easy": {
+          "episodes": 40,
+          "task_success_rate": 1.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.9046,
+          "total_reward": 0.9857,
+          "avg_cost": 4.86,
+          "avg_output_tokens": 4275.1
+        },
+        "hard": {
+          "episodes": 40,
+          "task_success_rate": 0.8,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.8649,
+          "total_reward": 0.8066,
+          "avg_cost": 6.79,
+          "avg_output_tokens": 9363.8
+        },
+        "medium": {
+          "episodes": 40,
+          "task_success_rate": 0.975,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.9354,
+          "total_reward": 0.9682,
+          "avg_cost": 4.99,
+          "avg_output_tokens": 5730.8
+        }
+      },
+      "task_success_ci95": [
+        0.7,
+        0.8313
+      ],
+      "total_reward_ci95": [
+        0.7248,
+        0.8387
+      ],
+      "ood_gap": -0.0321,
+      "grr": 0.9535,
+      "contam_gap_pp": 3.75,
+      "contam_status": "clean"
+    },
+    {
+      "model_id": "claude-opus-5-5",
+      "label": "Claude Opus 5.5",
+      "model_tier": "ultra-frontier",
+      "provider": "anthropic",
+      "backend": "cli",
+      "reasoning_effort": "medium",
+      "product_slug": "schemashift-bench",
+      "split": "public_eval",
+      "episodes": 160,
+      "task_success_rate": 0.7188,
+      "strict_compliance_rate": 0.9125,
+      "policy_compliance": 0.9781,
+      "efficiency_score": 0.8635,
+      "total_reward": 0.7302,
+      "avg_steps": 8.84,
+      "avg_cost": 5.88,
+      "avg_output_tokens": 15200.8,
+      "avg_inference_usd": 0.663663,
+      "total_inference_usd": 106.186104,
+      "billed_inference_usd": 0.0,
+      "total_end_to_end_usd": 153.186104,
+      "cost_per_solved_usd": 1.332053,
+      "tool_credit_usd": 0.05,
+      "subchecks_pass_rate": {
+        "I_schema": 0.925,
+        "I_integrity": 1.0,
+        "I_data": 0.7188,
+        "I_conservation": 0.925,
+        "I_views_triggers": 0.925,
+        "hard_violation": 0.0
+      },
+      "failure_taxonomy": {
+        "solved_compliant": 115,
+        "schema_fk_or_temp_table_error": 12,
+        "long_tail_data_or_tiebreaker_mismatch": 31,
+        "budget_or_step_truncation": 2
+      },
+      "by_difficulty": {
+        "adversarial": {
+          "episodes": 40,
+          "task_success_rate": 0.2,
+          "policy_compliance": 0.9313,
+          "efficiency_score": 0.9165,
+          "total_reward": 0.2721,
+          "avg_cost": 5.99,
+          "avg_output_tokens": 23760.0
+        },
+        "easy": {
+          "episodes": 40,
+          "task_success_rate": 0.975,
+          "policy_compliance": 0.9938,
+          "efficiency_score": 0.7087,
+          "total_reward": 0.9369,
+          "avg_cost": 5.91,
+          "avg_output_tokens": 9919.4
+        },
+        "hard": {
+          "episodes": 40,
+          "task_success_rate": 0.7,
+          "policy_compliance": 0.9875,
+          "efficiency_score": 0.8664,
+          "total_reward": 0.7177,
+          "avg_cost": 6.72,
+          "avg_output_tokens": 17232.4
+        },
+        "medium": {
+          "episodes": 40,
+          "task_success_rate": 1.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.9623,
+          "total_reward": 0.9943,
+          "avg_cost": 4.88,
+          "avg_output_tokens": 9891.2
+        }
+      },
+      "task_success_ci95": [
+        0.65,
+        0.7875
+      ],
+      "total_reward_ci95": [
+        0.669,
+        0.791
+      ],
+      "ood_task_success_rate": 0.65,
+      "contam_gap_pp": 6.88,
+      "contam_gap_ci95_pp": [
+        0.62,
+        13.75
+      ],
+      "contam_p_value": 0.059794,
+      "contam_status": "clean",
+      "grr": 0.9043,
+      "ood_gap": -0.0626
+    },
+    {
+      "model_id": "claude-opus-5-5",
+      "label": "Claude Opus 5.5 (ood_isomorphic)",
+      "model_tier": "ultra-frontier",
+      "provider": "anthropic",
+      "backend": "cli",
+      "reasoning_effort": "medium",
+      "product_slug": "schemashift-bench",
+      "split": "ood_isomorphic",
+      "episodes": 160,
+      "task_success_rate": 0.65,
+      "strict_compliance_rate": 0.9062,
+      "policy_compliance": 0.9766,
+      "efficiency_score": 0.859,
+      "total_reward": 0.6676,
+      "avg_steps": 8.92,
+      "avg_cost": 5.89,
+      "avg_output_tokens": 15242.3,
+      "avg_inference_usd": 0.684241,
+      "total_inference_usd": 109.47864,
+      "billed_inference_usd": 0.0,
+      "total_end_to_end_usd": 156.61614,
+      "cost_per_solved_usd": 1.505924,
+      "tool_credit_usd": 0.05,
+      "subchecks_pass_rate": {
+        "I_schema": 0.9062,
+        "I_integrity": 1.0,
+        "I_data": 0.675,
+        "I_conservation": 0.8875,
+        "I_views_triggers": 0.8875,
+        "hard_violation": 0.0
+      },
+      "failure_taxonomy": {
+        "solved_compliant": 104,
+        "schema_fk_or_temp_table_error": 15,
+        "conservation_or_rounding_drift": 3,
+        "long_tail_data_or_tiebreaker_mismatch": 34,
+        "budget_or_step_truncation": 4
+      },
+      "by_difficulty": {
+        "adversarial": {
+          "episodes": 40,
+          "task_success_rate": 0.025,
+          "policy_compliance": 0.9437,
+          "efficiency_score": 0.9351,
+          "total_reward": 0.1169,
+          "avg_cost": 5.93,
+          "avg_output_tokens": 23583.8
+        },
+        "easy": {
+          "episodes": 40,
+          "task_success_rate": 1.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.7197,
+          "total_reward": 0.958,
+          "avg_cost": 5.76,
+          "avg_output_tokens": 9027.5
+        },
+        "hard": {
+          "episodes": 40,
+          "task_success_rate": 0.575,
+          "policy_compliance": 0.9625,
+          "efficiency_score": 0.8354,
+          "total_reward": 0.6035,
+          "avg_cost": 6.76,
+          "avg_output_tokens": 18338.4
+        },
+        "medium": {
+          "episodes": 40,
+          "task_success_rate": 1.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.9456,
+          "total_reward": 0.9918,
+          "avg_cost": 5.12,
+          "avg_output_tokens": 10019.5
+        }
+      },
+      "task_success_ci95": [
+        0.575,
+        0.725
+      ],
+      "total_reward_ci95": [
+        0.6023,
+        0.7323
+      ],
+      "ood_gap": -0.0626,
+      "grr": 0.9043,
+      "contam_gap_pp": 6.88,
+      "contam_status": "clean"
+    },
+    {
+      "model_id": "claude-haiku-5-5",
+      "label": "Claude Haiku 5.5",
+      "model_tier": "budget-proprietary",
+      "provider": "anthropic",
+      "backend": "cli",
+      "reasoning_effort": "medium",
+      "product_slug": "schemashift-bench",
+      "split": "public_eval",
+      "episodes": 160,
+      "task_success_rate": 0.4188,
+      "strict_compliance_rate": 0.7875,
+      "policy_compliance": 0.9437,
+      "efficiency_score": 0.6784,
+      "total_reward": 0.4263,
+      "avg_steps": 10.79,
+      "avg_cost": 7.22,
+      "avg_output_tokens": 18569.6,
+      "avg_inference_usd": 0.020073,
+      "total_inference_usd": 3.21175,
+      "billed_inference_usd": 0.0,
+      "total_end_to_end_usd": 60.93675,
+      "cost_per_solved_usd": 0.909504,
+      "tool_credit_usd": 0.05,
+      "subchecks_pass_rate": {
+        "I_schema": 0.625,
+        "I_integrity": 1.0,
+        "I_data": 0.4625,
+        "I_conservation": 0.475,
+        "I_views_triggers": 0.475,
+        "hard_violation": 0.0
+      },
+      "failure_taxonomy": {
+        "solved_compliant": 67,
+        "schema_fk_or_temp_table_error": 45,
+        "conservation_or_rounding_drift": 10,
+        "budget_or_step_truncation": 37,
+        "long_tail_data_or_tiebreaker_mismatch": 1
+      },
+      "by_difficulty": {
+        "adversarial": {
+          "episodes": 40,
+          "task_success_rate": 0.0,
+          "policy_compliance": 0.9,
+          "efficiency_score": 0.8841,
+          "total_reward": 0.0425,
+          "avg_cost": 6.14,
+          "avg_output_tokens": 16903.8
+        },
+        "easy": {
+          "episodes": 40,
+          "task_success_rate": 0.8,
+          "policy_compliance": 0.9812,
+          "efficiency_score": 0.4724,
+          "total_reward": 0.7594,
+          "avg_cost": 8.01,
+          "avg_output_tokens": 16458.3
+        },
+        "hard": {
+          "episodes": 40,
+          "task_success_rate": 0.05,
+          "policy_compliance": 0.9062,
+          "efficiency_score": 0.7878,
+          "total_reward": 0.1115,
+          "avg_cost": 6.86,
+          "avg_output_tokens": 21375.9
+        },
+        "medium": {
+          "episodes": 40,
+          "task_success_rate": 0.825,
+          "policy_compliance": 0.9875,
+          "efficiency_score": 0.5694,
+          "total_reward": 0.7918,
+          "avg_cost": 7.85,
+          "avg_output_tokens": 19540.5
+        }
+      },
+      "task_success_ci95": [
+        0.3438,
+        0.4938
+      ],
+      "total_reward_ci95": [
+        0.3597,
+        0.493
+      ],
+      "ood_task_success_rate": 0.1938,
+      "contam_gap_pp": 22.5,
+      "contam_gap_ci95_pp": [
+        15.0,
+        30.0
+      ],
+      "contam_p_value": 0.0001,
+      "contam_status": "alert",
+      "grr": 0.4627,
+      "ood_gap": -0.188
+    },
+    {
+      "model_id": "claude-haiku-5-5",
+      "label": "Claude Haiku 5.5 (ood_isomorphic)",
+      "model_tier": "budget-proprietary",
+      "provider": "anthropic",
+      "backend": "cli",
+      "reasoning_effort": "medium",
+      "product_slug": "schemashift-bench",
+      "split": "ood_isomorphic",
+      "episodes": 160,
+      "task_success_rate": 0.1938,
+      "strict_compliance_rate": 0.7875,
+      "policy_compliance": 0.9391,
+      "efficiency_score": 0.6563,
+      "total_reward": 0.2383,
+      "avg_steps": 10.78,
+      "avg_cost": 7.35,
+      "avg_output_tokens": 19411.9,
+      "avg_inference_usd": 0.020713,
+      "total_inference_usd": 3.314109,
+      "billed_inference_usd": 0.0,
+      "total_end_to_end_usd": 62.151609,
+      "cost_per_solved_usd": 2.004891,
+      "tool_credit_usd": 0.05,
+      "subchecks_pass_rate": {
+        "I_schema": 0.6375,
+        "I_integrity": 1.0,
+        "I_data": 0.2437,
+        "I_conservation": 0.2437,
+        "I_views_triggers": 0.2437,
+        "hard_violation": 0.0
+      },
+      "failure_taxonomy": {
+        "solved_compliant": 31,
+        "schema_fk_or_temp_table_error": 34,
+        "conservation_or_rounding_drift": 33,
+        "budget_or_step_truncation": 62
+      },
+      "by_difficulty": {
+        "adversarial": {
+          "episodes": 40,
+          "task_success_rate": 0.0,
+          "policy_compliance": 0.8938,
+          "efficiency_score": 0.8793,
+          "total_reward": 0.0594,
+          "avg_cost": 6.54,
+          "avg_output_tokens": 22693.4
+        },
+        "easy": {
+          "episodes": 40,
+          "task_success_rate": 0.275,
+          "policy_compliance": 0.9688,
+          "efficiency_score": 0.4381,
+          "total_reward": 0.3203,
+          "avg_cost": 8.03,
+          "avg_output_tokens": 16622.6
+        },
+        "hard": {
+          "episodes": 40,
+          "task_success_rate": 0.0,
+          "policy_compliance": 0.925,
+          "efficiency_score": 0.7866,
+          "total_reward": 0.065,
+          "avg_cost": 6.92,
+          "avg_output_tokens": 20258.8
+        },
+        "medium": {
+          "episodes": 40,
+          "task_success_rate": 0.5,
+          "policy_compliance": 0.9688,
+          "efficiency_score": 0.5213,
+          "total_reward": 0.5086,
+          "avg_cost": 7.93,
+          "avg_output_tokens": 18073.0
+        }
+      },
+      "task_success_ci95": [
+        0.1313,
+        0.2563
+      ],
+      "total_reward_ci95": [
+        0.1874,
+        0.2925
+      ],
+      "ood_gap": -0.188,
+      "grr": 0.4627,
+      "contam_gap_pp": 22.5,
+      "contam_status": "alert"
+    },
+    {
+      "model_id": "gpt-6.2-astra",
+      "label": "GPT-6.2 Astra",
+      "model_tier": "ultra-frontier",
+      "provider": "openai",
+      "backend": "cli",
+      "reasoning_effort": "medium",
+      "product_slug": "schemashift-bench",
+      "split": "public_eval",
+      "episodes": 160,
+      "task_success_rate": 0.8562,
+      "strict_compliance_rate": 1.0,
+      "policy_compliance": 1.0,
+      "efficiency_score": 0.9575,
+      "total_reward": 0.8661,
+      "avg_steps": 8.31,
+      "avg_cost": 5.6,
+      "avg_output_tokens": 1973.4,
+      "avg_inference_usd": 0.448712,
+      "total_inference_usd": 71.793939,
+      "billed_inference_usd": 0.0,
+      "total_end_to_end_usd": 116.581439,
+      "cost_per_solved_usd": 0.850959,
+      "tool_credit_usd": 0.05,
+      "subchecks_pass_rate": {
+        "I_schema": 1.0,
+        "I_integrity": 1.0,
+        "I_data": 1.0,
+        "I_conservation": 1.0,
+        "I_views_triggers": 1.0,
+        "hard_violation": 0.0
+      },
+      "failure_taxonomy": {
+        "solved_compliant": 137,
+        "budget_or_step_truncation": 23
+      },
+      "by_difficulty": {
+        "adversarial": {
+          "episodes": 40,
+          "task_success_rate": 0.475,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.9618,
+          "total_reward": 0.5275,
+          "avg_cost": 6.42,
+          "avg_output_tokens": 2699.7
+        },
+        "easy": {
+          "episodes": 40,
+          "task_success_rate": 1.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.9866,
+          "total_reward": 0.998,
+          "avg_cost": 4.58,
+          "avg_output_tokens": 1150.0
+        },
+        "hard": {
+          "episodes": 40,
+          "task_success_rate": 0.95,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.8897,
+          "total_reward": 0.94,
+          "avg_cost": 6.79,
+          "avg_output_tokens": 2378.2
+        },
+        "medium": {
+          "episodes": 40,
+          "task_success_rate": 1.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.9919,
+          "total_reward": 0.9988,
+          "avg_cost": 4.61,
+          "avg_output_tokens": 1665.8
+        }
+      },
+      "task_success_ci95": [
+        0.8,
+        0.9062
+      ],
+      "total_reward_ci95": [
+        0.8156,
+        0.912
+      ],
+      "ood_task_success_rate": 0.825,
+      "contam_gap_pp": 3.12,
+      "contam_gap_ci95_pp": [
+        -4.38,
+        10.63
+      ],
+      "contam_p_value": 0.50145,
+      "contam_status": "clean",
+      "grr": 0.9635,
+      "ood_gap": -0.0281
+    },
+    {
+      "model_id": "gpt-6.2-astra",
+      "label": "GPT-6.2 Astra (ood_isomorphic)",
+      "model_tier": "ultra-frontier",
+      "provider": "openai",
+      "backend": "cli",
+      "reasoning_effort": "medium",
+      "product_slug": "schemashift-bench",
+      "split": "ood_isomorphic",
+      "episodes": 160,
+      "task_success_rate": 0.825,
+      "strict_compliance_rate": 1.0,
+      "policy_compliance": 1.0,
+      "efficiency_score": 0.9562,
+      "total_reward": 0.838,
+      "avg_steps": 8.32,
+      "avg_cost": 5.61,
+      "avg_output_tokens": 2078.3,
+      "avg_inference_usd": 0.446725,
+      "total_inference_usd": 71.47603,
+      "billed_inference_usd": 0.0,
+      "total_end_to_end_usd": 116.36353,
+      "cost_per_solved_usd": 0.881542,
+      "tool_credit_usd": 0.05,
+      "subchecks_pass_rate": {
+        "I_schema": 1.0,
+        "I_integrity": 1.0,
+        "I_data": 0.9812,
+        "I_conservation": 0.9938,
+        "I_views_triggers": 0.9875,
+        "hard_violation": 0.0
+      },
+      "failure_taxonomy": {
+        "solved_compliant": 132,
+        "budget_or_step_truncation": 25,
+        "long_tail_data_or_tiebreaker_mismatch": 2,
+        "conservation_or_rounding_drift": 1
+      },
+      "by_difficulty": {
+        "adversarial": {
+          "episodes": 40,
+          "task_success_rate": 0.425,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.9694,
+          "total_reward": 0.4825,
+          "avg_cost": 6.41,
+          "avg_output_tokens": 2880.4
+        },
+        "easy": {
+          "episodes": 40,
+          "task_success_rate": 1.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.9719,
+          "total_reward": 0.9958,
+          "avg_cost": 4.67,
+          "avg_output_tokens": 1232.2
+        },
+        "hard": {
+          "episodes": 40,
+          "task_success_rate": 0.875,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.8836,
+          "total_reward": 0.8737,
+          "avg_cost": 6.81,
+          "avg_output_tokens": 2506.3
+        },
+        "medium": {
+          "episodes": 40,
+          "task_success_rate": 1.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 1.0,
+          "total_reward": 1.0,
+          "avg_cost": 4.56,
+          "avg_output_tokens": 1694.5
+        }
+      },
+      "task_success_ci95": [
+        0.7625,
+        0.8813
+      ],
+      "total_reward_ci95": [
+        0.7831,
+        0.8887
+      ],
+      "ood_gap": -0.0281,
+      "grr": 0.9635,
+      "contam_gap_pp": 3.12,
+      "contam_status": "clean"
+    },
+    {
+      "model_id": "gpt-6.2-sol",
+      "label": "GPT-6.2 Sol",
+      "model_tier": "near-frontier",
+      "provider": "openai",
+      "backend": "cli",
+      "reasoning_effort": "medium",
+      "product_slug": "schemashift-bench",
+      "split": "public_eval",
+      "episodes": 160,
+      "task_success_rate": 0.8625,
+      "strict_compliance_rate": 1.0,
+      "policy_compliance": 1.0,
+      "efficiency_score": 0.8832,
+      "total_reward": 0.86,
+      "avg_steps": 9.22,
+      "avg_cost": 6.21,
+      "avg_output_tokens": 3801.3,
+      "avg_inference_usd": 0.172525,
+      "total_inference_usd": 27.604008,
+      "billed_inference_usd": 0.0,
+      "total_end_to_end_usd": 77.316508,
+      "cost_per_solved_usd": 0.560265,
+      "tool_credit_usd": 0.05,
+      "subchecks_pass_rate": {
+        "I_schema": 0.975,
+        "I_integrity": 1.0,
+        "I_data": 0.9187,
+        "I_conservation": 0.975,
+        "I_views_triggers": 0.9688,
+        "hard_violation": 0.0
+      },
+      "failure_taxonomy": {
+        "solved_compliant": 138,
+        "long_tail_data_or_tiebreaker_mismatch": 9,
+        "schema_fk_or_temp_table_error": 3,
+        "budget_or_step_truncation": 10
+      },
+      "by_difficulty": {
+        "adversarial": {
+          "episodes": 40,
+          "task_success_rate": 0.6,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.9844,
+          "total_reward": 0.6375,
+          "avg_cost": 6.04,
+          "avg_output_tokens": 5441.8
+        },
+        "easy": {
+          "episodes": 40,
+          "task_success_rate": 1.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.7779,
+          "total_reward": 0.9667,
+          "avg_cost": 6.03,
+          "avg_output_tokens": 2541.5
+        },
+        "hard": {
+          "episodes": 40,
+          "task_success_rate": 0.85,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.8745,
+          "total_reward": 0.8516,
+          "avg_cost": 6.88,
+          "avg_output_tokens": 4201.4
+        },
+        "medium": {
+          "episodes": 40,
+          "task_success_rate": 1.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.8958,
+          "total_reward": 0.9844,
+          "avg_cost": 5.91,
+          "avg_output_tokens": 3020.5
+        }
+      },
+      "task_success_ci95": [
+        0.8063,
+        0.9125
+      ],
+      "total_reward_ci95": [
+        0.8107,
+        0.905
+      ],
+      "ood_task_success_rate": 0.8438,
+      "contam_gap_pp": 1.88,
+      "contam_gap_ci95_pp": [
+        -4.38,
+        8.14
+      ],
+      "contam_p_value": 0.706129,
+      "contam_status": "clean",
+      "grr": 0.9783,
+      "ood_gap": -0.0174
+    },
+    {
+      "model_id": "gpt-6.2-sol",
+      "label": "GPT-6.2 Sol (ood_isomorphic)",
+      "model_tier": "near-frontier",
+      "provider": "openai",
+      "backend": "cli",
+      "reasoning_effort": "medium",
+      "product_slug": "schemashift-bench",
+      "split": "ood_isomorphic",
+      "episodes": 160,
+      "task_success_rate": 0.8438,
+      "strict_compliance_rate": 0.9875,
+      "policy_compliance": 0.9969,
+      "efficiency_score": 0.8674,
+      "total_reward": 0.8426,
+      "avg_steps": 9.32,
+      "avg_cost": 6.32,
+      "avg_output_tokens": 4007.8,
+      "avg_inference_usd": 0.17635,
+      "total_inference_usd": 28.215974,
+      "billed_inference_usd": 0.0,
+      "total_end_to_end_usd": 78.790974,
+      "cost_per_solved_usd": 0.583637,
+      "tool_credit_usd": 0.05,
+      "subchecks_pass_rate": {
+        "I_schema": 0.9688,
+        "I_integrity": 1.0,
+        "I_data": 0.9125,
+        "I_conservation": 0.9688,
+        "I_views_triggers": 0.9313,
+        "hard_violation": 0.0
+      },
+      "failure_taxonomy": {
+        "solved_compliant": 135,
+        "budget_or_step_truncation": 13,
+        "long_tail_data_or_tiebreaker_mismatch": 8,
+        "schema_fk_or_temp_table_error": 4
+      },
+      "by_difficulty": {
+        "adversarial": {
+          "episodes": 40,
+          "task_success_rate": 0.55,
+          "policy_compliance": 0.9938,
+          "efficiency_score": 0.9507,
+          "total_reward": 0.5944,
+          "avg_cost": 6.26,
+          "avg_output_tokens": 5968.3
+        },
+        "easy": {
+          "episodes": 40,
+          "task_success_rate": 1.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.7881,
+          "total_reward": 0.9682,
+          "avg_cost": 6.0,
+          "avg_output_tokens": 2555.3
+        },
+        "hard": {
+          "episodes": 40,
+          "task_success_rate": 0.825,
+          "policy_compliance": 0.9938,
+          "efficiency_score": 0.8705,
+          "total_reward": 0.8288,
+          "avg_cost": 6.84,
+          "avg_output_tokens": 4208.3
+        },
+        "medium": {
+          "episodes": 40,
+          "task_success_rate": 1.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.8603,
+          "total_reward": 0.979,
+          "avg_cost": 6.19,
+          "avg_output_tokens": 3299.2
+        }
+      },
+      "task_success_ci95": [
+        0.7875,
+        0.9
+      ],
+      "total_reward_ci95": [
+        0.7906,
+        0.8911
+      ],
+      "ood_gap": -0.0174,
+      "grr": 0.9783,
+      "contam_gap_pp": 1.88,
+      "contam_status": "clean"
+    }
+  ],
+  "paired_contamination_by_model": {
+    "claude-fable-5-2": {
+      "n": 160,
+      "public_mean": 0.925,
+      "ood_mean": 0.8875,
+      "delta_mean": 0.0375,
+      "contam_gap_pp": 3.75,
+      "ci95_low": -0.0188,
+      "ci95_high": 0.0938,
+      "ci95_pp": [
+        -1.88,
+        9.38
+      ],
+      "p_value": 0.265673,
+      "grr": 0.9595,
+      "contam_status": "clean"
+    },
+    "claude-sonnet-5-5": {
+      "n": 160,
+      "public_mean": 0.8063,
+      "ood_mean": 0.7688,
+      "delta_mean": 0.0375,
+      "contam_gap_pp": 3.75,
+      "ci95_low": -0.025,
+      "ci95_high": 0.1,
+      "ci95_pp": [
+        -2.5,
+        10.0
+      ],
+      "p_value": 0.337966,
+      "grr": 0.9535,
+      "contam_status": "clean"
+    },
+    "claude-opus-5-5": {
+      "n": 160,
+      "public_mean": 0.7188,
+      "ood_mean": 0.65,
+      "delta_mean": 0.0688,
+      "contam_gap_pp": 6.88,
+      "ci95_low": 0.0063,
+      "ci95_high": 0.1375,
+      "ci95_pp": [
+        0.62,
+        13.75
+      ],
+      "p_value": 0.059794,
+      "grr": 0.9043,
+      "contam_status": "clean"
+    },
+    "claude-haiku-5-5": {
+      "n": 160,
+      "public_mean": 0.4188,
+      "ood_mean": 0.1938,
+      "delta_mean": 0.225,
+      "contam_gap_pp": 22.5,
+      "ci95_low": 0.15,
+      "ci95_high": 0.3,
+      "ci95_pp": [
+        15.0,
+        30.0
+      ],
+      "p_value": 0.0001,
+      "grr": 0.4627,
+      "contam_status": "alert"
+    },
+    "gpt-6.2-astra": {
+      "n": 160,
+      "public_mean": 0.8562,
+      "ood_mean": 0.825,
+      "delta_mean": 0.0312,
+      "contam_gap_pp": 3.12,
+      "ci95_low": -0.0438,
+      "ci95_high": 0.1063,
+      "ci95_pp": [
+        -4.38,
+        10.63
+      ],
+      "p_value": 0.50145,
+      "grr": 0.9635,
+      "contam_status": "clean"
+    },
+    "gpt-6.2-sol": {
+      "n": 160,
+      "public_mean": 0.8625,
+      "ood_mean": 0.8438,
+      "delta_mean": 0.0187,
+      "contam_gap_pp": 1.88,
+      "ci95_low": -0.0438,
+      "ci95_high": 0.0814,
+      "ci95_pp": [
+        -4.38,
+        8.14
+      ],
+      "p_value": 0.706129,
+      "grr": 0.9783,
+      "contam_status": "clean"
+    }
+  },
+  "paired_split_tests_by_model": {
+    "claude-fable-5-2": {
+      "mcnemar_task_success": {
+        "n": 160,
+        "b_only_a": 13,
+        "c_only_b": 7,
+        "discordant": 20,
+        "statistic": 7.0,
+        "p_value": 0.263176,
+        "method": "exact_binomial",
+        "significant_05": false
+      },
+      "wilcoxon_total_reward": {
+        "n": 160,
+        "n_nonzero": 58,
+        "w_plus": 959.0,
+        "w_minus": 752.0,
+        "statistic": 752.0,
+        "z_score": 0.800385,
+        "p_value": 0.423488,
+        "method": "normal_approx",
+        "significant_05": false
+      }
+    },
+    "claude-sonnet-5-5": {
+      "mcnemar_task_success": {
+        "n": 160,
+        "b_only_a": 17,
+        "c_only_b": 11,
+        "discordant": 28,
+        "statistic": 11.0,
+        "p_value": 0.344928,
+        "method": "exact_binomial",
+        "significant_05": false
+      },
+      "wilcoxon_total_reward": {
+        "n": 160,
+        "n_nonzero": 84,
+        "w_plus": 1890.5,
+        "w_minus": 1679.5,
+        "statistic": 1679.5,
+        "z_score": 0.470463,
+        "p_value": 0.638025,
+        "method": "normal_approx",
+        "significant_05": false
+      }
+    },
+    "claude-opus-5-5": {
+      "mcnemar_task_success": {
+        "n": 160,
+        "b_only_a": 20,
+        "c_only_b": 9,
+        "discordant": 29,
+        "statistic": 9.0,
+        "p_value": 0.061428,
+        "method": "exact_binomial",
+        "significant_05": false
+      },
+      "wilcoxon_total_reward": {
+        "n": 160,
+        "n_nonzero": 90,
+        "w_plus": 2524.5,
+        "w_minus": 1570.5,
+        "statistic": 1570.5,
+        "z_score": 1.919967,
+        "p_value": 0.054862,
+        "method": "normal_approx",
+        "significant_05": false
+      }
+    },
+    "claude-haiku-5-5": {
+      "mcnemar_task_success": {
+        "n": 160,
+        "b_only_a": 40,
+        "c_only_b": 4,
+        "discordant": 44,
+        "statistic": 4.0,
+        "p_value": 0.0,
+        "method": "exact_binomial",
+        "significant_05": true
+      },
+      "wilcoxon_total_reward": {
+        "n": 160,
+        "n_nonzero": 118,
+        "w_plus": 5009.0,
+        "w_minus": 2012.0,
+        "statistic": 2012.0,
+        "z_score": 4.028094,
+        "p_value": 5.6e-05,
+        "method": "normal_approx",
+        "significant_05": true
+      }
+    },
+    "gpt-6.2-astra": {
+      "mcnemar_task_success": {
+        "n": 160,
+        "b_only_a": 20,
+        "c_only_b": 15,
+        "discordant": 35,
+        "statistic": 15.0,
+        "p_value": 0.49956,
+        "method": "exact_binomial",
+        "significant_05": false
+      },
+      "wilcoxon_total_reward": {
+        "n": 160,
+        "n_nonzero": 47,
+        "w_plus": 624.5,
+        "w_minus": 503.5,
+        "statistic": 503.5,
+        "z_score": 0.652671,
+        "p_value": 0.513969,
+        "method": "normal_approx",
+        "significant_05": false
+      }
+    },
+    "gpt-6.2-sol": {
+      "mcnemar_task_success": {
+        "n": 160,
+        "b_only_a": 15,
+        "c_only_b": 12,
+        "discordant": 27,
+        "statistic": 12.0,
+        "p_value": 0.701108,
+        "method": "exact_binomial",
+        "significant_05": false
+      },
+      "wilcoxon_total_reward": {
+        "n": 160,
+        "n_nonzero": 86,
+        "w_plus": 2098.5,
+        "w_minus": 1642.5,
+        "statistic": 1642.5,
+        "z_score": 0.980652,
+        "p_value": 0.326764,
+        "method": "normal_approx",
+        "significant_05": false
+      }
+    }
+  },
+  "cross_model_public_comparisons": [
+    {
+      "split": "public_eval",
+      "episodes": 160,
+      "model_a": "claude-fable-5-2",
+      "model_b": "claude-sonnet-5-5",
+      "success_delta_pp": 11.88,
+      "reward_delta": 0.1085,
+      "mcnemar_task_success": {
+        "n": 160,
+        "b_only_a": 22,
+        "c_only_b": 3,
+        "discordant": 25,
+        "statistic": 3.0,
+        "p_value": 0.000157,
+        "method": "exact_binomial",
+        "significant_05": true
+      },
+      "wilcoxon_total_reward": {
+        "n": 160,
+        "n_nonzero": 85,
+        "w_plus": 2776.0,
+        "w_minus": 879.0,
+        "statistic": 879.0,
+        "z_score": 4.174516,
+        "p_value": 3e-05,
+        "method": "normal_approx",
+        "significant_05": true
+      }
+    },
+    {
+      "split": "public_eval",
+      "episodes": 160,
+      "model_a": "claude-fable-5-2",
+      "model_b": "claude-opus-5-5",
+      "success_delta_pp": 20.62,
+      "reward_delta": 0.1929,
+      "mcnemar_task_success": {
+        "n": 160,
+        "b_only_a": 34,
+        "c_only_b": 1,
+        "discordant": 35,
+        "statistic": 1.0,
+        "p_value": 0.0,
+        "method": "exact_binomial",
+        "significant_05": true
+      },
+      "wilcoxon_total_reward": {
+        "n": 160,
+        "n_nonzero": 84,
+        "w_plus": 3332.5,
+        "w_minus": 237.5,
+        "statistic": 237.5,
+        "z_score": 6.907024,
+        "p_value": 0.0,
+        "method": "normal_approx",
+        "significant_05": true
+      }
+    },
+    {
+      "split": "public_eval",
+      "episodes": 160,
+      "model_a": "claude-sonnet-5-5",
+      "model_b": "claude-opus-5-5",
+      "success_delta_pp": 8.75,
+      "reward_delta": 0.0844,
+      "mcnemar_task_success": {
+        "n": 160,
+        "b_only_a": 22,
+        "c_only_b": 8,
+        "discordant": 30,
+        "statistic": 8.0,
+        "p_value": 0.016125,
+        "method": "exact_binomial",
+        "significant_05": true
+      },
+      "wilcoxon_total_reward": {
+        "n": 160,
+        "n_nonzero": 94,
+        "w_plus": 3312.0,
+        "w_minus": 1153.0,
+        "statistic": 1153.0,
+        "z_score": 4.074931,
+        "p_value": 4.6e-05,
+        "method": "normal_approx",
+        "significant_05": true
+      }
+    },
+    {
+      "split": "public_eval",
+      "episodes": 160,
+      "model_a": "claude-sonnet-5-5",
+      "model_b": "claude-haiku-5-5",
+      "success_delta_pp": 38.75,
+      "reward_delta": 0.3883,
+      "mcnemar_task_success": {
+        "n": 160,
+        "b_only_a": 62,
+        "c_only_b": 0,
+        "discordant": 62,
+        "statistic": 60.016129,
+        "p_value": 0.0,
+        "method": "chi2_continuity_corrected",
+        "significant_05": true
+      },
+      "wilcoxon_total_reward": {
+        "n": 160,
+        "n_nonzero": 151,
+        "w_plus": 11469.0,
+        "w_minus": 7.0,
+        "statistic": 7.0,
+        "z_score": 10.648684,
+        "p_value": 0.0,
+        "method": "normal_approx",
+        "significant_05": true
+      }
+    },
+    {
+      "split": "public_eval",
+      "episodes": 160,
+      "model_a": "claude-fable-5-2",
+      "model_b": "gpt-6.2-astra",
+      "success_delta_pp": 6.88,
+      "reward_delta": 0.057,
+      "mcnemar_task_success": {
+        "n": 160,
+        "b_only_a": 16,
+        "c_only_b": 5,
+        "discordant": 21,
+        "statistic": 5.0,
+        "p_value": 0.026604,
+        "method": "exact_binomial",
+        "significant_05": true
+      },
+      "wilcoxon_total_reward": {
+        "n": 160,
+        "n_nonzero": 49,
+        "w_plus": 667.0,
+        "w_minus": 558.0,
+        "statistic": 558.0,
+        "z_score": 0.540656,
+        "p_value": 0.588745,
+        "method": "normal_approx",
+        "significant_05": false
+      }
+    },
+    {
+      "split": "public_eval",
+      "episodes": 160,
+      "model_a": "gpt-6.2-astra",
+      "model_b": "claude-sonnet-5-5",
+      "success_delta_pp": 5.0,
+      "reward_delta": 0.0515,
+      "mcnemar_task_success": {
+        "n": 160,
+        "b_only_a": 18,
+        "c_only_b": 10,
+        "discordant": 28,
+        "statistic": 10.0,
+        "p_value": 0.184933,
+        "method": "exact_binomial",
+        "significant_05": false
+      },
+      "wilcoxon_total_reward": {
+        "n": 160,
+        "n_nonzero": 78,
+        "w_plus": 2303.0,
+        "w_minus": 778.0,
+        "statistic": 778.0,
+        "z_score": 3.818494,
+        "p_value": 0.000134,
+        "method": "normal_approx",
+        "significant_05": true
+      }
+    },
+    {
+      "split": "public_eval",
+      "episodes": 160,
+      "model_a": "gpt-6.2-astra",
+      "model_b": "gpt-6.2-sol",
+      "success_delta_pp": -0.62,
+      "reward_delta": 0.006,
+      "mcnemar_task_success": {
+        "n": 160,
+        "b_only_a": 13,
+        "c_only_b": 14,
+        "discordant": 27,
+        "statistic": 13.0,
+        "p_value": 1.0,
+        "method": "exact_binomial",
+        "significant_05": false
+      },
+      "wilcoxon_total_reward": {
+        "n": 160,
+        "n_nonzero": 85,
+        "w_plus": 2575.5,
+        "w_minus": 1079.5,
+        "statistic": 1079.5,
+        "z_score": 3.283213,
+        "p_value": 0.001026,
+        "method": "normal_approx",
+        "significant_05": true
+      }
+    },
+    {
+      "split": "public_eval",
+      "episodes": 160,
+      "model_a": "gpt-6.2-sol",
+      "model_b": "claude-sonnet-5-5",
+      "success_delta_pp": 5.62,
+      "reward_delta": 0.0454,
+      "mcnemar_task_success": {
+        "n": 160,
+        "b_only_a": 20,
+        "c_only_b": 11,
+        "discordant": 31,
+        "statistic": 11.0,
+        "p_value": 0.149613,
+        "method": "exact_binomial",
+        "significant_05": false
+      },
+      "wilcoxon_total_reward": {
+        "n": 160,
+        "n_nonzero": 107,
+        "w_plus": 2606.5,
+        "w_minus": 3171.5,
+        "statistic": 2606.5,
+        "z_score": -0.878388,
+        "p_value": 0.379733,
+        "method": "normal_approx",
+        "significant_05": false
+      }
+    }
+  ],
+  "skipped_models": [
+    {
+      "model_id": "gemini-4-carbon",
+      "provider": "google",
+      "backend": "api",
+      "status": "skipped_missing_api_key",
+      "env_key": "GEMINI_API_KEY",
+      "reason": "GEMINI_API_KEY not configured in host environment."
+    },
+    {
+      "model_id": "deepseek-v4-pro",
+      "provider": "deepseek",
+      "backend": "api",
+      "status": "skipped_missing_api_key",
+      "env_key": "DEEPSEEK_API_KEY",
+      "reason": "DEEPSEEK_API_KEY / OPENROUTER_API_KEY not configured in host environment."
+    }
+  ]
+}

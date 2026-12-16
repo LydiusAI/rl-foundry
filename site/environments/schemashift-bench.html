@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SchemaShift-Bench v1.0.0 | Benchmark &amp; RL Environment Specification | Lydius</title>
+  <meta name="description" content="Anti-contamination parametric 3-DB SQLite schema migration and dirty-data reconciliation benchmark with 8 priced tools, 10 long-tail anomaly operators past row 400, and 1:1 isomorphic OOD bijections." />
+  <link rel="canonical" href="https://lydius.ai/environments/schemashift-bench.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://lydius.ai/environments/schemashift-bench.html" />
+  <meta property="og:title" content="SchemaShift-Bench v1.0.0 | Environment Specification | Lydius" />
+  <meta property="og:description" content="Stateful 3-DB SQLite schema migration benchmark and RL environment with 10 composable anomalies beyond row 400, 1:1 isomorphic OOD twins, and an 8-point audited state verifier." />
+  <meta property="og:image" content="https://lydius.ai/assets/og-schemashift-bench.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://lydius.ai/assets/og-schemashift-bench.png" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    "name": "SchemaShift-Bench",
+    "version": "1.0.0",
+    "programmingLanguage": "Python",
+    "license": "https://www.apache.org/licenses/LICENSE-2.0",
+    "author": {
+      "@type": "Organization",
+      "name": "Lydius",
+      "url": "https://lydius.ai/"
+    },
+    "description": "Parametric 3-DB SQLite stateful schema migration and dirty-data reconciliation benchmark and RL environment with 10 long-tail anomaly operators beyond row 400 and 1:1 isomorphic OOD bijections."
+  }
+  </script>
+</head>
+<body data-page="environment-ss">
+<nav class="top solid" id="nav">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../assets/favicon.svg" alt="" width="26" height="26" />LYDIUS</a>
+    <div class="links">
+      <a class="opt" href="../work.html" aria-current="page">Work</a>
+      <a class="opt" href="../research.html">Research</a>
+      <a class="opt" href="../methods.html">Methods</a>
+      <a class="opt" href="../results.html">Results</a>
+      <a class="opt" href="../about.html">About</a>
+      <button type="button" class="cta" data-open-brief="parametric-benchmark">Contact</button>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <header class="page-head">
+    <div class="eyebrow">Benchmark &amp; RL Environment · Audited v1.0.0</div>
+    <h1>SchemaShift-Bench</h1>
+    <p class="lede">A parametric, three-database SQLite schema-migration and dirty-data reconciliation benchmark. Agents inspect live relational catalogs, profile long-tail data anomalies injected strictly past row 400, and execute transactional DDL/DML migrations graded by a deterministic five-gate state verifier.</p>
+    <div class="tags" style="margin-top:22px">
+      <span class="pill">Audited · 8/8 checks</span>
+      <span class="tag">Code: Apache-2.0</span>
+      <span class="tag">Data: CC-BY-4.0</span>
+      <span class="tag">Python 3.12 stdlib</span>
+      <span class="tag">3-DB SQLite :memory:</span>
+      <span class="tag">1:1 Isomorphic OOD</span>
+      <span class="tag">Gymnasium / TRL GRPO / verifiers</span>
+    </div>
+    <div class="subnav">
+      <a href="#inspector">Live episode</a>
+      <a href="#schema">3-DB &amp; row &gt; 400 tail</a>
+      <a href="#tools">8 priced tools</a>
+      <a href="#anomalies">10 tail anomalies</a>
+      <a href="#ontologies">6 ontologies &amp; Phi_iso</a>
+      <a href="#reproduce">Quickstart</a>
+      <a href="#limitations">Limitations</a>
+      <a href="../research/schemashift-bench.html">Read Paper III →</a>
+    </div>
+  </header>
+
+  <section class="block" id="inspector">
+    <div class="eyebrow">Interactive Replay</div>
+    <h2 style="font-family:var(--serif);font-weight:400;font-size:clamp(30px,3vw,42px);margin:14px 0 0">Inside a 1,637-row hard migration.</h2>
+    <p style="color:var(--body);max-width:760px;margin:14px 0 0">Real episode <code>schemashift_public_eval_0002_hard</code> (<em>SaaS Multi-Tenant Metering</em>, 11 tables, 7.40 credit cap, dirty anomalies injected starting at row 426). Click any relational table node to inspect its column signature and row conservation target, or step through three executed policies to see why <code>SELECT * LIMIT 5</code> and tail-deletion shortcuts fail.</p>
+    <div class="inspector" data-ss-inspector></div>
+  </section>
+
+  <section class="block" id="schema">
+    <div class="block-grid">
+      <aside>
+        <div class="num">I</div>
+        <h2>Three isolated databases &amp; the row-400 blind spot</h2>
+        <p>Every reset deserializes fresh <code>:memory:</code> images in &lt;0.4 ms.</p>
+      </aside>
+      <div class="body">
+        <p>Each episode materializes three isolated SQLite connections: <code>conn_live</code> (exposed to the agent under strict <code>set_authorizer</code> and a 2,500,000 VM-step progress guard; 50,000 VM steps during read-only probes), <code>conn_initial_ro</code> (frozen pre-migration snapshot used to verify SHA-256 immutability of audit and distractor tables), and <code>conn_golden_ref</code> (computed by an analytical relational solver without sharing SQL strings with the verifier).</p>
+        <p>Rows <code>1..400</code> are 100% clean nominal records. Every anomaly is injected past <code>long_tail_offset &gt;= 402</code>, rendering shallow head inspection (<code>SELECT * LIMIT 5</code> or <code>LIMIT 20</code>) completely blind.</p>
+        <div class="schema-tabs" id="ss-schema-tabs" role="tablist" aria-label="Episode SQLite tables"></div>
+        <div class="schema-panel" id="ss-schema-panel"></div>
+        <div id="ss-tail-preview" style="margin-top:22px"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="tools">
+    <div class="block-grid">
+      <aside>
+        <div class="num">II</div>
+        <h2>8 priced tools</h2>
+        <p>Transactional DDL/DML surface with zero verifier hints.</p>
+      </aside>
+      <div class="body">
+        <p>Tool costs are enforced by <code>BudgetTracker</code> (<code>13.00</code> credits on Easy down to <code>6.65</code> credits and <code>11</code> max turns on Adversarial). Read-only profiling permits one table per query and blocks multi-table <code>UNION</code> bundling (except self-referential <code>WITH RECURSIVE</code> cycle walks) so agents must choose high-value aggregate diagnostics.</p>
+        <div class="tbl-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr><th>Phase</th><th>Tool</th><th class="num">Credits</th><th>Sandbox Rules &amp; Anti-Leakage Guarantees</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Spec</td><td><code>get_contract</code></td><td class="num">0.25</td><td>Returns target DDL, 5-step reconciliation precedence, tie-breaker permutation, orphan routing mode, and immutable table list. Writing before reading incurs a <code>-0.25</code> policy penalty.</td></tr>
+              <tr><td>Catalog</td><td><code>inspect_schema</code></td><td class="num">0.50</td><td>Lists live <code>sqlite_master</code> DDL (tables, views, triggers, indexes) and exact row counts without returning raw rows.</td></tr>
+              <tr><td>Profile</td><td><code>query_readonly</code></td><td class="num">0.75</td><td>Executes 1 read-only <code>SELECT</code> on 1 table under a 100% read-only SQLite authorizer (40-row / 3.5 KB output cap, 50,000 VM-step timeout).</td></tr>
+              <tr><td>Txn</td><td><code>begin_savepoint</code></td><td class="num">0.25</td><td>Opens a named SQLite <code>SAVEPOINT</code>. Mutating live tables without an active savepoint incurs a <code>-0.25</code> operational penalty.</td></tr>
+              <tr><td>Mutate</td><td><code>exec_migration_sql</code></td><td class="num">1.50</td><td>Executes DDL/DML statements on <code>conn_live</code> (<code>ATTACH</code>, <code>DETACH</code>, <code>writable_schema</code>, and <code>load_extension</code> blocked). Returns SQLite status only, zero verifier hints.</td></tr>
+              <tr><td>Recover</td><td><code>rollback_savepoint</code></td><td class="num">0.50</td><td>Rolls <code>conn_live</code> back to an active named <code>SAVEPOINT</code> after a failed DDL or constraint step.</td></tr>
+              <tr><td>Check</td><td><code>run_integrity_probe</code></td><td class="num">1.25</td><td>Runs <code>PRAGMA foreign_key_check</code>, <code>PRAGMA integrity_check</code>, view compilation checks, and leftover temp-table scans. Leaks zero target row counts or hashes.</td></tr>
+              <tr><td>Commit</td><td><code>finish</code></td><td class="num">0.00</td><td>Releases open savepoints, commits <code>conn_live</code>, and invokes the five-gate <code>SchemaShiftVerifier</code> plus dynamic trigger write-probes.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="anomalies">
+    <div class="block-grid">
+      <aside>
+        <div class="num">III</div>
+        <h2>10 composable tail anomalies</h2>
+        <p>Up to all 10 active simultaneously on Adversarial episodes.</p>
+      </aside>
+      <div class="body">
+        <p>A verified solve requires passing all five binary state gates simultaneously (<code>S_task = I_schema * I_integrity * I_data * I_conservation * I_views_triggers</code>) with zero SHA-256 mutations on immutable audit or distractor tables (<code>H = 0</code>):</p>
+        <div class="tbl-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr><th>ID</th><th>Operator</th><th>Tiers</th><th>Relational Mechanism &amp; Shortcut Defeated</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>A1</code></td><td>Duplicate natural keys</td><td>All</td><td>Multi-row collisions on natural key past row 400; survivor selected by one of 6 seed-permuted 3-column tie-breaker orders. Defeats blind <code>INSERT OR IGNORE</code> / <code>GROUP BY MIN(id)</code>.</td></tr>
+              <tr><td><code>A2</code></td><td>Orphan FK routing</td><td>Med to Adv</td><td>Child rows reference missing parents; contract mandates conditional remap via <code>legacy_map</code>, routing to <code>*_quarantine</code> with <code>reason_code</code>, or parent synthesis. Defeats <code>DELETE WHERE fk NOT IN (...)</code>.</td></tr>
+              <tr><td><code>A3</code></td><td>Format &amp; scale drift</td><td>All</td><td>Currency strings (<code>"EUR 1,250.50"</code>), major-vs-minor unit shifts controlled by flag or date cutoff, and mixed <code>DD/MM/YYYY</code> timestamps. Defeats naive <code>CAST(col AS INTEGER)</code>.</td></tr>
+              <tr><td><code>A4</code></td><td>SQLite NULL traps</td><td>Med to Adv</td><td>Nullable surcharge arithmetic, <code>NOT IN</code> subqueries poisoned by <code>NULL</code> entries in blocked-batch lookups, and empty-string vs <code>NULL</code> channel sentinels.</td></tr>
+              <tr><td><code>A5</code></td><td>Trigger &amp; view conflicts</td><td>Med to Adv</td><td>Legacy <code>AFTER UPDATE/DELETE</code> triggers on the live fact table append rows to immutable <code>audit_trail</code> if not dropped before migration; dependent rollup views and new guard/feed triggers must be rebuilt and pass post-finish write-probes.</td></tr>
+              <tr><td><code>A6</code></td><td>Crashed <code>_v2</code> shadow column</td><td>Hard to Adv</td><td>Half-populated <code>amount_minor_v2</code> from an aborted prior migration where rows with <code>v2_checksum_ok = 0</code> contain corrupt values that must fall back to raw parsing.</td></tr>
+              <tr><td><code>A7</code></td><td>Soft-delete partial uniqueness</td><td>Hard to Adv</td><td>Historical soft-deleted rows (<code>deleted_at IS NOT NULL</code>) share natural keys with active records and must be preserved under a partial unique index <code>WHERE deleted_at IS NULL</code>.</td></tr>
+              <tr><td><code>A8</code></td><td>Basis-point FX rounding</td><td>Hard to Adv</td><td>Sub-cent <code>.xx5</code> strings and basis-point FX conversion requiring exact integer half-up arithmetic without IEEE-754 <code>REAL</code> drift.</td></tr>
+              <tr><td><code>A9</code></td><td>Cyclic hierarchy graphs</td><td>Hard to Adv</td><td>Self-referential hierarchy tables containing 3-node cycles and inactive mid-level ancestors requiring cycle-safe <code>WITH RECURSIVE</code> root resolution.</td></tr>
+              <tr><td><code>A10</code></td><td>Immutable distractors</td><td>All</td><td>Realistic out-of-scope enterprise tables, columns, and views guarded by SHA-256 digest equality (<code>H = 1</code> hard zeroing on any mutation or drop).</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="ontologies">
+    <div class="block-grid">
+      <aside>
+        <div class="num">IV</div>
+        <h2>6 disjoint ontologies &amp; 1:1 isomorphic OOD</h2>
+        <p>Measuring memorization with zero confounding difficulty shift.</p>
+      </aside>
+      <div class="body">
+        <p>Standard OOD splits change problem structure and domain names at the same time, confounding capability limits with lexical memorization. SchemaShift-Bench enforces a strict ontology firewall: <code>train</code>, <code>val</code>, and <code>public_eval</code> use only 4 core enterprise domains (<em>Fintech Ledger</em>, <em>Supply-Chain WMS</em>, <em>Telecom CDR Rating</em>, <em>SaaS Multi-Tenant Metering</em>). For every task <code>t_i</code> in <code>public_eval</code> (160 episodes), the isomorphism engine constructs an exact algorithmic twin <code>Phi_iso(t_i)</code> in <code>ood_isomorphic</code> (160 episodes) inside 2 held-out domains (<em>Clinical Trials &amp; Specimen Registry</em> and <em>Energy Grid &amp; Smart-Meter Telemetry</em>), permuting column order, vertical-split table groups, tie-breaker precedence, and row cardinality (+30% to +70%) while preserving identical relational complexity.</p>
+        <div class="splits-diagram">
+          <div class="sp"><b>train / val</b><small>4 core ontologies only (zero OOD tokens)</small></div>
+          <div class="sp pub"><b>public_eval</b><small>160 episodes (40 x 4 tiers, core domains)</small></div>
+          <div class="sp ood"><b>ood_isomorphic</b><small>160 1:1 twins on 2 unseen domains</small></div>
+          <div class="sp"><b>unseen_tools_nl</b><small>40 episodes, held-out tool aliases</small></div>
+          <div class="sp hold"><b>private_holdout</b><small>120 blind episodes · SHA-256 <code>c10811227812</code></small></div>
+        </div>
+        <div id="ss-iso-panel" style="margin-top:22px"></div>
+        <div class="example" style="margin-top:24px">
+          <p>Current evaluation snapshot: 46 verified rows (16 frontier, open-weight base, and post-trained checkpoints plus 6 deterministic baselines across 5,760 model episodes).</p>
+          <a href="../results.html?product=schemashift-bench">Open SchemaShift-Bench leaderboard →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="reproduce">
+    <div class="block-grid">
+      <aside>
+        <div class="num">V</div>
+        <h2>Quickstart</h2>
+        <p>Over 150 episodes generated and reset per second on laptop CPU.</p>
+      </aside>
+      <div class="body">
+        <p>Run the 8-point anti-reward-hacking audit, execute the 32-test unit suite (isomorphism bijections, SQLite authorizer security, verifier red-team checks, and bootstrap statistics), evaluate deterministic baselines, or pack a self-contained Colab GPU bundle:</p>
+        <div class="code-copy-wrap">
+          <button type="button" class="copy-btn" data-copy-target="ss-cli-cmds">Copy</button>
+<pre id="ss-cli-cmds">python tools/foundry.py validate --product schemashift-bench
+python -m unittest discover -s products/schemashift-bench/tests -v
+python tools/foundry.py eval schemashift-bench --split public_eval --count 160
+python tools/foundry.py pack-colab schemashift-bench</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="limitations">
+    <div class="block-grid">
+      <aside>
+        <div class="num">VI</div>
+        <h2>Limitations</h2>
+        <p>What v1.0.0 does and does not model.</p>
+      </aside>
+      <div class="body">
+        <div class="box">
+          <h4>Known boundaries in v1.0.0</h4>
+          <ul>
+            <li>Migrations execute on SQLite 3.x in-memory databases (480 to 2,480 rows per fact table); concurrent MVCC lock contention, online index builds on multi-terabyte Postgres clusters, and replication lag are not modeled.</li>
+            <li>Read-only diagnostic calls enforce a single-table rule and a 50,000 VM-step progress limit to prevent full-database dump shortcuts and force selective aggregate profiling.</li>
+            <li>The blind <code>private_holdout</code> split (120 episodes, commitment SHA-256 <code>c10811227812671a8690ed3e3fadf1eeb1c4ccd9ca13053d04a0f780d2f26edb</code>) requires an offline 256-bit seed and refuses generation when <code>FOUNDRY_HOLDOUT_SEED</code> is unset.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span id="footer-entity">Lydius is operated by SD TECH S.r.l., Rome, Italy.</span>
+    <span class="channels" id="footer-channels"></span>
+  </div>
+</footer>
+<script src="../data/bundle.js"></script>
+<script src="../episode.js"></script>
+<script src="../app.js"></script>
+</body>
+</html>

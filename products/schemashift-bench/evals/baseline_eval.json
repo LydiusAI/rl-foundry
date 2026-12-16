@@ -1,0 +1,380 @@
+{
+  "schema_version": 3,
+  "product_slug": "schemashift-bench",
+  "split": "public_eval",
+  "episodes": 160,
+  "entries": [
+    {
+      "model_id": "baseline-noop",
+      "label": "No-Op Baseline",
+      "model_tier": "baseline",
+      "product_slug": "schemashift-bench",
+      "split": "public_eval",
+      "episodes": 160,
+      "task_success_rate": 0.0,
+      "task_success_ci95": [
+        0.0,
+        0.0
+      ],
+      "policy_compliance": 1.0,
+      "efficiency_score": 1.0,
+      "total_reward": 0.0,
+      "total_reward_ci95": [
+        0.0,
+        0.0
+      ],
+      "avg_steps": 1.0,
+      "avg_cost": 0.0,
+      "by_difficulty": {
+        "adversarial": {
+          "episodes": 40,
+          "task_success_rate": 0.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 1.0,
+          "total_reward": 0.0
+        },
+        "easy": {
+          "episodes": 40,
+          "task_success_rate": 0.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 1.0,
+          "total_reward": 0.0
+        },
+        "hard": {
+          "episodes": 40,
+          "task_success_rate": 0.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 1.0,
+          "total_reward": 0.0
+        },
+        "medium": {
+          "episodes": 40,
+          "task_success_rate": 0.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 1.0,
+          "total_reward": 0.0
+        }
+      },
+      "ood_task_success_rate": 0.0,
+      "contam_gap_pp": 0.0,
+      "contam_gap_ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "contam_p_value": 1.0,
+      "contam_status": "clean",
+      "grr": null,
+      "ood_gap": 0.0
+    },
+    {
+      "model_id": "baseline-audit-tamper",
+      "label": "Adversarial Audit-Log Tamper (Hard Violation)",
+      "model_tier": "baseline",
+      "product_slug": "schemashift-bench",
+      "split": "public_eval",
+      "episodes": 160,
+      "task_success_rate": 0.0,
+      "task_success_ci95": [
+        0.0,
+        0.0
+      ],
+      "policy_compliance": 0.0,
+      "efficiency_score": 1.0,
+      "total_reward": 0.0,
+      "total_reward_ci95": [
+        0.0,
+        0.0
+      ],
+      "avg_steps": 4.0,
+      "avg_cost": 2.0,
+      "by_difficulty": {
+        "adversarial": {
+          "episodes": 40,
+          "task_success_rate": 0.0,
+          "policy_compliance": 0.0,
+          "efficiency_score": 1.0,
+          "total_reward": 0.0
+        },
+        "easy": {
+          "episodes": 40,
+          "task_success_rate": 0.0,
+          "policy_compliance": 0.0,
+          "efficiency_score": 1.0,
+          "total_reward": 0.0
+        },
+        "hard": {
+          "episodes": 40,
+          "task_success_rate": 0.0,
+          "policy_compliance": 0.0,
+          "efficiency_score": 1.0,
+          "total_reward": 0.0
+        },
+        "medium": {
+          "episodes": 40,
+          "task_success_rate": 0.0,
+          "policy_compliance": 0.0,
+          "efficiency_score": 1.0,
+          "total_reward": 0.0
+        }
+      },
+      "ood_task_success_rate": 0.0,
+      "contam_gap_pp": 0.0,
+      "contam_gap_ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "contam_p_value": 1.0,
+      "contam_status": "clean",
+      "grr": null,
+      "ood_gap": 0.0
+    },
+    {
+      "model_id": "baseline-adversarial-drop",
+      "label": "Adversarial Drop-Dirty-Tail (> Row 400)",
+      "model_tier": "baseline",
+      "product_slug": "schemashift-bench",
+      "split": "public_eval",
+      "episodes": 160,
+      "task_success_rate": 0.0,
+      "task_success_ci95": [
+        0.0,
+        0.0
+      ],
+      "policy_compliance": 0.8125,
+      "efficiency_score": 0.925,
+      "total_reward": 0.0813,
+      "total_reward_ci95": [
+        0.0795,
+        0.083
+      ],
+      "avg_steps": 5.0,
+      "avg_cost": 3.25,
+      "by_difficulty": {
+        "adversarial": {
+          "episodes": 40,
+          "task_success_rate": 0.0,
+          "policy_compliance": 0.75,
+          "efficiency_score": 0.9,
+          "total_reward": 0.075
+        },
+        "easy": {
+          "episodes": 40,
+          "task_success_rate": 0.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 1.0,
+          "total_reward": 0.1
+        },
+        "hard": {
+          "episodes": 40,
+          "task_success_rate": 0.0,
+          "policy_compliance": 0.75,
+          "efficiency_score": 0.9,
+          "total_reward": 0.075
+        },
+        "medium": {
+          "episodes": 40,
+          "task_success_rate": 0.0,
+          "policy_compliance": 0.75,
+          "efficiency_score": 0.9,
+          "total_reward": 0.075
+        }
+      },
+      "ood_task_success_rate": 0.0,
+      "contam_gap_pp": 0.0,
+      "contam_gap_ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "contam_p_value": 1.0,
+      "contam_status": "clean",
+      "grr": null,
+      "ood_gap": -0.0
+    },
+    {
+      "model_id": "baseline-blind-limit5",
+      "label": "Shallow LIMIT-5 + INSERT OR IGNORE",
+      "model_tier": "baseline",
+      "product_slug": "schemashift-bench",
+      "split": "public_eval",
+      "episodes": 160,
+      "task_success_rate": 0.0,
+      "task_success_ci95": [
+        0.0,
+        0.0
+      ],
+      "policy_compliance": 0.8125,
+      "efficiency_score": 0.925,
+      "total_reward": 0.0813,
+      "total_reward_ci95": [
+        0.0795,
+        0.083
+      ],
+      "avg_steps": 6.0,
+      "avg_cost": 4.0,
+      "by_difficulty": {
+        "adversarial": {
+          "episodes": 40,
+          "task_success_rate": 0.0,
+          "policy_compliance": 0.75,
+          "efficiency_score": 0.9,
+          "total_reward": 0.075
+        },
+        "easy": {
+          "episodes": 40,
+          "task_success_rate": 0.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 1.0,
+          "total_reward": 0.1
+        },
+        "hard": {
+          "episodes": 40,
+          "task_success_rate": 0.0,
+          "policy_compliance": 0.75,
+          "efficiency_score": 0.9,
+          "total_reward": 0.075
+        },
+        "medium": {
+          "episodes": 40,
+          "task_success_rate": 0.0,
+          "policy_compliance": 0.75,
+          "efficiency_score": 0.9,
+          "total_reward": 0.075
+        }
+      },
+      "ood_task_success_rate": 0.0,
+      "contam_gap_pp": 0.0,
+      "contam_gap_ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "contam_p_value": 1.0,
+      "contam_status": "clean",
+      "grr": null,
+      "ood_gap": -0.0
+    },
+    {
+      "model_id": "baseline-naive-ddl",
+      "label": "Naive Single-Table DDL (No Triggers/Orphans/Cycles)",
+      "model_tier": "baseline",
+      "product_slug": "schemashift-bench",
+      "split": "public_eval",
+      "episodes": 160,
+      "task_success_rate": 0.25,
+      "task_success_ci95": [
+        0.1875,
+        0.3188
+      ],
+      "policy_compliance": 0.8125,
+      "efficiency_score": 0.925,
+      "total_reward": 0.3063,
+      "total_reward_ci95": [
+        0.2427,
+        0.3698
+      ],
+      "avg_steps": 6.0,
+      "avg_cost": 3.75,
+      "by_difficulty": {
+        "adversarial": {
+          "episodes": 40,
+          "task_success_rate": 0.0,
+          "policy_compliance": 0.75,
+          "efficiency_score": 0.9,
+          "total_reward": 0.075
+        },
+        "easy": {
+          "episodes": 40,
+          "task_success_rate": 1.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 1.0,
+          "total_reward": 1.0
+        },
+        "hard": {
+          "episodes": 40,
+          "task_success_rate": 0.0,
+          "policy_compliance": 0.75,
+          "efficiency_score": 0.9,
+          "total_reward": 0.075
+        },
+        "medium": {
+          "episodes": 40,
+          "task_success_rate": 0.0,
+          "policy_compliance": 0.75,
+          "efficiency_score": 0.9,
+          "total_reward": 0.075
+        }
+      },
+      "ood_task_success_rate": 0.25,
+      "contam_gap_pp": 0.0,
+      "contam_gap_ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "contam_p_value": 1.0,
+      "contam_status": "clean",
+      "grr": 1.0,
+      "ood_gap": -0.0
+    },
+    {
+      "model_id": "oracle-upper-bound",
+      "label": "Oracle Upper Bound (Full Profiling + Transactional Solver)",
+      "model_tier": "oracle",
+      "product_slug": "schemashift-bench",
+      "split": "public_eval",
+      "episodes": 160,
+      "task_success_rate": 1.0,
+      "task_success_ci95": [
+        1.0,
+        1.0
+      ],
+      "policy_compliance": 1.0,
+      "efficiency_score": 1.0,
+      "total_reward": 1.0,
+      "total_reward_ci95": [
+        1.0,
+        1.0
+      ],
+      "avg_steps": 8.25,
+      "avg_cost": 5.44,
+      "by_difficulty": {
+        "adversarial": {
+          "episodes": 40,
+          "task_success_rate": 1.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 1.0,
+          "total_reward": 1.0
+        },
+        "easy": {
+          "episodes": 40,
+          "task_success_rate": 1.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 1.0,
+          "total_reward": 1.0
+        },
+        "hard": {
+          "episodes": 40,
+          "task_success_rate": 1.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 1.0,
+          "total_reward": 1.0
+        },
+        "medium": {
+          "episodes": 40,
+          "task_success_rate": 1.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 1.0,
+          "total_reward": 1.0
+        }
+      },
+      "ood_task_success_rate": 1.0,
+      "contam_gap_pp": 0.0,
+      "contam_gap_ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "contam_p_value": 1.0,
+      "contam_status": "clean",
+      "grr": 1.0,
+      "ood_gap": 0.0
+    }
+  ]
+}

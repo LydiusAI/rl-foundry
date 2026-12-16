@@ -1,0 +1,18 @@
+# Colab-only post-training & open-model evaluation dependencies for SchemaShift-Bench v1.0.0.
+# Target runtime: Google Colab Python 3.13 + CUDA 13.0 (L4 / A100 / H100).
+#
+# CRITICAL Studio Rules:
+# 1. NEVER pin `torch` here — preserve Colab's preinstalled CUDA 13.0 PyTorch wheel.
+# 2. ZERO `bitsandbytes` — use native BF16 + LoRA (zero CUDA 13.0 ABI breakage, exact merge).
+# 3. Compatible with Qwen/Qwen3.5-9B, Qwen/Qwen3.5-4B, Qwen/Qwen4-35B-A3B, and google/gemma-4-e4b-it.
+#    Install on Colab via: `pip install -U -r requirements.txt` so preinstalled transformers 4.x upgrades to >=5.5.0.
+# 4. Native PyTorch SDPA + KV-cache batched rollouts with optional vLLM auto-fallback.
+
+transformers>=5.6.2,<6.0.0
+peft>=0.15.0,<1.0.0
+accelerate>=1.5.0,<2.0.0
+datasets>=3.4.0,<5.0.0
+huggingface-hub>=0.30.0,<2.0.0
+safetensors>=0.5.0,<1.0.0
+sentencepiece>=0.2.0,<1.0.0
+flash-linear-attention>=0.4.0

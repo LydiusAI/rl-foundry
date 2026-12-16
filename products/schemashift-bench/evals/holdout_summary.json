@@ -1,0 +1,348 @@
+{
+  "schema_version": 3,
+  "product_slug": "schemashift-bench",
+  "split": "private_holdout",
+  "holdout_commitment_sha256": "c10811227812671a8690ed3e3fadf1eeb1c4ccd9ca13053d04a0f780d2f26edb",
+  "raw_tasks_exposed": false,
+  "before_after_delta": {
+    "reference_model": "qwen3.5-9b-base",
+    "candidate_model": "schemashift-qwen35-9b-rl",
+    "episodes": 120,
+    "task_success_delta_pp": 53.33,
+    "total_reward_delta": 0.5563,
+    "policy_compliance_delta_pp": -3.75,
+    "efficiency_delta_pp": 23.0
+  },
+  "before_after_delta_9b_ood": {
+    "reference_model": "qwen3.5-9b-base",
+    "candidate_model": "schemashift-qwen35-9b-rl-ood",
+    "episodes": 120,
+    "task_success_delta_pp": 65.83,
+    "total_reward_delta": 0.6581,
+    "policy_compliance_delta_pp": -2.71,
+    "efficiency_delta_pp": 25.96
+  },
+  "before_after_delta_4b_ood": {
+    "reference_model": "qwen3.5-9b-base",
+    "candidate_model": "schemashift-qwen35-4b-rl-ood",
+    "episodes": 120,
+    "task_success_delta_pp": 67.5,
+    "total_reward_delta": 0.6798,
+    "policy_compliance_delta_pp": -5.21,
+    "efficiency_delta_pp": 26.05
+  },
+  "entries": [
+    {
+      "model_id": "qwen3.5-9b-base",
+      "label": "Qwen3.5 9B (Zero-Shot) (private_holdout)",
+      "model_tier": "open-weight",
+      "product_slug": "schemashift-bench",
+      "split": "private_holdout",
+      "episodes": 120,
+      "base_revision": "main",
+      "task_success_rate": 0.0,
+      "strict_compliance_rate": 0.9917,
+      "policy_compliance": 0.9979,
+      "efficiency_score": 0.5915,
+      "total_reward": 0.0006,
+      "avg_steps": 10.97,
+      "avg_cost": 7.47,
+      "avg_output_tokens": 415.4,
+      "subchecks_pass_rate": {
+        "I_schema": 0.0,
+        "I_integrity": 1.0,
+        "I_data": 0.0,
+        "I_conservation": 0.0,
+        "I_views_triggers": 0.0,
+        "hard_violation": 0.0
+      },
+      "failure_taxonomy": {
+        "budget_or_step_truncation": 120
+      },
+      "by_difficulty": {
+        "adversarial": {
+          "episodes": 30,
+          "task_success_rate": 0.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.7616,
+          "total_reward": 0.0,
+          "avg_cost": 6.67,
+          "avg_output_tokens": 347.3
+        },
+        "easy": {
+          "episodes": 20,
+          "task_success_rate": 0.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.3412,
+          "total_reward": 0.0,
+          "avg_cost": 8.25,
+          "avg_output_tokens": 500.9
+        },
+        "hard": {
+          "episodes": 40,
+          "task_success_rate": 0.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.7226,
+          "total_reward": 0.0,
+          "avg_cost": 7.27,
+          "avg_output_tokens": 370.2
+        },
+        "medium": {
+          "episodes": 30,
+          "task_success_rate": 0.0,
+          "policy_compliance": 0.9917,
+          "efficiency_score": 0.4134,
+          "total_reward": 0.0025,
+          "avg_cost": 8.01,
+          "avg_output_tokens": 487.0
+        }
+      },
+      "task_success_ci95": [
+        0.0,
+        0.0
+      ],
+      "total_reward_ci95": [
+        0.0,
+        0.0019
+      ]
+    },
+    {
+      "model_id": "schemashift-qwen35-9b-rl",
+      "label": "Lydius SchemaShift-9B-RL (Qwen3.5-9B + Dr.GRPO) (private_holdout)",
+      "model_tier": "post-trained-open",
+      "product_slug": "schemashift-bench",
+      "split": "private_holdout",
+      "episodes": 120,
+      "base_revision": "main",
+      "task_success_rate": 0.5333,
+      "strict_compliance_rate": 0.9167,
+      "policy_compliance": 0.9604,
+      "efficiency_score": 0.8215,
+      "total_reward": 0.5569,
+      "avg_steps": 8.8,
+      "avg_cost": 5.94,
+      "avg_output_tokens": 3464.5,
+      "subchecks_pass_rate": {
+        "I_schema": 0.7167,
+        "I_integrity": 1.0,
+        "I_data": 0.5333,
+        "I_conservation": 0.5667,
+        "I_views_triggers": 0.5333,
+        "hard_violation": 0.0083
+      },
+      "failure_taxonomy": {
+        "conservation_or_rounding_drift": 20,
+        "solved_compliant": 64,
+        "budget_or_step_truncation": 31,
+        "schema_fk_or_temp_table_error": 4,
+        "hard_audit_or_distractor_violation": 1
+      },
+      "by_difficulty": {
+        "adversarial": {
+          "episodes": 30,
+          "task_success_rate": 0.5333,
+          "policy_compliance": 0.975,
+          "efficiency_score": 0.8531,
+          "total_reward": 0.5542,
+          "avg_cost": 6.16,
+          "avg_output_tokens": 4522.5
+        },
+        "easy": {
+          "episodes": 20,
+          "task_success_rate": 0.6,
+          "policy_compliance": 1.0,
+          "efficiency_score": 1.0,
+          "total_reward": 0.64,
+          "avg_cost": 4.5,
+          "avg_output_tokens": 1676.4
+        },
+        "hard": {
+          "episodes": 40,
+          "task_success_rate": 0.375,
+          "policy_compliance": 0.9375,
+          "efficiency_score": 0.682,
+          "total_reward": 0.3912,
+          "avg_cost": 6.65,
+          "avg_output_tokens": 4406.1
+        },
+        "medium": {
+          "episodes": 30,
+          "task_success_rate": 0.7,
+          "policy_compliance": 0.95,
+          "efficiency_score": 0.8567,
+          "total_reward": 0.725,
+          "avg_cost": 5.73,
+          "avg_output_tokens": 2343.1
+        }
+      },
+      "task_success_ci95": [
+        0.4417,
+        0.625
+      ],
+      "total_reward_ci95": [
+        0.471,
+        0.6421
+      ],
+      "adapter_repo": "LydiusAI/schemashift-qwen35-9b-rl-staging"
+    },
+    {
+      "model_id": "schemashift-qwen35-9b-rl-ood",
+      "label": "Lydius SchemaShift-9B-RL-OOD (Identifier-Invariant + Dr.GRPO) (private_holdout)",
+      "model_tier": "post-trained-open",
+      "product_slug": "schemashift-bench",
+      "split": "private_holdout",
+      "episodes": 120,
+      "base_revision": "main",
+      "task_success_rate": 0.6583,
+      "strict_compliance_rate": 0.95,
+      "policy_compliance": 0.9708,
+      "efficiency_score": 0.8511,
+      "total_reward": 0.6587,
+      "avg_steps": 8.73,
+      "avg_cost": 6.05,
+      "avg_output_tokens": 3552.6,
+      "subchecks_pass_rate": {
+        "I_schema": 0.6833,
+        "I_integrity": 1.0,
+        "I_data": 0.6583,
+        "I_conservation": 0.6667,
+        "I_views_triggers": 0.6583,
+        "hard_violation": 0.0167
+      },
+      "failure_taxonomy": {
+        "budget_or_step_truncation": 32,
+        "solved_compliant": 78,
+        "schema_fk_or_temp_table_error": 5,
+        "hard_audit_or_distractor_violation": 2,
+        "conservation_or_rounding_drift": 2,
+        "long_tail_data_or_tiebreaker_mismatch": 1
+      },
+      "by_difficulty": {
+        "adversarial": {
+          "episodes": 30,
+          "task_success_rate": 0.7333,
+          "policy_compliance": 0.9917,
+          "efficiency_score": 0.9073,
+          "total_reward": 0.7425,
+          "avg_cost": 6.28,
+          "avg_output_tokens": 4477.7
+        },
+        "easy": {
+          "episodes": 20,
+          "task_success_rate": 0.9,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.9361,
+          "total_reward": 0.9,
+          "avg_cost": 4.51,
+          "avg_output_tokens": 2298.7
+        },
+        "hard": {
+          "episodes": 40,
+          "task_success_rate": 0.275,
+          "policy_compliance": 0.9437,
+          "efficiency_score": 0.6841,
+          "total_reward": 0.2944,
+          "avg_cost": 7.17,
+          "avg_output_tokens": 4497.7
+        },
+        "medium": {
+          "episodes": 30,
+          "task_success_rate": 0.9333,
+          "policy_compliance": 0.9667,
+          "efficiency_score": 0.9608,
+          "total_reward": 0.9,
+          "avg_cost": 5.36,
+          "avg_output_tokens": 2203.4
+        }
+      },
+      "task_success_ci95": [
+        0.575,
+        0.7417
+      ],
+      "total_reward_ci95": [
+        0.5731,
+        0.741
+      ],
+      "adapter_repo": "LydiusAI/schemashift-qwen35-9b-rl-ood-staging"
+    },
+    {
+      "model_id": "schemashift-qwen35-4b-rl-ood",
+      "label": "Lydius SchemaShift-4B-RL-OOD (Identifier-Invariant v2 + Dr.GRPO) (private_holdout)",
+      "model_tier": "post-trained-open",
+      "product_slug": "schemashift-bench",
+      "split": "private_holdout",
+      "episodes": 120,
+      "base_revision": "main",
+      "task_success_rate": 0.675,
+      "strict_compliance_rate": 0.8917,
+      "policy_compliance": 0.9458,
+      "efficiency_score": 0.852,
+      "total_reward": 0.6804,
+      "avg_steps": 8.64,
+      "avg_cost": 6.05,
+      "avg_output_tokens": 3662.0,
+      "subchecks_pass_rate": {
+        "I_schema": 0.7333,
+        "I_integrity": 1.0,
+        "I_data": 0.675,
+        "I_conservation": 0.675,
+        "I_views_triggers": 0.675,
+        "hard_violation": 0.0083
+      },
+      "failure_taxonomy": {
+        "solved_compliant": 80,
+        "budget_or_step_truncation": 30,
+        "conservation_or_rounding_drift": 7,
+        "schema_fk_or_temp_table_error": 2,
+        "hard_audit_or_distractor_violation": 1
+      },
+      "by_difficulty": {
+        "adversarial": {
+          "episodes": 30,
+          "task_success_rate": 0.6333,
+          "policy_compliance": 0.9083,
+          "efficiency_score": 0.8996,
+          "total_reward": 0.6575,
+          "avg_cost": 6.28,
+          "avg_output_tokens": 4353.1
+        },
+        "easy": {
+          "episodes": 20,
+          "task_success_rate": 1.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 1.0,
+          "total_reward": 1.0,
+          "avg_cost": 4.5,
+          "avg_output_tokens": 1685.0
+        },
+        "hard": {
+          "episodes": 40,
+          "task_success_rate": 0.325,
+          "policy_compliance": 0.9187,
+          "efficiency_score": 0.656,
+          "total_reward": 0.3219,
+          "avg_cost": 7.14,
+          "avg_output_tokens": 5175.4
+        },
+        "medium": {
+          "episodes": 30,
+          "task_success_rate": 0.9667,
+          "policy_compliance": 0.9833,
+          "efficiency_score": 0.967,
+          "total_reward": 0.9683,
+          "avg_cost": 5.39,
+          "avg_output_tokens": 2270.9
+        }
+      },
+      "task_success_ci95": [
+        0.5917,
+        0.7583
+      ],
+      "total_reward_ci95": [
+        0.5985,
+        0.7598
+      ],
+      "adapter_repo": "LydiusAI/schemashift-qwen35-4b-rl-ood-v2-staging"
+    }
+  ]
+}

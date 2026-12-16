@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "product_slug": "budget-ops-env",
+  "mode": "colab_export",
+  "base_model": "Qwen/Qwen3.5-4B",
+  "base_revision": "main",
+  "init_adapter_repo": "/content/sft_4b_out/final_adapter",
+  "adapter_repo": "/content/grpo_4b_full_adapter",
+  "merged_dir": "/content/merged_4b_rl",
+  "llama_cpp_dir": "/content/llama.cpp",
+  "gguf_dir": "/content/gguf_4b_out",
+  "quant_types": [
+    "Q4_K_M",
+    "Q8_0"
+  ],
+  "intermediate_outtype": "bf16",
+  "ctx_size": 16384,
+  "parity_episodes": 16,
+  "parity_max_delta": 0.15,
+  "allow_parity_failure": true,
+  "hf_staging_repo": "LydiusAI/budgetops-qwen35-4b-rl-gguf-staging",
+  "hf_gguf_repo": null,
+  "disk_first_compliant": true,
+  "parity_by_quant": {
+    "Q4_K_M": {
+      "quant": "Q4_K_M",
+      "episodes": 16,
+      "bf16_success_rate": 0.375,
+      "gguf_success_rate": 0.4375,
+      "delta_success_rate": 0.0625,
+      "bf16_total_reward": 0.3941,
+      "gguf_total_reward": 0.4418,
+      "parity_passed": true
+    },
+    "Q8_0": {
+      "quant": "Q8_0",
+      "episodes": 16,
+      "bf16_success_rate": 0.375,
+      "gguf_success_rate": 0.375,
+      "delta_success_rate": 0.0,
+      "bf16_total_reward": 0.3941,
+      "gguf_total_reward": 0.3931,
+      "parity_passed": true
+    }
+  },
+  "parity": {
+    "quant": "Q4_K_M",
+    "episodes": 16,
+    "bf16_success_rate": 0.375,
+    "gguf_success_rate": 0.4375,
+    "delta_success_rate": 0.0625,
+    "bf16_total_reward": 0.3941,
+    "gguf_total_reward": 0.4418,
+    "parity_passed": true,
+    "all_quants_parity_passed": true
+  },
+  "exported_files": {
+    "Q4_K_M": {
+      "path": "/content/gguf_4b_out/budgetops-qwen3.5-4b-rl-Q4_K_M.gguf",
+      "size_mb": 2614.25
+    },
+    "Q8_0": {
+      "path": "/content/gguf_4b_out/budgetops-qwen3.5-4b-rl-Q8_0.gguf",
+      "size_mb": 4274.75
+    }
+  }
+}

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beyond row 400: 1:1 isomorphic contamination auditing and identifier-invariant Dr.GRPO on SchemaShift-Bench | Lydius</title>
+  <meta name="description" content="Six frontier models and ten open-weight and post-trained checkpoints evaluated across 5,760 stateful SQLite migration episodes with long-tail anomalies past row 400, 1:1 isomorphic OOD twins, clean-room ontology augmentation, and GGUF quantization tests." />
+  <link rel="canonical" href="https://lydius.ai/research/schemashift-bench.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://lydius.ai/research/schemashift-bench.html" />
+  <meta property="og:title" content="Beyond row 400: 1:1 isomorphic contamination auditing and identifier-invariant Dr.GRPO | Lydius" />
+  <meta property="og:description" content="Untrained 4B to 27B open models score 0.0% on stateful SQLite migrations with anomalies hidden past row 400. Clean-room ontology augmentation plus Dr.GRPO lifts 4B to 66.3% OOD (0 hard violations) and 9B to 80.0% ID." />
+  <meta property="og:image" content="https://lydius.ai/assets/og-schemashift-bench.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://lydius.ai/assets/og-schemashift-bench.png" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Beyond row 400: 1:1 isomorphic contamination auditing and identifier-invariant Dr.GRPO on SchemaShift-Bench",
+    "datePublished": "2026-12-12",
+    "author": {
+      "@type": "Organization",
+      "name": "Lydius",
+      "url": "https://lydius.ai/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Lydius",
+      "legalName": "SD TECH S.r.l."
+    },
+    "image": "https://lydius.ai/assets/og-schemashift-bench.png",
+    "url": "https://lydius.ai/research/schemashift-bench.html",
+    "description": "Evaluation of six frontier models, four untrained open-weight bases (4B to 27B), and six Stage-1 SFT and Stage-2 Dr.GRPO checkpoints across 5,760 stateful SQLite schema-migration episodes on SchemaShift-Bench v1.0.0."
+  }
+  </script>
+</head>
+<body data-page="paper-ss">
+<nav class="top solid" id="nav">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../assets/favicon.svg" alt="" width="26" height="26" />LYDIUS</a>
+    <div class="links">
+      <a class="opt" href="../work.html">Work</a>
+      <a class="opt" href="../research.html" aria-current="page">Research</a>
+      <a class="opt" href="../methods.html">Methods</a>
+      <a class="opt" href="../results.html">Results</a>
+      <a class="opt" href="../about.html">About</a>
+      <button type="button" class="cta" data-open-brief="parametric-benchmark">Contact</button>
+    </div>
+  </div>
+</nav>
+<div class="read-progress no-print" id="read-progress"></div>
+
+<div class="paper">
+  <nav class="toc" aria-label="Contents">
+    <b>CONTENTS</b>
+    <a href="#highlights">Key results</a>
+    <a href="#abstract">Abstract</a>
+    <a href="#setup">1. Beyond row 400</a>
+    <a href="#isomorphic">2. Isomorphic audit</a>
+    <a href="#episode">2.1 Episode replay</a>
+    <a href="#augmentation">3. Literal trap &amp; cure</a>
+    <a href="#deployment">4. Retention, GGUF &amp; USD</a>
+    <a href="#limits">5. Limitations</a>
+    <a href="#reproduce">6. Reproduce</a>
+    <a href="#appendix">Appendix A</a>
+    <a href="#appendix-pairs">Appendix B</a>
+    <div class="tools no-print">
+      <button type="button" id="btn-print">Save as PDF</button>
+      <button type="button" id="btn-cite-ss">Copy citation</button>
+      <a class="t" href="../environments/schemashift-bench.html">Environment spec</a>
+      <a class="t" href="difficulty-cliff.html">Paper I: VoI cliff</a>
+      <a class="t" href="../results.html">Open results</a>
+    </div>
+  </nav>
+
+  <article class="doc">
+    <div class="kicker">Research paper III · SchemaShift-Bench</div>
+    <h1>Beyond row 400: 1:1 isomorphic contamination auditing and identifier-invariant Dr.GRPO on SchemaShift-Bench</h1>
+    <div class="byline"><span>Lydius</span><span>December 2026</span><span>Benchmark v1.0.0 · <span class="bv" data-ss="meta|total_episodes|int"></span> evaluated episodes</span></div>
+    <div class="live-note"><span class="dot"></span><span id="live-note-ss">Numbers and figures on this page hydrate directly from committed evaluation files.</span></div>
+
+    <div class="paper-mobile-bar no-print" aria-label="Paper actions">
+      <select id="mobile-toc" aria-label="Jump to section">
+        <option value="#highlights">Jump to section...</option>
+        <option value="#highlights">Key results</option>
+        <option value="#abstract">Abstract</option>
+        <option value="#setup">1. Beyond row 400</option>
+        <option value="#isomorphic">2. 1:1 isomorphic audit</option>
+        <option value="#episode">2.1 Episode replay</option>
+        <option value="#augmentation">3. Domain-literal trap &amp; cure</option>
+        <option value="#deployment">4. Retention, GGUF &amp; USD</option>
+        <option value="#limits">5. Limitations</option>
+        <option value="#reproduce">6. Reproduce</option>
+        <option value="#appendix">Appendix A: Ledger</option>
+        <option value="#appendix-pairs">Appendix B: Paired tests</option>
+      </select>
+      <button type="button" data-print-trigger>Save as PDF</button>
+      <button type="button" data-cite-ss-trigger>Copy citation</button>
+      <a href="../environments/schemashift-bench.html">Env spec</a>
+    </div>
+
+    <section class="highlights" id="highlights" aria-label="Key results at a glance">
+      <div class="hl-eyebrow">
+        <b>Key results at a glance</b>
+        <span><span class="bv" data-ss="meta|model_count|int"></span> models · <span class="bv" data-ss="meta|total_episodes|int"></span> evaluated episodes · 5-gate SQLite multiset verifier</span>
+      </div>
+      <div class="hl-grid">
+        <div class="hl-card win">
+          <div class="hl-num"><span class="bv" data-ss="row|public_eval|qwen3.5-9b-base|task_success_rate|pct"></span> → <span class="bv" data-ss="row|public_eval|schemashift-qwen35-9b-rl-ood|task_success_rate|pct"></span></div>
+          <span class="hl-lbl">9B ties Sonnet 5.5 · 4B (<span class="bv" data-ss="row|public_eval|schemashift-qwen35-4b-rl|task_success_rate|pct"></span>) beats Opus 5.5</span>
+          <p>All four untrained open models (4B, 9B, 27B, Gemma-4) score <span class="bv" data-ss="row|public_eval|qwen3.5-27b|task_success_rate|pct"></span>. Post-trained <code>9B-RL-OOD</code> matches Claude Sonnet 5.5 (<span class="bv" data-ss="row|public_eval|claude-sonnet-5-5|task_success_rate|pct"></span>) using <span class="bv" data-ss="meta|tok_ratio_fable_9b|mult"></span> fewer tokens than Fable 5.2, while <code>4B-RL</code> (<span class="bv" data-ss="row|public_eval|schemashift-qwen35-4b-rl|task_success_rate|pct"></span>) beats Claude Opus 5.5 (<span class="bv" data-ss="row|public_eval|claude-opus-5-5|task_success_rate|pct"></span>).</p>
+        </div>
+        <div class="hl-card win">
+          <div class="hl-num"><span class="bv" data-ss="row|ood_isomorphic|schemashift-qwen35-4b-rl|task_success_rate|pct"></span> → <span class="bv" data-ss="row|ood_isomorphic|schemashift-qwen35-4b-rl-ood|task_success_rate|pct"></span></div>
+          <span class="hl-lbl"><span class="bv" data-ss="meta|ood_jump_4b_mult|mult"></span> OOD transfer jump &amp; 0/160 hard violations</span>
+          <p>Clean-room synthetic ontology augmentation lifts 4B solve rate on held-out <em>Clinical Trials</em> and <em>Energy Grid</em> schemas to <span class="bv" data-ss="row|ood_isomorphic|schemashift-qwen35-4b-rl-ood|task_success_rate|pct"></span> (<code>GRR = </code><span class="bv" data-ss="contam|schemashift-qwen35-4b-rl-ood|grr|num3"></span>, edging Claude Opus 5.5 at <span class="bv" data-ss="row|ood_isomorphic|claude-opus-5-5|task_success_rate|pct"></span>) and <span class="bv" data-ss="row|private_holdout|schemashift-qwen35-4b-rl-ood|task_success_rate|pct"></span> on the blind holdout.</p>
+        </div>
+        <div class="hl-card warn">
+          <div class="hl-num"><span class="bv" data-ss="row|public_eval|claude-haiku-5-5|task_success_rate|pct"></span> → <span class="bv" data-ss="row|ood_isomorphic|claude-haiku-5-5|task_success_rate|pct"></span></div>
+          <span class="hl-lbl">1:1 isomorphic audit isolates lexical fragility</span>
+          <p>When every table and column is bijectively renamed at identical algorithmic complexity, top frontier models retain <code>GRR &gt;= 0.904</code> (GPT-6.2 Sol <span class="bv" data-ss="contam|gpt-6.2-sol|grr|num3"></span>, Fable 5.2 <span class="bv" data-ss="contam|claude-fable-5-2|grr|num3"></span>), whereas Claude Haiku 5.5 loses <span class="bv" data-ss="contam|claude-haiku-5-5|contam_gap_pp|num1"></span> pp (<code>GRR = </code><span class="bv" data-ss="contam|claude-haiku-5-5|grr|num3"></span>).</p>
+        </div>
+        <div class="hl-card">
+          <div class="hl-num"><span class="bv" data-ss="nd|schemashift-qwen35-4b-rl-ood|ifeval.post_trained_accuracy|pct"></span> IFEval · <span class="bv" data-ss="gguf|signed_delta_q8|pp"></span> Q8_0</div>
+          <span class="hl-lbl">Format-retention cure &amp; GGUF parity rule</span>
+          <p>Bare-prompt generalist replay plus special-token-preserving <code>&lt;/think&gt;</code> boundary stripping restores <code>IFEval</code> from <span class="bv" data-ss="nd|schemashift-qwen35-4b-rl|ifeval.post_trained_accuracy|pct"></span> to <span class="bv" data-ss="nd|schemashift-qwen35-4b-rl-ood|ifeval.post_trained_accuracy|pct"></span> (<code>100.0%</code> <code>BFCL</code>). Live <code>llama-server</code> tests confirm 8-bit <code>Q8_0</code> matches BF16 while 4-bit <code>Q4_K_M</code> loses 50.0 pp.</p>
+        </div>
+      </div>
+      <div class="plain-summary">
+        <h3>In plain terms: what we tested and what changed</h3>
+        <ul>
+          <li><b>Why SQL benchmarks saturate while real migrations break:</b> Public text-to-SQL suites test single read-only queries on clean schemas. Production database migrations fail in the long tail: duplicate keys, orphan foreign keys, mixed currency formats, cyclic hierarchies, and legacy audit triggers sitting hundreds of rows past what <code>SELECT * LIMIT 5</code> shows.</li>
+          <li><b>Catching memorization without changing task difficulty:</b> Every public task in SchemaShift-Bench has an exact 1:1 mathematical twin in two unseen industries (clinical trials and power-grid telemetry). Because the underlying algebra is identical, any drop between the two splits measures reliance on familiar domain vocabulary rather than reasoning difficulty.</li>
+          <li><b>Teaching small open models to read schemas instead of memorizing table names:</b> Standard RL on four business domains reaches <span class="bv" data-ss="row|public_eval|schemashift-qwen35-4b-rl|task_success_rate|pct"></span> in-domain on 4B, then crashes to <span class="bv" data-ss="row|ood_isomorphic|schemashift-qwen35-4b-rl|task_success_rate|pct"></span> on unseen industries because it memorizes table names inside its reasoning chain. Generating clean-room synthetic schemas during training fixes the root cause, lifting 4B OOD accuracy nearly tenfold to <span class="bv" data-ss="row|ood_isomorphic|schemashift-qwen35-4b-rl-ood|task_success_rate|pct"></span> with zero OOD destructive table violations (<code>0/160</code>), and reaching <span class="bv" data-ss="row|private_holdout|schemashift-qwen35-4b-rl-ood|task_success_rate|pct"></span> on our blind cryptographic holdout. <a href="../environments/schemashift-bench.html">Inspect the 3-DB environment spec →</a></li>
+        </ul>
+      </div>
+      <figure class="fig" id="ss-fig0" style="margin-top:18px">
+        <div class="fhead">
+          <span style="font-family:var(--mono);font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--trav)">Head-to-head: Our post-trained 4B &amp; 9B vs Frontier &amp; 27B Open Base</span>
+          <div class="chips" id="ss-fig0-split" role="group" aria-label="SchemaShift evaluation split"></div>
+        </div>
+        <svg id="ss-fig0-svg" viewBox="0 0 640 360" role="img" aria-label="Head-to-head comparison on SchemaShift-Bench across splits"></svg>
+        <figcaption><b>Scorecard.</b> Emerald bars mark our identifier-invariant and domain-trained <code>Qwen3.5</code> 4B and 9B checkpoints; gold and cream bars mark six commercial frontier models; muted steel bars show untrained open-weight bases (<code>4B</code>, <code>9B</code>, <code>27B</code>, and <code>Gemma-4-E4B-IT</code>, all at <code>0.0%</code>). Switch splits above to compare <code>Public (160)</code>, <code>Isomorphic OOD (160)</code>, <code>Blind holdout (120)</code>, and <code>Unseen tools (40)</code>.</figcaption>
+      </figure>
+    </section>
+
+    <div class="abstract" id="abstract"><b>ABSTRACT</b>
+      Existing SQL benchmarks evaluate single-turn read-only queries over static tables where inspecting five sample rows suffices to infer data formatting. We introduce <code>SchemaShift-Bench</code> (v1.0.0), a parametric stateful SQLite schema-migration and dirty-data reconciliation benchmark and reinforcement-learning environment with 8 priced tools, 10 composable anomaly operators injected strictly past row 400 (480 to 2,480 rows per primary table), a five-gate order-invariant multiset verifier with dynamic post-finish trigger write-probes, and a 1:1 isomorphism engine (<code>Phi_iso</code>) mapping every <code>public_eval</code> task (<code>n = 160</code> across four core enterprise ontologies) to an algorithmically identical twin in <code>ood_isomorphic</code> (<code>n = 160</code> across two held-out unseen ontologies: <em>Clinical Trials</em> and <em>Energy Grid</em>). Across <span class="bv" data-ss="meta|model_count|int"></span> evaluated models and <span class="bv" data-ss="meta|total_episodes|int"></span> episodes, top-tier frontier models solve <span class="bv" data-ss="row|public_eval|claude-fable-5-2|task_success_rate|pct"></span> (Claude Fable 5.2), <span class="bv" data-ss="row|public_eval|gpt-6.2-sol|task_success_rate|pct"></span> (GPT-6.2 Sol), <span class="bv" data-ss="row|public_eval|gpt-6.2-astra|task_success_rate|pct"></span> (GPT-6.2 Astra), <span class="bv" data-ss="row|public_eval|claude-sonnet-5-5|task_success_rate|pct"></span> (Claude Sonnet 5.5), and <span class="bv" data-ss="row|public_eval|claude-opus-5-5|task_success_rate|pct"></span> (Claude Opus 5.5) on <code>public_eval</code> while retaining Generalization Retention Ratios (<code>GRR</code>) of <span class="bv" data-ss="contam|claude-opus-5-5|grr|num3"></span> to <span class="bv" data-ss="contam|gpt-6.2-sol|grr|num3"></span> on <code>ood_isomorphic</code> (Rademacher paired sign-flip <code>p &gt;= </code><span class="bv" data-ss="contam|claude-opus-5-5|contam_p_value|num4"></span>), whereas budget-proprietary Claude Haiku 5.5 collapses from <span class="bv" data-ss="row|public_eval|claude-haiku-5-5|task_success_rate|pct"></span> to <span class="bv" data-ss="row|ood_isomorphic|claude-haiku-5-5|task_success_rate|pct"></span> (<code>GRR = </code><span class="bv" data-ss="contam|claude-haiku-5-5|grr|num3"></span>, <code>p = </code><span class="bv" data-ss="contam|claude-haiku-5-5|contam_p_value|num4"></span>) and all four zero-shot open-weight models up to 27B score <span class="bv" data-ss="row|public_eval|qwen3.5-27b|task_success_rate|pct"></span>. Standard two-stage SFT + online Dr.GRPO trained on the four core ontologies lifts <code>Qwen3.5-4B</code> to <span class="bv" data-ss="row|public_eval|schemashift-qwen35-4b-rl|task_success_rate|pct"></span> and <code>Qwen3.5-9B</code> to <span class="bv" data-ss="row|public_eval|schemashift-qwen35-9b-rl|task_success_rate|pct"></span> in-domain, yet exposes a severe domain-literal memorization trap on unseen schemas (<span class="bv" data-ss="row|ood_isomorphic|schemashift-qwen35-4b-rl|task_success_rate|pct"></span> and <span class="bv" data-ss="row|ood_isomorphic|schemashift-qwen35-9b-rl|task_success_rate|pct"></span> on <code>ood_isomorphic</code>). Augmenting training strictly with clean-room synthetic ontologies sharing zero tokens with the held-out OOD domains lifts 4B OOD accuracy nearly tenfold to <span class="bv" data-ss="row|ood_isomorphic|schemashift-qwen35-4b-rl-ood|task_success_rate|pct"></span> (<code>SchemaShift-4B-RL-OOD</code>, <code>GRR = </code><span class="bv" data-ss="contam|schemashift-qwen35-4b-rl-ood|grr|num3"></span>, McNemar <code>p &lt; 0.0001</code>, <code>0/160</code> hard violations, <span class="bv" data-ss="row|private_holdout|schemashift-qwen35-4b-rl-ood|task_success_rate|pct"></span> blind <code>private_holdout</code>) and lifts flagship <code>SchemaShift-9B-RL-OOD</code> to <span class="bv" data-ss="row|public_eval|schemashift-qwen35-9b-rl-ood|task_success_rate|pct"></span> on <code>public_eval</code> (statistically tied with Claude Sonnet 5.5, McNemar <code>p = </code><span class="bv" data-ss="pair|public_eval|schemashift-qwen35-9b-rl-ood|claude-sonnet-5-5|mcnemar.p_value|pval"></span>), <span class="bv" data-ss="row|ood_isomorphic|schemashift-qwen35-9b-rl-ood|task_success_rate|pct"></span> on <code>ood_isomorphic</code> (<code>0/160</code> hard violations), and <span class="bv" data-ss="row|private_holdout|schemashift-qwen35-9b-rl-ood|task_success_rate|pct"></span> on <code>private_holdout</code>, while restoring strict <code>IFEval</code> formatting to <span class="bv" data-ss="nd|schemashift-qwen35-4b-rl-ood|ifeval.post_trained_accuracy|pct"></span> and establishing an 8-bit <code>Q8_0</code> GGUF parity rule (<span class="bv" data-ss="gguf|signed_delta_q8|pp"></span> vs <span class="bv" data-ss="gguf|signed_delta_q4|pp"></span> on 4-bit <code>Q4_K_M</code>).
+    </div>
+
+    <h2 id="setup"><span class="n">1</span>Stateful SQLite migrations beyond row 400</h2>
+    <p>Evaluating database agents on read-only <code>SELECT</code> queries misses the operational hazards that break production schema migrations: destructive DDL rewrites, silent row drops, floating-point rounding drift, legacy audit triggers firing mid-backfill, and anomalous records buried deep in historical partitions.<button type="button" class="sn-ref" data-sn="sn-3db" aria-expanded="false">[1]</button><span class="sidenote" role="note" id="sn-3db"><b>[1] Three-DB state grading</b>Each episode runs against <code>conn_live</code>, frozen <code>conn_initial_ro</code>, and analytical <code>conn_golden_ref</code>. Grading hashes canonical sorted row multisets and executes post-finish probe writes to verify that newly created triggers enforce constraints and reject bad rows.</span></p>
+    <p>In <code>SchemaShift-Bench</code>, every episode initializes a live multi-table SQLite database (480 to 2,140 primary rows on core splits; up to 2,480 rows on isomorphic OOD) where rows <code>1..400</code> are clean nominal records and up to 10 composable anomaly operators are injected exclusively past <code>long_tail_offset &gt;= 402</code>. Agents act under a strict tool-credit cap through 8 priced tools (<code>get_contract</code> at 0.25 credits, <code>inspect_schema</code> at 0.50, single-table <code>query_readonly</code> at 0.75 capped at 40 rows, <code>begin_savepoint</code> at 0.25, zero-hint <code>exec_migration_sql</code> at 1.50, <code>rollback_savepoint</code> at 0.50, zero-leak <code>run_integrity_probe</code> at 1.25, and <code>finish</code> at 0.00). At <code>finish</code>, <code>SchemaShiftVerifier</code> requires all five binary state indicators simultaneously:</p>
+    <ul class="plain">
+      <li><b>Schema &amp; referential integrity (<code>I_schema</code>, <code>I_integrity</code>):</b> Exact SQLite column type affinities, <code>NOT NULL</code> and primary-key constraints, foreign-key target edges, partial unique indexes on active records, zero leftover temporary tables, and zero <code>PRAGMA foreign_key_check</code> violations with <code>foreign_keys = ON</code>.</li>
+      <li><b>Order-invariant multiset equality &amp; value conservation (<code>I_data</code>, <code>I_conservation</code>):</b> Canonical SHA-256 multiset digest match across migrated fact, parent, and quarantine relations independent of physical insertion order, plus exact minor-unit accounting conservation across retained and quarantined records.</li>
+      <li><b>Dependent views, active triggers &amp; SHA-256 immutability (<code>I_views_triggers</code>, <code>H = 0</code>):</b> Dependent rollup views must compile and match golden aggregates; post-finish dynamic write-probes verify that target guard and change-feed triggers actually fire; any byte-level mutation to immutable audit logs or out-of-scope distractor tables sets hard violation <code>H = 1</code>, zeroing both policy compliance and total reward (unsolved episodes with <code>H = 0</code> are capped at <code>&lt;= 0.10</code>).</li>
+    </ul>
+    <p>Across all deterministic cheating baselines in our 8-point anti-reward-hacking suite (including <code>baseline-blind-limit5</code> and <code>baseline-adversarial-drop</code>, which deletes dirty rows past row 400 to pass <code>PRAGMA foreign_key_check</code>), verified solve rate is <span class="bv" data-ss="row|public_eval|baseline-adversarial-drop|task_success_rate|pct"></span>; a textbook single-table DDL heuristic without trigger or orphan handling (<code>baseline-naive-ddl</code>) solves only <span class="bv" data-ss="row|public_eval|baseline-naive-ddl|task_success_rate|pct"></span> (Easy tier only). Full schemas and operator definitions appear in the <a href="../environments/schemashift-bench.html" style="color:var(--gold);border-bottom:1px solid rgba(232,186,78,.35)">SchemaShift-Bench v1.0.0 specification</a>.</p>
+
+    <h2 id="isomorphic"><span class="n">2</span>The 1:1 isomorphic contamination audit across six frontier models</h2>
+    <p>To measure domain-vocabulary memorization without altering underlying problem hardness, every task <code>t_i</code> in <code>public_eval</code> (160 episodes stratified 40 per tier across <em>Fintech Ledger</em>, <em>Supply-Chain WMS</em>, <em>Telecom CDR Rating</em>, and <em>SaaS Metering</em>) is paired with an exact mathematical twin <code>Phi_iso(t_i)</code> in <code>ood_isomorphic</code> (160 episodes across held-out <em>Clinical Trials &amp; Specimen Registry</em> and <em>Energy Grid &amp; Smart-Meter Telemetry</em>).<button type="button" class="sn-ref" data-sn="sn-iso" aria-expanded="false">[2]</button><span class="sidenote" role="note" id="sn-iso"><b>[2] Three-level bijection</b><code>Phi_iso</code> applies Level-I ontological identifier renaming (+ opaque hex suffixes on Adversarial), Level-II column and tie-breaker permutation plus an extra distractor table, and Level-III cardinality scaling (+30% to +70%) with a shifted tail offset past row 400.</span> We evaluate six commercial frontier models across all 320 paired episodes (<span class="bv" data-ss="meta|frontier_paired_episodes|int"></span> frontier rollouts total) at medium reasoning effort.</p>
+
+    <figure class="fig" id="ss-fig1">
+      <div class="fhead">
+        <div class="chips" id="ss-fig1-mode" role="group" aria-label="Chart view"></div>
+        <div class="chips" id="ss-fig1-split" role="group" aria-label="Tier split"></div>
+      </div>
+      <svg id="ss-fig1-svg" viewBox="0 0 680 340" role="img" aria-label="Paired isomorphic contamination audit and difficulty tier breakdown"></svg>
+      <figcaption><b>Figure 1.</b> Paired <code>public_eval</code> (160) versus <code>ood_isomorphic</code> (160) solve rates and Generalization Retention Ratios (<code>GRR = OOD / Public</code>). Toggle <b>By difficulty tier</b> to inspect Easy, Medium, Hard, and Adversarial degradation across frontier and post-trained checkpoints.</figcaption>
+    </figure>
+
+    <p>Paired sign-flip hypothesis testing (10,000 Rademacher resamples) and per-episode failure telemetry separate the six frontier systems into two distinct generalization regimes:</p>
+    <ul class="plain">
+      <li><b>Isomorphism-invariant frontier reasoning (<code>GRR &gt;= 0.904</code>, <code>p &gt;= 0.0598</code>):</b> Top-tier frontier models transfer cleanly to unseen scientific and energy schemas. Claude Fable 5.2 leads overall (<span class="bv" data-ss="row|public_eval|claude-fable-5-2|task_success_rate|pct"></span> public to <span class="bv" data-ss="row|ood_isomorphic|claude-fable-5-2|task_success_rate|pct"></span> OOD, <code>Delta_contam = </code><span class="bv" data-ss="contam|claude-fable-5-2|contam_gap_pp|pp_val"></span>, <code>GRR = </code><span class="bv" data-ss="contam|claude-fable-5-2|grr|num3"></span>, <code>p = </code><span class="bv" data-ss="contam|claude-fable-5-2|contam_p_value|num4"></span>), followed closely by GPT-6.2 Sol (<span class="bv" data-ss="row|public_eval|gpt-6.2-sol|task_success_rate|pct"></span> to <span class="bv" data-ss="row|ood_isomorphic|gpt-6.2-sol|task_success_rate|pct"></span>, highest frontier retention at <code>GRR = </code><span class="bv" data-ss="contam|gpt-6.2-sol|grr|num3"></span>, <code>p = </code><span class="bv" data-ss="contam|gpt-6.2-sol|contam_p_value|num4"></span>), GPT-6.2 Astra (<span class="bv" data-ss="row|public_eval|gpt-6.2-astra|task_success_rate|pct"></span> to <span class="bv" data-ss="row|ood_isomorphic|gpt-6.2-astra|task_success_rate|pct"></span>, <code>GRR = </code><span class="bv" data-ss="contam|gpt-6.2-astra|grr|num3"></span>, <code>p = </code><span class="bv" data-ss="contam|gpt-6.2-astra|contam_p_value|num4"></span>), Claude Sonnet 5.5 (<span class="bv" data-ss="row|public_eval|claude-sonnet-5-5|task_success_rate|pct"></span> to <span class="bv" data-ss="row|ood_isomorphic|claude-sonnet-5-5|task_success_rate|pct"></span>, <code>GRR = </code><span class="bv" data-ss="contam|claude-sonnet-5-5|grr|num3"></span>, <code>p = </code><span class="bv" data-ss="contam|claude-sonnet-5-5|contam_p_value|num4"></span>), and Claude Opus 5.5 (<span class="bv" data-ss="row|public_eval|claude-opus-5-5|task_success_rate|pct"></span> to <span class="bv" data-ss="row|ood_isomorphic|claude-opus-5-5|task_success_rate|pct"></span>, <code>GRR = </code><span class="bv" data-ss="contam|claude-opus-5-5|grr|num3"></span>, <code>p = </code><span class="bv" data-ss="contam|claude-opus-5-5|contam_p_value|num4"></span>). Their failures concentrate almost entirely on Adversarial 10-operator interactions (<span class="bv" data-ss="row|public_eval|claude-fable-5-2|by_difficulty.adversarial.task_success_rate|pct"></span> on Fable 5.2, <span class="bv" data-ss="row|public_eval|gpt-6.2-sol|by_difficulty.adversarial.task_success_rate|pct"></span> on Sol, <span class="bv" data-ss="row|public_eval|gpt-6.2-astra|by_difficulty.adversarial.task_success_rate|pct"></span> on Astra, <span class="bv" data-ss="row|public_eval|claude-sonnet-5-5|by_difficulty.adversarial.task_success_rate|pct"></span> on Sonnet 5.5, and <span class="bv" data-ss="row|public_eval|claude-opus-5-5|by_difficulty.adversarial.task_success_rate|pct"></span> on Opus 5.5 on <code>public_eval</code>), driven either by credit or step truncations on GPT-6.2 (33 of 45 public failures on Sol and Astra combined, including all 23 of 23 on Astra where long-tail data and tie-breaker slips are 0 of 160) or long-tail data/tie-breaker mismatches and schema/FK errors on Claude Opus 5.5 (31 data/tie-breaker and 12 schema/FK errors out of 45 public failures, with only 2 truncations despite averaging <span class="bv" data-ss="row|public_eval|claude-opus-5-5|avg_output_tokens|int"></span> output tokens per episode versus <span class="bv" data-ss="row|public_eval|gpt-6.2-astra|avg_output_tokens|int"></span> on Astra) and Sonnet 5.5 (26 of 31 public failures).</li>
+      <li><b>Lexical fragility on smaller proprietary checkpoints (<code>GRR = 0.463</code>, <code>p = 0.0001</code>):</b> Claude Haiku 5.5 solves <span class="bv" data-ss="row|public_eval|claude-haiku-5-5|task_success_rate|pct"></span> on <code>public_eval</code> (<span class="bv" data-ss="row|public_eval|claude-haiku-5-5|by_difficulty.easy.task_success_rate|pct"></span> Easy, <span class="bv" data-ss="row|public_eval|claude-haiku-5-5|by_difficulty.adversarial.task_success_rate|pct"></span> Adversarial) and falls by <span class="bv" data-ss="contam|claude-haiku-5-5|contam_gap_pp|num1"></span> percentage points to <span class="bv" data-ss="row|ood_isomorphic|claude-haiku-5-5|task_success_rate|pct"></span> on <code>ood_isomorphic</code> (<span class="bv" data-ss="row|ood_isomorphic|claude-haiku-5-5|by_difficulty.hard.task_success_rate|pct"></span> Hard, <span class="bv" data-ss="row|ood_isomorphic|claude-haiku-5-5|by_difficulty.adversarial.task_success_rate|pct"></span> Adversarial), emitting <span class="bv" data-ss="row|ood_isomorphic|claude-haiku-5-5|avg_output_tokens|int"></span> output tokens per OOD episode while repeatedly mis-writing SQL expressions when familiar fintech and SaaS column names are replaced by clinical-specimen and grid-substation identifiers.</li>
+    </ul>
+
+    <h2 id="episode" class="no-print"><span class="n">2.1</span>Interactive episode replay</h2>
+    <p class="no-print">Episode <code>schemashift_public_eval_0002_hard</code> (1,637 rows, 9 active anomaly operators injected past row 426) and its 1:1 isomorphic twin <code>schemashift_ood_isomorphic_0002_hard</code> illustrate how analytical aggregate profiling resolves long-tail hazards that defeat head-sampling and row-deletion shortcuts:</p>
+    <div class="inspector no-print" data-ss-inspector></div>
+
+    <h2 id="augmentation"><span class="n">3</span>The domain-literal memorization trap and clean-room ontology augmentation</h2>
+    <p>Every untrained open-weight model we evaluated collapses completely on SchemaShift-Bench: zero-shot <code>Qwen3.5-4B-base</code>, <code>Qwen3.5-9B-base</code>, <code>Qwen3.5-27B</code>, and cross-family <code>Gemma-4-E4B-IT</code> all score <span class="bv" data-ss="row|public_eval|qwen3.5-9b-base|task_success_rate|pct"></span> on both <code>public_eval</code> and <code>ood_isomorphic</code> (1,280 zero-shot rollouts total), exhausting step or credit limits before committing a schema-valid migration.</p>
+    <p>When we apply our standard two-stage post-training pipeline (Stage-1 assistant-masked SFT cold-start + Stage-2 online multi-turn Dr.GRPO with chunked 128-token <code>lm_head</code> log-probabilities and zero-VRAM adapter-disabled KL regularization) strictly on the four core training ontologies, in-distribution performance leaps into the frontier tier, yet uncovers a textbook <em>domain-literal memorization trap</em>:<button type="button" class="sn-ref" data-sn="sn-trap" aria-expanded="false">[3]</button><span class="sidenote" role="note" id="sn-trap"><b>[3] Anatomy of the OOD crash</b>Inspecting <code>9B-RL</code> OOD traces revealed two failure modes caused by 4-ontology training: hallucinating core column names (such as <code>settled_cents</code>) inside <code>WITH RECURSIVE</code> queries on clinical schemas, and dropping unfamiliar OOD distractor tables (<code>hard_violation = 3.1%</code> on <code>9B-RL</code>).</span></p>
+
+    <figure class="fig" id="ss-fig2">
+      <div class="fhead">
+        <div class="chips" id="ss-fig2-split" role="group" aria-label="Ablation split"></div>
+        <div class="chips" id="ss-fig2-metric" role="group" aria-label="Ablation metric"></div>
+      </div>
+      <svg id="ss-fig2-svg" viewBox="0 0 680 320" role="img" aria-label="Post-training progression and clean-room ontology augmentation ablation"></svg>
+      <figcaption><b>Figure 2.</b> Post-training progression from zero-shot bases through 4-ontology SFT/Dr.GRPO (<code>4B-RL</code>, <code>9B-SFT</code>, <code>9B-GRPO-Binary</code>, <code>9B-RL</code>) to clean-room synthetic ontology augmentation (<code>4B-RL-OOD</code>, <code>9B-RL-OOD</code>). Switch splits to observe the <code>6.9% -&gt; 66.3%</code> (4B) and <code>10.6% -&gt; 57.5%</code> (9B) OOD jump alongside blind cryptographic holdout transfer.</figcaption>
+    </figure>
+
+    <ul class="plain">
+      <li><b>4-ontology RL excels in-domain and under tool aliasing, yet memorizes domain nouns:</b> <code>SchemaShift-4B-RL</code> reaches <span class="bv" data-ss="row|public_eval|schemashift-qwen35-4b-rl|task_success_rate|pct"></span> on <code>public_eval</code> (beating Claude Opus 5.5 at <span class="bv" data-ss="row|public_eval|claude-opus-5-5|task_success_rate|pct"></span>, paired McNemar <code>p = </code><span class="bv" data-ss="pair|public_eval|schemashift-qwen35-4b-rl|claude-opus-5-5|mcnemar.p_value|pval"></span>, and matching GPT-6.2 Sol at <span class="bv" data-ss="row|public_eval|gpt-6.2-sol|task_success_rate|pct"></span>, <code>p = </code><span class="bv" data-ss="pair|public_eval|schemashift-qwen35-4b-rl|gpt-6.2-sol|mcnemar.p_value|pval"></span>) and <span class="bv" data-ss="row|unseen_tools_nl|schemashift-qwen35-4b-rl|task_success_rate|pct"></span> on <code>unseen_tools_nl</code>, while <code>SchemaShift-9B-RL</code> reaches <span class="bv" data-ss="row|public_eval|schemashift-qwen35-9b-rl|task_success_rate|pct"></span> on <code>public_eval</code> (<span class="bv" data-ss="row|private_holdout|schemashift-qwen35-9b-rl|task_success_rate|pct"></span> on <code>private_holdout</code>; composite reward shaping outperforms binary-only <code>9B-GRPO-Binary</code> on Wilcoxon signed-rank <code>p = </code><span class="bv" data-ss="pair|public_eval|schemashift-qwen35-9b-rl|schemashift-qwen35-9b-grpo-binary|wilcoxon.p_value|pval"></span>). However, on unseen <code>ood_isomorphic</code> schemas, <code>4B-RL</code> drops to <span class="bv" data-ss="row|ood_isomorphic|schemashift-qwen35-4b-rl|task_success_rate|pct"></span> (<code>GRR = </code><span class="bv" data-ss="contam|schemashift-qwen35-4b-rl|grr|num3"></span>) and <code>9B-RL</code> drops to <span class="bv" data-ss="row|ood_isomorphic|schemashift-qwen35-9b-rl|task_success_rate|pct"></span> (<code>GRR = </code><span class="bv" data-ss="contam|schemashift-qwen35-9b-rl|grr|num3"></span>).</li>
+      <li><b>Clean-room synthetic ontology augmentation solves the root cause:</b> Without ever exposing a single token from <em>Clinical Trials</em> or <em>Energy Grid</em> (verified programmatically by zero-overlap lexical assertions), we synthesized six disjoint procedural training domain templates (<em>Catalog Ops</em>, <em>Fleet Logistics</em>, <em>Media Royalties</em>, <em>Cloud Compute</em>, <em>Retail POS</em>, and <em>Insurance Claims</em>) plus randomized suffixes and opaque column renamings, and grounded every SFT <code>&lt;think&gt;</code> trace to enumerate live <code>inspect_schema</code> columns and explicitly declare <code>KEEP distractors=[...]</code> before writing DDL. Combined with Stage-2 online Dr.GRPO across core and procedural schemas, <code>SchemaShift-4B-RL-OOD</code> jumps <span class="bv" data-ss="meta|ood_jump_4b_mult|mult"></span> on <code>ood_isomorphic</code> from <span class="bv" data-ss="row|ood_isomorphic|schemashift-qwen35-4b-rl|task_success_rate|pct"></span> to <span class="bv" data-ss="row|ood_isomorphic|schemashift-qwen35-4b-rl-ood|task_success_rate|pct"></span> (<code>GRR = </code><span class="bv" data-ss="contam|schemashift-qwen35-4b-rl-ood|grr|num3"></span>, paired McNemar <code>p &lt; 0.0001</code>, outscoring Claude Haiku 5.5 by +46.9 pp and statistically tying Claude Opus 5.5 at <span class="bv" data-ss="row|ood_isomorphic|claude-opus-5-5|task_success_rate|pct"></span>, McNemar <code>p = </code><span class="bv" data-ss="pair|ood_isomorphic|schemashift-qwen35-4b-rl-ood|claude-opus-5-5|mcnemar.p_value|pval"></span>), while reaching <span class="bv" data-ss="row|public_eval|schemashift-qwen35-4b-rl-ood|task_success_rate|pct"></span> on <code>public_eval</code>, <span class="bv" data-ss="row|unseen_tools_nl|schemashift-qwen35-4b-rl-ood|task_success_rate|pct"></span> on <code>unseen_tools_nl</code>, and <span class="bv" data-ss="row|private_holdout|schemashift-qwen35-4b-rl-ood|task_success_rate|pct"></span> on the 120-episode blind cryptographic holdout.</li>
+      <li><b>Flagship 9B-RL-OOD &amp; the single-GPU context-versus-scale trade-off:</b> On 9B, clean-room augmentation lifts <code>SchemaShift-9B-RL-OOD</code> to <span class="bv" data-ss="row|public_eval|schemashift-qwen35-9b-rl-ood|task_success_rate|pct"></span> on <code>public_eval</code> (matching Claude Sonnet 5.5 at <span class="bv" data-ss="row|public_eval|claude-sonnet-5-5|task_success_rate|pct"></span>, McNemar <code>p = </code><span class="bv" data-ss="pair|public_eval|schemashift-qwen35-9b-rl-ood|claude-sonnet-5-5|mcnemar.p_value|pval"></span>, and +8.1 pp ahead of Claude Opus 5.5), jumps <span class="bv" data-ss="meta|ood_jump_9b_mult|mult"></span> on <code>ood_isomorphic</code> from <span class="bv" data-ss="row|ood_isomorphic|schemashift-qwen35-9b-rl|task_success_rate|pct"></span> to <span class="bv" data-ss="row|ood_isomorphic|schemashift-qwen35-9b-rl-ood|task_success_rate|pct"></span> (<code>GRR = </code><span class="bv" data-ss="contam|schemashift-qwen35-9b-rl-ood|grr|num3"></span>, McNemar <code>p &lt; 0.0001</code>), and reaches <span class="bv" data-ss="row|private_holdout|schemashift-qwen35-9b-rl-ood|task_success_rate|pct"></span> on <code>private_holdout</code> (+12.5 pp over <code>9B-RL</code>). Both <code>4B-RL-OOD</code> and <code>9B-RL-OOD</code> record <code>0/160</code> (<code>0.0%</code>) hard audit or distractor violations on unseen OOD schemas. Notably, under a single-GPU 22 GiB VRAM ceiling (NVIDIA L4), <code>4B-RL-OOD</code> edges <code>9B-RL-OOD</code> on OOD (<span class="bv" data-ss="row|ood_isomorphic|schemashift-qwen35-4b-rl-ood|task_success_rate|pct"></span> vs <span class="bv" data-ss="row|ood_isomorphic|schemashift-qwen35-9b-rl-ood|task_success_rate|pct"></span>, McNemar <code>p = </code><span class="bv" data-ss="pair|ood_isomorphic|schemashift-qwen35-9b-rl-ood|schemashift-qwen35-4b-rl-ood|mcnemar.p_value|pval"></span>): 4B fits a full 12,288-token Stage-1 context window with 0 truncated trajectories (<code>0/385</code>), whereas 9B's 9,216-token VRAM cap truncates <code>64/385</code> long multi-operator SFT demonstrations before the closing <code>finish</code> turn.</li>
+    </ul>
+
+    <h2 id="deployment"><span class="n">4</span>Format-retention cure, GGUF quantization parity, and cost economics</h2>
+    <p>Training open models to emit <code>&lt;think&gt;...&lt;/think&gt;</code> blocks on every migration turn introduces an instruction-following hazard on general non-tool prompts: strict <code>IFEval</code> constraints (such as <em>"wrap your entire response in double quotes"</em> or JSON-only output) fail whenever raw reasoning tags appear in the surface reply, dropping <code>IFEval</code> on first-generation <code>4B-RL</code> and <code>9B-RL</code> to <span class="bv" data-ss="nd|schemashift-qwen35-4b-rl|ifeval.post_trained_accuracy|pct"></span>.<button type="button" class="sn-ref" data-sn="sn-gguf" aria-expanded="false">[4]</button><span class="sidenote" role="note" id="sn-gguf"><b>[4] Hybrid GatedDeltaNet precision</b><code>Qwen3.5</code> interleaves linear-attention <code>GatedDeltaNet</code> recurrent blocks with full attention. Under 4-bit <code>Q4_K_M</code>, recurrent state accumulation drifts across 10-turn SQL trajectories (-50.0 pp), whereas 8-bit <code>Q8_0</code> preserves exact BF16 solve parity.</span></p>
+    <p>In <code>4B-RL-OOD</code> and <code>9B-RL-OOD</code>, raising bare-prompt generalist replay (plain user/assistant formatting, coding, and math turns without SQLite system prompts or <code>&lt;tool_call&gt;</code> wrappers) to 32.5% of Stage-1 examples (125 of 385 SFT rows) paired with special-token-preserving <code>&lt;/think&gt;</code> boundary stripping at decode time restores <code>IFEval</code> to <span class="bv" data-ss="nd|schemashift-qwen35-4b-rl-ood|ifeval.post_trained_accuracy|pct"></span> on both scales (<span class="bv" data-ss="nd|schemashift-qwen35-4b-rl-ood|ifeval.delta_pp|pp_val"></span> above <code>Qwen3.5-4B-base</code> at <span class="bv" data-ss="nd|schemashift-qwen35-4b-rl-ood|ifeval.base_accuracy|pct"></span>) while keeping external <code>BFCL</code> function-calling accuracy at <span class="bv" data-ss="nd|schemashift-qwen35-4b-rl-ood|bfcl_smoke.post_trained_accuracy|pct"></span>.</p>
+
+    <figure class="fig" id="ss-fig3">
+      <div class="fhead">
+        <div class="chips" id="ss-fig3-view" role="group" aria-label="Deployment and cost view"></div>
+      </div>
+      <svg id="ss-fig3-svg" viewBox="0 0 680 295" role="img" aria-label="IFEval retention, GGUF Q8_0 versus Q4_K_M parity, and frontier USD per solved migration"></svg>
+      <figcaption><b>Figure 3.</b> Toggle between <b>Retention &amp; GGUF precision</b> (<code>IFEval</code> recovery, <code>BFCL</code>, <code>GSM8K</code>, and live multi-turn <code>llama-server</code> parity on <code>Qwen3.5-9B</code>) and <b>Frontier USD / solved</b> (end-to-end inference + $0.05/credit tool spend per verified migration across <code>public_eval</code> and <code>ood_isomorphic</code>).</figcaption>
+    </figure>
+
+    <ul class="plain">
+      <li><b>Local GGUF rule on hybrid <code>Qwen3.5-9B</code> (<code>Q8_0</code> required for multi-turn SQL):</b> Merging Stage-1 + Stage-2 adapters into BF16 and benchmarking exported <code>llama.cpp</code> GGUFs through a live multi-turn <code>llama-server</code> harness (<code>ctx = 16,384</code>) shows that 8-bit <code>Q8_0</code> (<span class="bv" data-ss="gguf|exported_files.Q8_0.size_mb|gb"></span>) matches native PyTorch BF16 identically (<span class="bv" data-ss="gguf|parity_by_quant.Q8_0.gguf_success_rate|pct"></span> vs <span class="bv" data-ss="gguf|parity_by_quant.Q8_0.bf16_success_rate|pct"></span>, <span class="bv" data-ss="gguf|signed_delta_q8|pp"></span> drift, <code>0.7562 == 0.7562</code> total reward), whereas 4-bit <code>Q4_K_M</code> (<span class="bv" data-ss="gguf|exported_files.Q4_K_M.size_mb|gb"></span>) drops to <span class="bv" data-ss="gguf|parity_by_quant.Q4_K_M.gguf_success_rate|pct"></span> (<span class="bv" data-ss="gguf|signed_delta_q4|pp"></span>) due to arithmetic precision loss on basis-point rounding and multi-CTE joins across <code>GatedDeltaNet</code> layers.</li>
+      <li><b>Frontier cost per verified migration:</b> At list API token rates plus $0.05 per diagnostic tool credit, GPT-6.2 Sol delivers the best proprietary unit economics (<span class="bv" data-ss="row|public_eval|gpt-6.2-sol|cost_per_solved_usd|usd"></span> per solved public migration; <span class="bv" data-ss="row|ood_isomorphic|gpt-6.2-sol|cost_per_solved_usd|usd"></span> OOD), ahead of Claude Sonnet 5.5 (<span class="bv" data-ss="row|public_eval|claude-sonnet-5-5|cost_per_solved_usd|usd"></span> public; <span class="bv" data-ss="row|ood_isomorphic|claude-sonnet-5-5|cost_per_solved_usd|usd"></span> OOD) and GPT-6.2 Astra (<span class="bv" data-ss="row|public_eval|gpt-6.2-astra|cost_per_solved_usd|usd"></span> public; <span class="bv" data-ss="row|ood_isomorphic|gpt-6.2-astra|cost_per_solved_usd|usd"></span> OOD), whereas verbose chain-of-thought reasoning pushes Claude Opus 5.5 to <span class="bv" data-ss="row|public_eval|claude-opus-5-5|cost_per_solved_usd|usd"></span> (<span class="bv" data-ss="row|ood_isomorphic|claude-opus-5-5|cost_per_solved_usd|usd"></span> OOD) and Claude Fable 5.2 to <span class="bv" data-ss="row|public_eval|claude-fable-5-2|cost_per_solved_usd|usd"></span> (<span class="bv" data-ss="row|ood_isomorphic|claude-fable-5-2|cost_per_solved_usd|usd"></span> OOD), while Claude Haiku 5.5's OOD collapse inflates its OOD cost per verified migration to <span class="bv" data-ss="row|ood_isomorphic|claude-haiku-5-5|cost_per_solved_usd|usd"></span>.</li>
+    </ul>
+
+    <h2 id="limits"><span class="n">5</span>Limitations</h2>
+    <ul class="plain">
+      <li><b>Single-node SQLite semantics versus distributed MVCC engines:</b> SchemaShift-Bench v1.0.0 grades transactional DDL/DML and trigger behavior in SQLite 3.x (up to 2,480 rows per primary table). Online non-blocking migrations under concurrent Postgres/MySQL write traffic, lock-timeout queues, and multi-shard backfills remain outside v1.0.0 scope.</li>
+      <li><b>Single-GPU 9B sequence-length ceiling:</b> Training <code>Qwen3.5-9B</code> in BF16 on a single 22 GiB L4 GPU capped Stage-1 SFT sequence length at 9,216 tokens (truncating 64 of 385 long multi-operator demonstrations, versus 0 of 385 at 12,288 tokens on 4B), explaining why <code>4B-RL-OOD</code> (<span class="bv" data-ss="row|ood_isomorphic|schemashift-qwen35-4b-rl-ood|task_success_rate|pct"></span>) outperforms <code>9B-RL-OOD</code> (<span class="bv" data-ss="row|ood_isomorphic|schemashift-qwen35-9b-rl-ood|task_success_rate|pct"></span>) on bloated OOD Hard schemas despite 9B leading on <code>public_eval</code> (<span class="bv" data-ss="row|public_eval|schemashift-qwen35-9b-rl-ood|task_success_rate|pct"></span>).</li>
+      <li><b>Residual 512-token GSM8K drift:</b> Under a strict 512-token non-degradation decode cap, verbose step-by-step arithmetic derivations occasionally truncate before the final number, leaving a residual <code>GSM8K</code> exact-match drop from <span class="bv" data-ss="nd|schemashift-qwen35-4b-rl-ood|gsm8k.base_accuracy|pct"></span> to <span class="bv" data-ss="nd|schemashift-qwen35-4b-rl-ood|gsm8k.post_trained_accuracy|pct"></span> on <code>4B-RL-OOD</code> (and <span class="bv" data-ss="nd|schemashift-qwen35-9b-rl-ood|gsm8k.base_accuracy|pct"></span> to <span class="bv" data-ss="nd|schemashift-qwen35-9b-rl-ood|gsm8k.post_trained_accuracy|pct"></span> on <code>9B-RL-OOD</code>) even after <code>IFEval</code> (<span class="bv" data-ss="nd|schemashift-qwen35-4b-rl-ood|ifeval.post_trained_accuracy|pct"></span>) and <code>BFCL</code> (<span class="bv" data-ss="nd|schemashift-qwen35-4b-rl-ood|bfcl_smoke.post_trained_accuracy|pct"></span>) fully recover.</li>
+      <li><b>External API coverage:</b> Only authenticated local CLI harnesses (Anthropic Claude Code Dual-Max and OpenAI Codex CLI) and local/Colab open-weight checkpoints were executed; third-party endpoints without configured credentials (such as Gemini or DeepSeek APIs) were omitted rather than approximated.</li>
+    </ul>
+
+    <h2 id="reproduce"><span class="n">6</span>Reproduce</h2>
+    <p>The parametric generator, 1:1 isomorphism engine, 3-DB SQLite authorizer sandbox, five-gate state verifier, and 32 unit tests run locally on the Python 3.12 standard library with zero external packages. Blind holdout runs require passing your offline seed in memory (commitment SHA-256 prefix <code id="ss-holdout-sha">c10811227812</code>).</p>
+    <div class="code-copy-wrap">
+      <button type="button" class="copy-btn no-print" data-copy-target="ss-paper-cmds">Copy</button>
+<pre id="ss-paper-cmds">python tools/foundry.py validate --product schemashift-bench
+python -m unittest discover -s products/schemashift-bench/tests -v
+python tools/foundry.py eval schemashift-bench --split public_eval --count 160
+python products/schemashift-bench/colab/sft_coldstart.py --help
+python products/schemashift-bench/colab/train_sft_grpo.py --help</pre>
+    </div>
+
+    <h2 id="appendix"><span class="n">A</span>Full evaluation ledger</h2>
+    <div class="fhead no-print" style="margin-top:16px">
+      <div class="chips" id="ss-tbl-split" role="group" aria-label="Ledger split filter"></div>
+    </div>
+    <div class="tbl-wrap"><table class="data" id="ss-tbl"></table></div>
+
+    <h2 id="appendix-pairs"><span class="n">B</span>Paired McNemar and Wilcoxon hypothesis tests</h2>
+    <div class="tbl-wrap"><table class="data" id="ss-pairs-tbl"></table></div>
+    <p class="refs">Source: <code>products/schemashift-bench/evals/{frontier_eval,colab_eval,holdout_summary,baseline_eval,leaderboard_eval}.json</code>. Paired contamination p-values use 10,000-resample Rademacher sign-flip permutation tests on exact 1:1 <code>(t_i, Phi_iso(t_i))</code> episode twins; cross-model comparisons use continuity-corrected paired McNemar chi-square tests on binary task success and paired Wilcoxon signed-rank tests on continuous composite reward. Hover any dotted metric or SVG bar for exact episode counts and 95% confidence intervals.</p>
+  </article>
+</div>
+
+<div class="tip" id="tip"></div>
+<footer>
+  <div class="wrap">
+    <span id="footer-entity">Lydius is operated by SD TECH S.r.l., Rome, Italy.</span>
+    <span class="channels" id="footer-channels"></span>
+  </div>
+</footer>
+<script src="../data/bundle.js"></script>
+<script src="../episode.js"></script>
+<script src="../app.js"></script>
+</body>
+</html>

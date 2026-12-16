@@ -1,0 +1,43 @@
+{
+  "slug": "schemashift-bench",
+  "name": "SchemaShift-Bench",
+  "kind": "benchmark",
+  "version": "1.0.0",
+  "status": "trained",
+  "summary": "Anti-contamination parametric SQLite stateful schema migration and dirty-data reconciliation benchmark with 10 composable long-tail anomaly operators (> row 400), 1:1 isomorphic task bijections across 6 disjoint enterprise ontologies (4 core + 2 held-out OOD), strict authorizer/progress sandbox, and an 8-point audited state verifier.",
+  "tags": [
+    "benchmark",
+    "rl-environment",
+    "anti-contamination",
+    "sqlite",
+    "schema-migration",
+    "isomorphic-ood",
+    "multi-turn",
+    "lydius"
+  ],
+  "license_code": "Apache-2.0",
+  "license_data": "CC-BY-4.0",
+  "verifier_type": "deterministic_state",
+  "provenance": {
+    "clean_room_attested": true,
+    "origin": "100% synthetic parametric relational algebra, anomaly injector, and bijection engine authored in-house by Lydius (SD TECH S.r.l.)",
+    "external_datasets_used": [],
+    "holdout_commitment_sha256": "c10811227812671a8690ed3e3fadf1eeb1c4ccd9ca13053d04a0f780d2f26edb"
+  },
+  "entrypoints": {
+    "env_module": "env:SchemaShiftEnv",
+    "generator_module": "generator:SchemaShiftGenerator",
+    "eval_runner": "baselines:run_baseline_suite"
+  },
+  "colab": {
+    "train_script": "products/schemashift-bench/colab/train_sft_grpo.py",
+    "requirements": "products/schemashift-bench/colab/requirements.txt",
+    "recommended_gpu": "A100",
+    "estimated_cu_per_run": 140
+  },
+  "links": {
+    "github": "https://github.com/LydiusAI/rl-foundry/tree/main/products/schemashift-bench",
+    "huggingface_dataset": "",
+    "huggingface_model": ""
+  }
+}

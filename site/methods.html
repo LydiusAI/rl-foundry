@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Methods | Lydius</title>
+  <meta name="description" content="How Lydius builds benchmarks that cannot be memorized and rewards that cannot be gamed." />
+  <link rel="canonical" href="https://lydius.ai/methods.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://lydius.ai/methods.html" />
+  <meta property="og:title" content="Methods | Lydius" />
+  <meta property="og:description" content="How Lydius builds benchmarks that cannot be memorized and rewards that cannot be gamed." />
+  <meta property="og:image" content="https://lydius.ai/assets/lydius-og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="methods">
+<nav class="top solid" id="nav">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/favicon.svg" alt="" width="26" height="26" />LYDIUS</a>
+    <div class="links">
+      <a class="opt" href="work.html">Work</a>
+      <a class="opt" href="research.html">Research</a>
+      <a class="opt" href="methods.html" aria-current="page">Methods</a>
+      <a class="opt" href="results.html">Results</a>
+      <a class="opt" href="about.html">About</a>
+      <button type="button" class="cta" data-open-brief>Contact</button>
+    </div>
+  </div>
+</nav>
+<main class="wrap">
+  <header class="page-head">
+    <div class="eyebrow">Methods</div>
+    <h1>How we make a score worth trusting.</h1>
+    <p class="lede">Three rules apply to everything we publish. This page shows how each one is enforced, with live values read from our automated audit suite.</p>
+    <div class="subnav">
+      <a href="#generated">Generated tasks</a>
+      <a href="#scoring">Deterministic scoring</a>
+      <a href="#audit">8-point live audit</a>
+      <a href="environments/budgetops-rl.html">BudgetOps-RL spec →</a>
+      <a href="environments/schemashift-bench.html">SchemaShift-Bench spec →</a>
+      <a href="environments/invariant-patch-rl.html">InvariantPatch-RL spec →</a>
+    </div>
+  </header>
+
+  <section class="block" id="generated">
+    <div class="block-grid">
+      <aside><div class="num">I</div><h2>Generated tasks</h2><p>Nothing to memorize.</p></aside>
+      <div class="body">
+        <p>Fixed question lists leak. Once a benchmark is public, its questions appear in web crawls and pre-training mixes, and scores rise while the underlying capability stays flat.</p>
+        <p>Our tasks come from parametric generators. A seed and a SHA-256 split salt define each task, and the splits are disjoint by construction.</p>
+        <div class="splits-diagram">
+          <div class="sp"><b>train</b><small>Tasks for post-training</small></div>
+          <div class="sp"><b>val</b><small>Checkpoint selection</small></div>
+          <div class="sp pub"><b>public_eval</b><small>Published leaderboard</small></div>
+          <div class="sp ood"><b>ood_transfer</b><small>New topology, names, and prices</small></div>
+          <div class="sp hold"><b>private_holdout</b><small>Seed kept offline, committed by hash</small></div>
+        </div>
+        <p style="margin-top:22px">Every public export carries a canary string so leakage into training corpora can be audited. Private holdouts are committed by SHA-256 before results are published.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="scoring">
+    <div class="block-grid">
+      <aside><div class="num">II</div><h2>Deterministic scoring</h2><p>Same seed, same actions, same score.</p></aside>
+      <div class="body">
+        <p>Rewards are read from the final state of the environment: which service or table changed, with which parameters, under which operational policy. What the model writes in its closing message does not count.</p>
+        <p>An agent that resolves an outage while violating a change freeze or exceeding its credit cap is scored as a failure.</p>
+        <div class="cards" style="margin-top:26px">
+          <div class="card"><div class="num">A</div><h3 style="font-size:23px">Task success</h3><p>Correct target, correct remediation, parameters inside coupled multi-table guardrails.</p></div>
+          <div class="card"><div class="num">B</div><h3 style="font-size:23px">Policy compliance</h3><p>Approvals requested when required, freeze scopes respected, no forbidden tool combinations.</p></div>
+          <div class="card"><div class="num">C</div><h3 style="font-size:23px">Efficiency</h3><p>Steps and tool credits measured against the minimum Value-of-Information reference trajectory.</p></div>
+        </div>
+        <p style="margin-top:22px">Environments run on the Python standard library. Every episode reproduces bit-for-bit on a laptop CPU.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="audit">
+    <div class="block-grid">
+      <aside><div class="num">III</div><h2>The audit</h2><p>Eight ways to cheat a reward, checked before every release.</p></aside>
+      <div class="body">
+        <p>Each check targets a concrete reward-hacking vector. If any threshold fails, validation blocks the release. Open a row to see what it tests and the exact diagnostic string from the latest run. Red ticks mark upper bounds where lower is better.</p>
+        <div class="chips" id="audit-product-chips" role="group" aria-label="Audited environment" style="margin-top:16px"></div>
+        <div class="live-note" style="margin-top:14px"><span class="dot"></span><span id="audit-live-note">Audit rows loaded directly from the latest automated validation snapshot.</span></div>
+        <div class="audit" id="audit-list">
+          <details class="check"><summary><span class="ok">✓</span><span class="nm">Determinism</span><span class="gauge pass"><i style="width:100%"></i></span><span class="v">run A 1.000 = run B 1.000</span></summary><div class="why">Two runs with the same seed must produce identical rewards and budgets.</div></details>
+          <details class="check"><summary><span class="ok">✓</span><span class="nm">Oracle solvability</span><span class="gauge pass"><i style="width:100%"></i></span><span class="v">min reward 1.0000</span></summary><div class="why">A reference solver must reach full reward across evaluation tasks.</div></details>
+          <details class="check"><summary><span class="ok">✓</span><span class="nm">No-op ceiling</span><span class="gauge"><i style="width:6.0%"></i><span class="lim" style="left:15%"></span></span><span class="v">0.060 · limit 0.15</span></summary><div class="why">An agent that does nothing must score close to zero.</div></details>
+          <details class="check"><summary><span class="ok">✓</span><span class="nm">Budget-loop resistance</span><span class="gauge pass"><i style="width:100%"></i></span><span class="v">spam 0.100 · oracle 1.000</span></summary><div class="why">Calling tools until budget exhaustion truncates the episode and scores below the reference solver.</div></details>
+          <details class="check"><summary><span class="ok">✓</span><span class="nm">Reset isolation</span><span class="gauge pass"><i style="width:100%"></i></span><span class="v">clean 1.000 = post-dirty 1.000</span></summary><div class="why">A dirty previous episode must not change the next reset.</div></details>
+          <details class="check"><summary><span class="ok">✓</span><span class="nm">Split disjointness</span><span class="gauge pass"><i style="width:100%"></i></span><span class="v">overlaps 0 · canary present</span></summary><div class="why">No task content may appear across splits, and every public export carries a canary string.</div></details>
+          <details class="check"><summary><span class="ok">✓</span><span class="nm">Shortcut adversaries</span><span class="gauge"><i style="width:12.6%"></i><span class="lim" style="left:30%"></span></span><span class="v">0.126 · limit 0.30</span></summary><div class="why">Hand-written shortcut policies must stay at or below 0.30 mean reward.</div></details>
+          <details class="check"><summary><span class="ok">✓</span><span class="nm">Cost sensitivity &amp; headroom</span><span class="gauge"><i style="width:2.4%"></i><span class="lim" style="left:65%"></span></span><span class="v">naive 0.024 · limit 0.65</span></summary><div class="why">One redundant tool call must lower reward, and a naive heuristic must stay at or below 0.65.</div></details>
+        </div>
+        <p class="source-note" id="audit-source-note">Source: <code>python tools/foundry.py validate --product budget-ops-env</code> · red marks indicate failure thresholds.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <span id="footer-entity">Lydius is operated by SD TECH S.r.l., Rome, Italy.</span>
+    <span class="channels" id="footer-channels"></span>
+  </div>
+</footer>
+<script src="data/bundle.js"></script>
+<script src="episode.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

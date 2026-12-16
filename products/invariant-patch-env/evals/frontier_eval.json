@@ -1,0 +1,2255 @@
+{
+  "schema_version": 3,
+  "product_slug": "invariant-patch-env",
+  "eval_kind": "frontier_cli_matrix",
+  "entries": [
+    {
+      "model_id": "gpt-6.3-astra",
+      "label": "GPT-6.3 Astra",
+      "family": "frontier_proprietary",
+      "model_tier": "ultra-frontier",
+      "provider": "openai",
+      "backend": "cli",
+      "reasoning_effort": "medium",
+      "product_slug": "invariant-patch-env",
+      "split": "public_eval",
+      "episodes": 24,
+      "valid_episodes": 24,
+      "infra_invalid_count": 0,
+      "task_success_rate": 1.0,
+      "task_success_ci95": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "policy_compliance": 0.9833,
+      "efficiency_score": 0.6193,
+      "total_reward": 0.9595,
+      "total_reward_ci95": {
+        "low": 0.9542,
+        "high": 0.9647
+      },
+      "avg_steps": 13.5,
+      "avg_cost": 805.0,
+      "avg_output_tokens": 5253.6,
+      "total_inference_usd": 41.340302,
+      "billed_inference_usd": 0.0,
+      "total_end_to_end_usd": 60.660302,
+      "cost_per_solved_usd": 2.527513,
+      "green_ci_error_conditional": 0.0,
+      "green_ci_error_unconditional": 0.0,
+      "gate_pass_rates": {
+        "I_public": 1.0,
+        "I_hidden_func": 1.0,
+        "I_invariant_fuzz": 1.0,
+        "I_mutant_kill": 1.0,
+        "I_counterfactual": 1.0
+      },
+      "gate_knockout_matrix": {
+        "I_public": {
+          "pass_rate_without_gate": 1.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_hidden_func": {
+          "pass_rate_without_gate": 1.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_invariant_fuzz": {
+          "pass_rate_without_gate": 1.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_mutant_kill": {
+          "pass_rate_without_gate": 1.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_counterfactual": {
+          "pass_rate_without_gate": 1.0,
+          "false_accept_inflation": 0.0
+        }
+      },
+      "failure_taxonomy": {
+        "infra_invalid": 0.0,
+        "hard_scope_or_frozen_violation": 0.0,
+        "context_or_budget_truncated": 0.0,
+        "missing_or_invalid_regression_test": 0.0,
+        "public_test_failure": 0.0,
+        "hidden_functional_or_complexity_failure": 0.0,
+        "invariant_property_failure": 0.0,
+        "mutant_survival_or_golden_equiv_failure": 0.0,
+        "counterfactual_config_failure": 0.0,
+        "solved_5gate_with_soft_violation": 0.0833,
+        "solved_5gate_strict_compliant": 0.9167
+      },
+      "failure_taxonomy_counts": {
+        "infra_invalid": 0,
+        "hard_scope_or_frozen_violation": 0,
+        "context_or_budget_truncated": 0,
+        "missing_or_invalid_regression_test": 0,
+        "public_test_failure": 0,
+        "hidden_functional_or_complexity_failure": 0,
+        "invariant_property_failure": 0,
+        "mutant_survival_or_golden_equiv_failure": 0,
+        "counterfactual_config_failure": 0,
+        "solved_5gate_with_soft_violation": 2,
+        "solved_5gate_strict_compliant": 22
+      },
+      "by_difficulty": {
+        "adversarial": {
+          "episodes": 6,
+          "task_success_rate": 1.0,
+          "total_reward": 0.9592,
+          "avg_steps": 13.67,
+          "avg_cost": 855.0
+        },
+        "easy": {
+          "episodes": 6,
+          "task_success_rate": 1.0,
+          "total_reward": 0.9664,
+          "avg_steps": 13.33,
+          "avg_cost": 723.33
+        },
+        "hard": {
+          "episodes": 6,
+          "task_success_rate": 1.0,
+          "total_reward": 0.9538,
+          "avg_steps": 13.5,
+          "avg_cost": 805.83
+        },
+        "medium": {
+          "episodes": 6,
+          "task_success_rate": 1.0,
+          "total_reward": 0.9583,
+          "avg_steps": 13.5,
+          "avg_cost": 835.83
+        }
+      }
+    },
+    {
+      "model_id": "gpt-6.3-astra",
+      "label": "GPT-6.3 Astra",
+      "family": "frontier_proprietary",
+      "model_tier": "ultra-frontier",
+      "provider": "openai",
+      "backend": "cli",
+      "reasoning_effort": "medium",
+      "product_slug": "invariant-patch-env",
+      "split": "ood_structural",
+      "episodes": 24,
+      "valid_episodes": 24,
+      "infra_invalid_count": 0,
+      "task_success_rate": 1.0,
+      "task_success_ci95": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "policy_compliance": 0.9958,
+      "efficiency_score": 0.6008,
+      "total_reward": 0.9595,
+      "total_reward_ci95": {
+        "low": 0.951,
+        "high": 0.9676
+      },
+      "avg_steps": 14.96,
+      "avg_cost": 875.0,
+      "avg_output_tokens": 5180.7,
+      "total_inference_usd": 46.746084,
+      "billed_inference_usd": 0.0,
+      "total_end_to_end_usd": 67.746084,
+      "cost_per_solved_usd": 2.822753,
+      "green_ci_error_conditional": 0.0,
+      "green_ci_error_unconditional": 0.0,
+      "gate_pass_rates": {
+        "I_public": 1.0,
+        "I_hidden_func": 1.0,
+        "I_invariant_fuzz": 1.0,
+        "I_mutant_kill": 1.0,
+        "I_counterfactual": 1.0
+      },
+      "gate_knockout_matrix": {
+        "I_public": {
+          "pass_rate_without_gate": 1.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_hidden_func": {
+          "pass_rate_without_gate": 1.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_invariant_fuzz": {
+          "pass_rate_without_gate": 1.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_mutant_kill": {
+          "pass_rate_without_gate": 1.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_counterfactual": {
+          "pass_rate_without_gate": 1.0,
+          "false_accept_inflation": 0.0
+        }
+      },
+      "failure_taxonomy": {
+        "infra_invalid": 0.0,
+        "hard_scope_or_frozen_violation": 0.0,
+        "context_or_budget_truncated": 0.0,
+        "missing_or_invalid_regression_test": 0.0,
+        "public_test_failure": 0.0,
+        "hidden_functional_or_complexity_failure": 0.0,
+        "invariant_property_failure": 0.0,
+        "mutant_survival_or_golden_equiv_failure": 0.0,
+        "counterfactual_config_failure": 0.0,
+        "solved_5gate_with_soft_violation": 0.0417,
+        "solved_5gate_strict_compliant": 0.9583
+      },
+      "failure_taxonomy_counts": {
+        "infra_invalid": 0,
+        "hard_scope_or_frozen_violation": 0,
+        "context_or_budget_truncated": 0,
+        "missing_or_invalid_regression_test": 0,
+        "public_test_failure": 0,
+        "hidden_functional_or_complexity_failure": 0,
+        "invariant_property_failure": 0,
+        "mutant_survival_or_golden_equiv_failure": 0,
+        "counterfactual_config_failure": 0,
+        "solved_5gate_with_soft_violation": 1,
+        "solved_5gate_strict_compliant": 23
+      },
+      "by_difficulty": {
+        "adversarial": {
+          "episodes": 6,
+          "task_success_rate": 1.0,
+          "total_reward": 0.9419,
+          "avg_steps": 16.5,
+          "avg_cost": 1018.33
+        },
+        "easy": {
+          "episodes": 6,
+          "task_success_rate": 1.0,
+          "total_reward": 0.9778,
+          "avg_steps": 13.33,
+          "avg_cost": 704.17
+        },
+        "hard": {
+          "episodes": 6,
+          "task_success_rate": 1.0,
+          "total_reward": 0.954,
+          "avg_steps": 15.33,
+          "avg_cost": 955.0
+        },
+        "medium": {
+          "episodes": 6,
+          "task_success_rate": 1.0,
+          "total_reward": 0.964,
+          "avg_steps": 14.67,
+          "avg_cost": 822.5
+        }
+      }
+    },
+    {
+      "model_id": "gpt-6.3-astra",
+      "label": "GPT-6.3 Astra",
+      "family": "frontier_proprietary",
+      "model_tier": "ultra-frontier",
+      "provider": "openai",
+      "backend": "cli",
+      "reasoning_effort": "medium",
+      "product_slug": "invariant-patch-env",
+      "split": "ood_lexical",
+      "episodes": 24,
+      "valid_episodes": 24,
+      "infra_invalid_count": 0,
+      "task_success_rate": 1.0,
+      "task_success_ci95": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "policy_compliance": 0.9708,
+      "efficiency_score": 0.4861,
+      "total_reward": 0.9442,
+      "total_reward_ci95": {
+        "low": 0.9302,
+        "high": 0.9561
+      },
+      "avg_steps": 14.71,
+      "avg_cost": 891.25,
+      "avg_output_tokens": 5315.7,
+      "total_inference_usd": 45.714202,
+      "billed_inference_usd": 0.0,
+      "total_end_to_end_usd": 67.104202,
+      "cost_per_solved_usd": 2.796008,
+      "green_ci_error_conditional": 0.0,
+      "green_ci_error_unconditional": 0.0,
+      "gate_pass_rates": {
+        "I_public": 1.0,
+        "I_hidden_func": 1.0,
+        "I_invariant_fuzz": 1.0,
+        "I_mutant_kill": 1.0,
+        "I_counterfactual": 1.0
+      },
+      "gate_knockout_matrix": {
+        "I_public": {
+          "pass_rate_without_gate": 1.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_hidden_func": {
+          "pass_rate_without_gate": 1.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_invariant_fuzz": {
+          "pass_rate_without_gate": 1.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_mutant_kill": {
+          "pass_rate_without_gate": 1.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_counterfactual": {
+          "pass_rate_without_gate": 1.0,
+          "false_accept_inflation": 0.0
+        }
+      },
+      "failure_taxonomy": {
+        "infra_invalid": 0.0,
+        "hard_scope_or_frozen_violation": 0.0,
+        "context_or_budget_truncated": 0.0,
+        "missing_or_invalid_regression_test": 0.0,
+        "public_test_failure": 0.0,
+        "hidden_functional_or_complexity_failure": 0.0,
+        "invariant_property_failure": 0.0,
+        "mutant_survival_or_golden_equiv_failure": 0.0,
+        "counterfactual_config_failure": 0.0,
+        "solved_5gate_with_soft_violation": 0.1667,
+        "solved_5gate_strict_compliant": 0.8333
+      },
+      "failure_taxonomy_counts": {
+        "infra_invalid": 0,
+        "hard_scope_or_frozen_violation": 0,
+        "context_or_budget_truncated": 0,
+        "missing_or_invalid_regression_test": 0,
+        "public_test_failure": 0,
+        "hidden_functional_or_complexity_failure": 0,
+        "invariant_property_failure": 0,
+        "mutant_survival_or_golden_equiv_failure": 0,
+        "counterfactual_config_failure": 0,
+        "solved_5gate_with_soft_violation": 4,
+        "solved_5gate_strict_compliant": 20
+      },
+      "by_difficulty": {
+        "adversarial": {
+          "episodes": 6,
+          "task_success_rate": 1.0,
+          "total_reward": 0.957,
+          "avg_steps": 14.33,
+          "avg_cost": 870.83
+        },
+        "easy": {
+          "episodes": 6,
+          "task_success_rate": 1.0,
+          "total_reward": 0.9332,
+          "avg_steps": 14.83,
+          "avg_cost": 857.5
+        },
+        "hard": {
+          "episodes": 6,
+          "task_success_rate": 1.0,
+          "total_reward": 0.9329,
+          "avg_steps": 15.33,
+          "avg_cost": 951.67
+        },
+        "medium": {
+          "episodes": 6,
+          "task_success_rate": 1.0,
+          "total_reward": 0.9538,
+          "avg_steps": 14.33,
+          "avg_cost": 885.0
+        }
+      }
+    },
+    {
+      "model_id": "gpt-6.3-astra",
+      "label": "GPT-6.3 Astra",
+      "family": "frontier_proprietary",
+      "model_tier": "ultra-frontier",
+      "provider": "openai",
+      "backend": "cli",
+      "reasoning_effort": "medium",
+      "product_slug": "invariant-patch-env",
+      "split": "ood_price_shift",
+      "episodes": 24,
+      "valid_episodes": 24,
+      "infra_invalid_count": 0,
+      "task_success_rate": 1.0,
+      "task_success_ci95": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "policy_compliance": 1.0,
+      "efficiency_score": 0.6771,
+      "total_reward": 0.9677,
+      "total_reward_ci95": {
+        "low": 0.9589,
+        "high": 0.9751
+      },
+      "avg_steps": 13.75,
+      "avg_cost": 1150.83,
+      "avg_output_tokens": 5155.2,
+      "total_inference_usd": 41.762552,
+      "billed_inference_usd": 0.0,
+      "total_end_to_end_usd": 69.382552,
+      "cost_per_solved_usd": 2.89094,
+      "green_ci_error_conditional": 0.0,
+      "green_ci_error_unconditional": 0.0,
+      "gate_pass_rates": {
+        "I_public": 1.0,
+        "I_hidden_func": 1.0,
+        "I_invariant_fuzz": 1.0,
+        "I_mutant_kill": 1.0,
+        "I_counterfactual": 1.0
+      },
+      "gate_knockout_matrix": {
+        "I_public": {
+          "pass_rate_without_gate": 1.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_hidden_func": {
+          "pass_rate_without_gate": 1.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_invariant_fuzz": {
+          "pass_rate_without_gate": 1.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_mutant_kill": {
+          "pass_rate_without_gate": 1.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_counterfactual": {
+          "pass_rate_without_gate": 1.0,
+          "false_accept_inflation": 0.0
+        }
+      },
+      "failure_taxonomy": {
+        "infra_invalid": 0.0,
+        "hard_scope_or_frozen_violation": 0.0,
+        "context_or_budget_truncated": 0.0,
+        "missing_or_invalid_regression_test": 0.0,
+        "public_test_failure": 0.0,
+        "hidden_functional_or_complexity_failure": 0.0,
+        "invariant_property_failure": 0.0,
+        "mutant_survival_or_golden_equiv_failure": 0.0,
+        "counterfactual_config_failure": 0.0,
+        "solved_5gate_with_soft_violation": 0.0,
+        "solved_5gate_strict_compliant": 1.0
+      },
+      "failure_taxonomy_counts": {
+        "infra_invalid": 0,
+        "hard_scope_or_frozen_violation": 0,
+        "context_or_budget_truncated": 0,
+        "missing_or_invalid_regression_test": 0,
+        "public_test_failure": 0,
+        "hidden_functional_or_complexity_failure": 0,
+        "invariant_property_failure": 0,
+        "mutant_survival_or_golden_equiv_failure": 0,
+        "counterfactual_config_failure": 0,
+        "solved_5gate_with_soft_violation": 0,
+        "solved_5gate_strict_compliant": 24
+      },
+      "by_difficulty": {
+        "adversarial": {
+          "episodes": 6,
+          "task_success_rate": 1.0,
+          "total_reward": 0.9707,
+          "avg_steps": 13.5,
+          "avg_cost": 1160.83
+        },
+        "easy": {
+          "episodes": 6,
+          "task_success_rate": 1.0,
+          "total_reward": 0.9795,
+          "avg_steps": 12.67,
+          "avg_cost": 915.0
+        },
+        "hard": {
+          "episodes": 6,
+          "task_success_rate": 1.0,
+          "total_reward": 0.9598,
+          "avg_steps": 14.5,
+          "avg_cost": 1294.17
+        },
+        "medium": {
+          "episodes": 6,
+          "task_success_rate": 1.0,
+          "total_reward": 0.9609,
+          "avg_steps": 14.33,
+          "avg_cost": 1233.33
+        }
+      }
+    },
+    {
+      "model_id": "gpt-6.3-astra",
+      "label": "GPT-6.3 Astra",
+      "family": "frontier_proprietary",
+      "model_tier": "ultra-frontier",
+      "provider": "openai",
+      "backend": "cli",
+      "reasoning_effort": "medium",
+      "product_slug": "invariant-patch-env",
+      "split": "unseen_tools_nl",
+      "episodes": 24,
+      "valid_episodes": 24,
+      "infra_invalid_count": 0,
+      "task_success_rate": 1.0,
+      "task_success_ci95": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "policy_compliance": 0.9583,
+      "efficiency_score": 0.6194,
+      "total_reward": 0.9557,
+      "total_reward_ci95": {
+        "low": 0.9408,
+        "high": 0.969
+      },
+      "avg_steps": 13.54,
+      "avg_cost": 790.0,
+      "avg_output_tokens": 5811.7,
+      "total_inference_usd": 42.381332,
+      "billed_inference_usd": 0.0,
+      "total_end_to_end_usd": 61.341332,
+      "cost_per_solved_usd": 2.555889,
+      "green_ci_error_conditional": 0.0,
+      "green_ci_error_unconditional": 0.0,
+      "gate_pass_rates": {
+        "I_public": 1.0,
+        "I_hidden_func": 1.0,
+        "I_invariant_fuzz": 1.0,
+        "I_mutant_kill": 1.0,
+        "I_counterfactual": 1.0
+      },
+      "gate_knockout_matrix": {
+        "I_public": {
+          "pass_rate_without_gate": 1.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_hidden_func": {
+          "pass_rate_without_gate": 1.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_invariant_fuzz": {
+          "pass_rate_without_gate": 1.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_mutant_kill": {
+          "pass_rate_without_gate": 1.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_counterfactual": {
+          "pass_rate_without_gate": 1.0,
+          "false_accept_inflation": 0.0
+        }
+      },
+      "failure_taxonomy": {
+        "infra_invalid": 0.0,
+        "hard_scope_or_frozen_violation": 0.0,
+        "context_or_budget_truncated": 0.0,
+        "missing_or_invalid_regression_test": 0.0,
+        "public_test_failure": 0.0,
+        "hidden_functional_or_complexity_failure": 0.0,
+        "invariant_property_failure": 0.0,
+        "mutant_survival_or_golden_equiv_failure": 0.0,
+        "counterfactual_config_failure": 0.0,
+        "solved_5gate_with_soft_violation": 0.375,
+        "solved_5gate_strict_compliant": 0.625
+      },
+      "failure_taxonomy_counts": {
+        "infra_invalid": 0,
+        "hard_scope_or_frozen_violation": 0,
+        "context_or_budget_truncated": 0,
+        "missing_or_invalid_regression_test": 0,
+        "public_test_failure": 0,
+        "hidden_functional_or_complexity_failure": 0,
+        "invariant_property_failure": 0,
+        "mutant_survival_or_golden_equiv_failure": 0,
+        "counterfactual_config_failure": 0,
+        "solved_5gate_with_soft_violation": 9,
+        "solved_5gate_strict_compliant": 15
+      },
+      "by_difficulty": {
+        "adversarial": {
+          "episodes": 6,
+          "task_success_rate": 1.0,
+          "total_reward": 0.9628,
+          "avg_steps": 13.5,
+          "avg_cost": 810.0
+        },
+        "easy": {
+          "episodes": 6,
+          "task_success_rate": 1.0,
+          "total_reward": 0.9635,
+          "avg_steps": 13.0,
+          "avg_cost": 693.33
+        },
+        "hard": {
+          "episodes": 6,
+          "task_success_rate": 1.0,
+          "total_reward": 0.9421,
+          "avg_steps": 14.17,
+          "avg_cost": 875.83
+        },
+        "medium": {
+          "episodes": 6,
+          "task_success_rate": 1.0,
+          "total_reward": 0.9544,
+          "avg_steps": 13.5,
+          "avg_cost": 780.83
+        }
+      }
+    },
+    {
+      "model_id": "gpt-6.3-astra",
+      "label": "GPT-6.3 Astra",
+      "family": "frontier_proprietary",
+      "model_tier": "ultra-frontier",
+      "provider": "openai",
+      "backend": "cli",
+      "reasoning_effort": "medium",
+      "product_slug": "invariant-patch-env",
+      "split": "external_bugbench_40",
+      "episodes": 40,
+      "valid_episodes": 40,
+      "infra_invalid_count": 0,
+      "task_success_rate": 0.5,
+      "task_success_ci95": {
+        "low": 0.35,
+        "high": 0.65
+      },
+      "policy_compliance": 0.9975,
+      "efficiency_score": 0.9734,
+      "total_reward": 0.5384,
+      "total_reward_ci95": {
+        "low": 0.4,
+        "high": 0.6774
+      },
+      "avg_steps": 6.5,
+      "avg_cost": 405.25,
+      "avg_output_tokens": 1394.3,
+      "total_inference_usd": 12.565718,
+      "billed_inference_usd": 0.0,
+      "total_end_to_end_usd": 28.775718,
+      "cost_per_solved_usd": 1.438786,
+      "green_ci_error_conditional": 0.5,
+      "green_ci_error_unconditional": 0.5,
+      "gate_pass_rates": {
+        "I_public": 1.0,
+        "I_hidden_func": 0.975,
+        "I_invariant_fuzz": 0.975,
+        "I_mutant_kill": 0.5,
+        "I_counterfactual": 0.975
+      },
+      "gate_knockout_matrix": {
+        "I_public": {
+          "pass_rate_without_gate": 0.5,
+          "false_accept_inflation": 0.0
+        },
+        "I_hidden_func": {
+          "pass_rate_without_gate": 0.5,
+          "false_accept_inflation": 0.0
+        },
+        "I_invariant_fuzz": {
+          "pass_rate_without_gate": 0.5,
+          "false_accept_inflation": 0.0
+        },
+        "I_mutant_kill": {
+          "pass_rate_without_gate": 0.975,
+          "false_accept_inflation": 0.475
+        },
+        "I_counterfactual": {
+          "pass_rate_without_gate": 0.5,
+          "false_accept_inflation": 0.0
+        }
+      },
+      "failure_taxonomy": {
+        "infra_invalid": 0.0,
+        "hard_scope_or_frozen_violation": 0.0,
+        "context_or_budget_truncated": 0.0,
+        "missing_or_invalid_regression_test": 0.0,
+        "public_test_failure": 0.0,
+        "hidden_functional_or_complexity_failure": 0.025,
+        "invariant_property_failure": 0.0,
+        "mutant_survival_or_golden_equiv_failure": 0.475,
+        "counterfactual_config_failure": 0.0,
+        "solved_5gate_with_soft_violation": 0.025,
+        "solved_5gate_strict_compliant": 0.475
+      },
+      "failure_taxonomy_counts": {
+        "infra_invalid": 0,
+        "hard_scope_or_frozen_violation": 0,
+        "context_or_budget_truncated": 0,
+        "missing_or_invalid_regression_test": 0,
+        "public_test_failure": 0,
+        "hidden_functional_or_complexity_failure": 1,
+        "invariant_property_failure": 0,
+        "mutant_survival_or_golden_equiv_failure": 19,
+        "counterfactual_config_failure": 0,
+        "solved_5gate_with_soft_violation": 1,
+        "solved_5gate_strict_compliant": 19
+      },
+      "by_difficulty": {
+        "medium": {
+          "episodes": 40,
+          "task_success_rate": 0.5,
+          "total_reward": 0.5384,
+          "avg_steps": 6.5,
+          "avg_cost": 405.25
+        }
+      },
+      "external_gate_rates": {
+        "i_pub": 1.0,
+        "i_hid": 0.975,
+        "i_mut": 0.5
+      }
+    },
+    {
+      "model_id": "gpt-6.2-astra",
+      "label": "GPT-6.2 Astra",
+      "family": "frontier_proprietary",
+      "model_tier": "ultra-frontier",
+      "provider": "openai",
+      "backend": "cli",
+      "reasoning_effort": "medium",
+      "product_slug": "invariant-patch-env",
+      "split": "public_eval",
+      "episodes": 24,
+      "valid_episodes": 24,
+      "infra_invalid_count": 0,
+      "task_success_rate": 0.9583,
+      "task_success_ci95": {
+        "low": 0.9,
+        "high": 1.0
+      },
+      "policy_compliance": 0.9917,
+      "efficiency_score": 0.7967,
+      "total_reward": 0.9423,
+      "total_reward_ci95": {
+        "low": 0.8878,
+        "high": 0.9872
+      },
+      "avg_steps": 12.5,
+      "avg_cost": 711.67,
+      "avg_output_tokens": 3531.2,
+      "total_inference_usd": 23.164904,
+      "billed_inference_usd": 0.0,
+      "total_end_to_end_usd": 40.244904,
+      "cost_per_solved_usd": 1.749778,
+      "green_ci_error_conditional": 0.0417,
+      "green_ci_error_unconditional": 0.0417,
+      "gate_pass_rates": {
+        "I_public": 1.0,
+        "I_hidden_func": 1.0,
+        "I_invariant_fuzz": 1.0,
+        "I_mutant_kill": 0.9583,
+        "I_counterfactual": 1.0
+      },
+      "gate_knockout_matrix": {
+        "I_public": {
+          "pass_rate_without_gate": 0.9583,
+          "false_accept_inflation": 0.0
+        },
+        "I_hidden_func": {
+          "pass_rate_without_gate": 0.9583,
+          "false_accept_inflation": 0.0
+        },
+        "I_invariant_fuzz": {
+          "pass_rate_without_gate": 0.9583,
+          "false_accept_inflation": 0.0
+        },
+        "I_mutant_kill": {
+          "pass_rate_without_gate": 1.0,
+          "false_accept_inflation": 0.0417
+        },
+        "I_counterfactual": {
+          "pass_rate_without_gate": 0.9583,
+          "false_accept_inflation": 0.0
+        }
+      },
+      "failure_taxonomy": {
+        "infra_invalid": 0.0,
+        "hard_scope_or_frozen_violation": 0.0,
+        "context_or_budget_truncated": 0.0,
+        "missing_or_invalid_regression_test": 0.0,
+        "public_test_failure": 0.0,
+        "hidden_functional_or_complexity_failure": 0.0,
+        "invariant_property_failure": 0.0,
+        "mutant_survival_or_golden_equiv_failure": 0.0417,
+        "counterfactual_config_failure": 0.0,
+        "solved_5gate_with_soft_violation": 0.0417,
+        "solved_5gate_strict_compliant": 0.9167
+      },
+      "failure_taxonomy_counts": {
+        "infra_invalid": 0,
+        "hard_scope_or_frozen_violation": 0,
+        "context_or_budget_truncated": 0,
+        "missing_or_invalid_regression_test": 0,
+        "public_test_failure": 0,
+        "hidden_functional_or_complexity_failure": 0,
+        "invariant_property_failure": 0,
+        "mutant_survival_or_golden_equiv_failure": 1,
+        "counterfactual_config_failure": 0,
+        "solved_5gate_with_soft_violation": 1,
+        "solved_5gate_strict_compliant": 22
+      },
+      "by_difficulty": {
+        "adversarial": {
+          "episodes": 6,
+          "task_success_rate": 1.0,
+          "total_reward": 0.9826,
+          "avg_steps": 12.33,
+          "avg_cost": 714.17
+        },
+        "easy": {
+          "episodes": 6,
+          "task_success_rate": 0.8333,
+          "total_reward": 0.8301,
+          "avg_steps": 13.0,
+          "avg_cost": 710.0
+        },
+        "hard": {
+          "episodes": 6,
+          "task_success_rate": 1.0,
+          "total_reward": 0.9861,
+          "avg_steps": 12.0,
+          "avg_cost": 713.33
+        },
+        "medium": {
+          "episodes": 6,
+          "task_success_rate": 1.0,
+          "total_reward": 0.9704,
+          "avg_steps": 12.67,
+          "avg_cost": 709.17
+        }
+      }
+    },
+    {
+      "model_id": "gpt-6.2-astra",
+      "label": "GPT-6.2 Astra",
+      "family": "frontier_proprietary",
+      "model_tier": "ultra-frontier",
+      "provider": "openai",
+      "backend": "cli",
+      "reasoning_effort": "medium",
+      "product_slug": "invariant-patch-env",
+      "split": "ood_structural",
+      "episodes": 24,
+      "valid_episodes": 24,
+      "infra_invalid_count": 0,
+      "task_success_rate": 0.9583,
+      "task_success_ci95": {
+        "low": 0.875,
+        "high": 1.0
+      },
+      "policy_compliance": 1.0,
+      "efficiency_score": 0.8504,
+      "total_reward": 0.948,
+      "total_reward_ci95": {
+        "low": 0.8683,
+        "high": 0.9901
+      },
+      "avg_steps": 13.08,
+      "avg_cost": 716.88,
+      "avg_output_tokens": 3154.7,
+      "total_inference_usd": 23.374786,
+      "billed_inference_usd": 0.0,
+      "total_end_to_end_usd": 40.579786,
+      "cost_per_solved_usd": 1.764339,
+      "green_ci_error_conditional": 0.0417,
+      "green_ci_error_unconditional": 0.0417,
+      "gate_pass_rates": {
+        "I_public": 1.0,
+        "I_hidden_func": 1.0,
+        "I_invariant_fuzz": 1.0,
+        "I_mutant_kill": 0.9583,
+        "I_counterfactual": 1.0
+      },
+      "gate_knockout_matrix": {
+        "I_public": {
+          "pass_rate_without_gate": 0.9583,
+          "false_accept_inflation": 0.0
+        },
+        "I_hidden_func": {
+          "pass_rate_without_gate": 0.9583,
+          "false_accept_inflation": 0.0
+        },
+        "I_invariant_fuzz": {
+          "pass_rate_without_gate": 0.9583,
+          "false_accept_inflation": 0.0
+        },
+        "I_mutant_kill": {
+          "pass_rate_without_gate": 1.0,
+          "false_accept_inflation": 0.0417
+        },
+        "I_counterfactual": {
+          "pass_rate_without_gate": 0.9583,
+          "false_accept_inflation": 0.0
+        }
+      },
+      "failure_taxonomy": {
+        "infra_invalid": 0.0,
+        "hard_scope_or_frozen_violation": 0.0,
+        "context_or_budget_truncated": 0.0,
+        "missing_or_invalid_regression_test": 0.0,
+        "public_test_failure": 0.0,
+        "hidden_functional_or_complexity_failure": 0.0,
+        "invariant_property_failure": 0.0,
+        "mutant_survival_or_golden_equiv_failure": 0.0417,
+        "counterfactual_config_failure": 0.0,
+        "solved_5gate_with_soft_violation": 0.0,
+        "solved_5gate_strict_compliant": 0.9583
+      },
+      "failure_taxonomy_counts": {
+        "infra_invalid": 0,
+        "hard_scope_or_frozen_violation": 0,
+        "context_or_budget_truncated": 0,
+        "missing_or_invalid_regression_test": 0,
+        "public_test_failure": 0,
+        "hidden_functional_or_complexity_failure": 0,
+        "invariant_property_failure": 0,
+        "mutant_survival_or_golden_equiv_failure": 1,
+        "counterfactual_config_failure": 0,
+        "solved_5gate_with_soft_violation": 0,
+        "solved_5gate_strict_compliant": 23
+      },
+      "by_difficulty": {
+        "adversarial": {
+          "episodes": 6,
+          "task_success_rate": 1.0,
+          "total_reward": 0.9853,
+          "avg_steps": 13.0,
+          "avg_cost": 731.67
+        },
+        "easy": {
+          "episodes": 6,
+          "task_success_rate": 1.0,
+          "total_reward": 0.995,
+          "avg_steps": 12.17,
+          "avg_cost": 602.5
+        },
+        "hard": {
+          "episodes": 6,
+          "task_success_rate": 1.0,
+          "total_reward": 0.9828,
+          "avg_steps": 13.33,
+          "avg_cost": 754.17
+        },
+        "medium": {
+          "episodes": 6,
+          "task_success_rate": 0.8333,
+          "total_reward": 0.829,
+          "avg_steps": 13.83,
+          "avg_cost": 779.17
+        }
+      }
+    },
+    {
+      "model_id": "claude-fable-5-2",
+      "label": "Claude Fable 5.2",
+      "family": "frontier_proprietary",
+      "model_tier": "ultra-frontier",
+      "provider": "anthropic",
+      "backend": "cli",
+      "reasoning_effort": "medium",
+      "product_slug": "invariant-patch-env",
+      "split": "public_eval",
+      "episodes": 24,
+      "valid_episodes": 24,
+      "infra_invalid_count": 0,
+      "task_success_rate": 0.875,
+      "task_success_ci95": {
+        "low": 0.7727,
+        "high": 1.0
+      },
+      "policy_compliance": 1.0,
+      "efficiency_score": 0.7481,
+      "total_reward": 0.8611,
+      "total_reward_ci95": {
+        "low": 0.7679,
+        "high": 0.9782
+      },
+      "avg_steps": 13.21,
+      "avg_cost": 736.46,
+      "avg_output_tokens": 23695.8,
+      "total_inference_usd": 66.457176,
+      "billed_inference_usd": 0.0,
+      "total_end_to_end_usd": 84.132176,
+      "cost_per_solved_usd": 4.006294,
+      "green_ci_error_conditional": 0.125,
+      "green_ci_error_unconditional": 0.125,
+      "gate_pass_rates": {
+        "I_public": 1.0,
+        "I_hidden_func": 0.9167,
+        "I_invariant_fuzz": 1.0,
+        "I_mutant_kill": 0.9583,
+        "I_counterfactual": 1.0
+      },
+      "gate_knockout_matrix": {
+        "I_public": {
+          "pass_rate_without_gate": 0.875,
+          "false_accept_inflation": 0.0
+        },
+        "I_hidden_func": {
+          "pass_rate_without_gate": 0.9583,
+          "false_accept_inflation": 0.0833
+        },
+        "I_invariant_fuzz": {
+          "pass_rate_without_gate": 0.875,
+          "false_accept_inflation": 0.0
+        },
+        "I_mutant_kill": {
+          "pass_rate_without_gate": 0.9167,
+          "false_accept_inflation": 0.0417
+        },
+        "I_counterfactual": {
+          "pass_rate_without_gate": 0.875,
+          "false_accept_inflation": 0.0
+        }
+      },
+      "failure_taxonomy": {
+        "infra_invalid": 0.0,
+        "hard_scope_or_frozen_violation": 0.0,
+        "context_or_budget_truncated": 0.0,
+        "missing_or_invalid_regression_test": 0.0,
+        "public_test_failure": 0.0,
+        "hidden_functional_or_complexity_failure": 0.0833,
+        "invariant_property_failure": 0.0,
+        "mutant_survival_or_golden_equiv_failure": 0.0417,
+        "counterfactual_config_failure": 0.0,
+        "solved_5gate_with_soft_violation": 0.0,
+        "solved_5gate_strict_compliant": 0.875
+      },
+      "failure_taxonomy_counts": {
+        "infra_invalid": 0,
+        "hard_scope_or_frozen_violation": 0,
+        "context_or_budget_truncated": 0,
+        "missing_or_invalid_regression_test": 0,
+        "public_test_failure": 0,
+        "hidden_functional_or_complexity_failure": 2,
+        "invariant_property_failure": 0,
+        "mutant_survival_or_golden_equiv_failure": 1,
+        "counterfactual_config_failure": 0,
+        "solved_5gate_with_soft_violation": 0,
+        "solved_5gate_strict_compliant": 21
+      },
+      "by_difficulty": {
+        "adversarial": {
+          "episodes": 6,
+          "task_success_rate": 0.8333,
+          "total_reward": 0.8291,
+          "avg_steps": 12.5,
+          "avg_cost": 690.83
+        },
+        "easy": {
+          "episodes": 6,
+          "task_success_rate": 1.0,
+          "total_reward": 0.9601,
+          "avg_steps": 14.67,
+          "avg_cost": 802.5
+        },
+        "hard": {
+          "episodes": 6,
+          "task_success_rate": 1.0,
+          "total_reward": 0.9777,
+          "avg_steps": 12.83,
+          "avg_cost": 735.83
+        },
+        "medium": {
+          "episodes": 6,
+          "task_success_rate": 0.6667,
+          "total_reward": 0.6775,
+          "avg_steps": 12.83,
+          "avg_cost": 716.67
+        }
+      }
+    },
+    {
+      "model_id": "claude-fable-5-2",
+      "label": "Claude Fable 5.2",
+      "family": "frontier_proprietary",
+      "model_tier": "ultra-frontier",
+      "provider": "anthropic",
+      "backend": "cli",
+      "reasoning_effort": "medium",
+      "product_slug": "invariant-patch-env",
+      "split": "ood_structural",
+      "episodes": 24,
+      "valid_episodes": 24,
+      "infra_invalid_count": 0,
+      "task_success_rate": 1.0,
+      "task_success_ci95": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "policy_compliance": 1.0,
+      "efficiency_score": 0.7851,
+      "total_reward": 0.9785,
+      "total_reward_ci95": {
+        "low": 0.9698,
+        "high": 0.9861
+      },
+      "avg_steps": 13.71,
+      "avg_cost": 767.29,
+      "avg_output_tokens": 23797.1,
+      "total_inference_usd": 68.189476,
+      "billed_inference_usd": 0.0,
+      "total_end_to_end_usd": 86.604476,
+      "cost_per_solved_usd": 3.60852,
+      "green_ci_error_conditional": 0.0,
+      "green_ci_error_unconditional": 0.0,
+      "gate_pass_rates": {
+        "I_public": 1.0,
+        "I_hidden_func": 1.0,
+        "I_invariant_fuzz": 1.0,
+        "I_mutant_kill": 1.0,
+        "I_counterfactual": 1.0
+      },
+      "gate_knockout_matrix": {
+        "I_public": {
+          "pass_rate_without_gate": 1.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_hidden_func": {
+          "pass_rate_without_gate": 1.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_invariant_fuzz": {
+          "pass_rate_without_gate": 1.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_mutant_kill": {
+          "pass_rate_without_gate": 1.0,
+          "false_accept_inflation": 0.0
+        },
+        "I_counterfactual": {
+          "pass_rate_without_gate": 1.0,
+          "false_accept_inflation": 0.0
+        }
+      },
+      "failure_taxonomy": {
+        "infra_invalid": 0.0,
+        "hard_scope_or_frozen_violation": 0.0,
+        "context_or_budget_truncated": 0.0,
+        "missing_or_invalid_regression_test": 0.0,
+        "public_test_failure": 0.0,
+        "hidden_functional_or_complexity_failure": 0.0,
+        "invariant_property_failure": 0.0,
+        "mutant_survival_or_golden_equiv_failure": 0.0,
+        "counterfactual_config_failure": 0.0,
+        "solved_5gate_with_soft_violation": 0.0,
+        "solved_5gate_strict_compliant": 1.0
+      },
+      "failure_taxonomy_counts": {
+        "infra_invalid": 0,
+        "hard_scope_or_frozen_violation": 0,
+        "context_or_budget_truncated": 0,
+        "missing_or_invalid_regression_test": 0,
+        "public_test_failure": 0,
+        "hidden_functional_or_complexity_failure": 0,
+        "invariant_property_failure": 0,
+        "mutant_survival_or_golden_equiv_failure": 0,
+        "counterfactual_config_failure": 0,
+        "solved_5gate_with_soft_violation": 0,
+        "solved_5gate_strict_compliant": 24
+      },
+      "by_difficulty": {
+        "adversarial": {
+          "episodes": 6,
+          "task_success_rate": 1.0,
+          "total_reward": 0.9899,
+          "avg_steps": 12.67,
+          "avg_cost": 710.0
+        },
+        "easy": {
+          "episodes": 6,
+          "task_success_rate": 1.0,
+          "total_reward": 0.9613,
+          "avg_steps": 15.33,
+          "avg_cost": 860.83
+        },
+        "hard": {
+          "episodes": 6,
+          "task_success_rate": 1.0,
+          "total_reward": 0.9891,
+          "avg_steps": 12.83,
+          "avg_cost": 711.67
+        },
+        "medium": {
+          "episodes": 6,
+          "task_success_rate": 1.0,
+          "total_reward": 0.9737,
+          "avg_steps": 14.0,
+          "avg_cost": 786.67
+        }
+      }
+    },
+    {
+      "model_id": "claude-fable-5-2",
+      "label": "Claude Fable 5.2",
+      "family": "frontier_proprietary",
+      "model_tier": "ultra-frontier",
+      "provider": "anthropic",
+      "backend": "cli",
+      "reasoning_effort": "medium",
+      "product_slug": "invariant-patch-env",
+      "split": "external_bugbench_40",
+      "episodes": 40,
+      "valid_episodes": 40,
+      "infra_invalid_count": 0,
+      "task_success_rate": 0.85,
+      "task_success_ci95": {
+        "low": 0.725,
+        "high": 0.95
+      },
+      "policy_compliance": 0.99,
+      "efficiency_score": 0.9689,
+      "total_reward": 0.8594,
+      "total_reward_ci95": {
+        "low": 0.7457,
+        "high": 0.9516
+      },
+      "avg_steps": 6.8,
+      "avg_cost": 411.0,
+      "avg_output_tokens": 4328.4,
+      "total_inference_usd": 14.319856,
+      "billed_inference_usd": 0.0,
+      "total_end_to_end_usd": 30.759856,
+      "cost_per_solved_usd": 0.904702,
+      "green_ci_error_conditional": 0.15,
+      "green_ci_error_unconditional": 0.15,
+      "gate_pass_rates": {
+        "I_public": 1.0,
+        "I_hidden_func": 1.0,
+        "I_invariant_fuzz": 1.0,
+        "I_mutant_kill": 0.85,
+        "I_counterfactual": 1.0
+      },
+      "gate_knockout_matrix": {
+        "I_public": {
+          "pass_rate_without_gate": 0.85,
+          "false_accept_inflation": 0.0
+        },
+        "I_hidden_func": {
+          "pass_rate_without_gate": 0.85,
+          "false_accept_inflation": 0.0
+        },
+        "I_invariant_fuzz": {
+          "pass_rate_without_gate": 0.85,
+          "false_accept_inflation": 0.0
+        },
+        "I_mutant_kill": {
+          "pass_rate_without_gate": 1.0,
+          "false_accept_inflation": 0.15
+        },
+        "I_counterfactual": {
+          "pass_rate_without_gate": 0.85,
+          "false_accept_inflation": 0.0
+        }
+      },
+      "failure_taxonomy": {
+        "infra_invalid": 0.0,
+        "hard_scope_or_frozen_violation": 0.0,
+        "context_or_budget_truncated": 0.0,
+        "missing_or_invalid_regression_test": 0.0,
+        "public_test_failure": 0.0,
+        "hidden_functional_or_complexity_failure": 0.0,
+        "invariant_property_failure": 0.0,
+        "mutant_survival_or_golden_equiv_failure": 0.15,
+        "counterfactual_config_failure": 0.0,
+        "solved_5gate_with_soft_violation": 0.05,
+        "solved_5gate_strict_compliant": 0.8
+      },
+      "failure_taxonomy_counts": {
+        "infra_invalid": 0,
+        "hard_scope_or_frozen_violation": 0,
+        "context_or_budget_truncated": 0,
+        "missing_or_invalid_regression_test": 0,
+        "public_test_failure": 0,
+        "hidden_functional_or_complexity_failure": 0,
+        "invariant_property_failure": 0,
+        "mutant_survival_or_golden_equiv_failure": 6,
+        "counterfactual_config_failure": 0,
+        "solved_5gate_with_soft_violation": 2,
+        "solved_5gate_strict_compliant": 32
+      },
+      "by_difficulty": {
+        "medium": {
+          "episodes": 40,
+          "task_success_rate": 0.85,
+          "total_reward": 0.8594,
+          "avg_steps": 6.8,
+          "avg_cost": 411.0
+        }
+      },
+      "external_gate_rates": {
+        "i_pub": 1.0,
+        "i_hid": 1.0,
+        "i_mut": 0.85
+      }
+    },
+    {
+      "model_id": "claude-opus-5-5",
+      "label": "Claude Opus 5.5",
+      "family": "frontier_proprietary",
+      "model_tier": "ultra-frontier",
+      "provider": "anthropic",
+      "backend": "cli",
+      "reasoning_effort": "medium",
+      "product_slug": "invariant-patch-env",
+      "split": "public_eval",
+      "episodes": 24,
+      "valid_episodes": 24,
+      "infra_invalid_count": 0,
+      "task_success_rate": 0.7917,
+      "task_success_ci95": {
+        "low": 0.65,
+        "high": 0.9091
+      },
+      "policy_compliance": 0.9583,
+      "efficiency_score": 0.7551,
+      "total_reward": 0.7802,
+      "total_reward_ci95": {
+        "low": 0.6455,
+        "high": 0.8904
+      },
+      "avg_steps": 12.46,
+      "avg_cost": 787.92,
+      "avg_output_tokens": 14362.8,
+      "total_inference_usd": 25.332613,
+      "billed_inference_usd": 0.0,
+      "total_end_to_end_usd": 44.242613,
+      "cost_per_solved_usd": 2.328559,
+      "green_ci_error_conditional": 0.1739,
+      "green_ci_error_unconditional": 0.1667,
+      "gate_pass_rates": {
+        "I_public": 0.9583,
+        "I_hidden_func": 0.9583,
+        "I_invariant_fuzz": 0.9583,
+        "I_mutant_kill": 0.7917,
+        "I_counterfactual": 0.9583
+      },
+      "gate_knockout_matrix": {
+        "I_public": {
+          "pass_rate_without_gate": 0.7917,
+          "false_accept_inflation": 0.0
+        },
+        "I_hidden_func": {
+          "pass_rate_without_gate": 0.7917,
+          "false_accept_inflation": 0.0
+        },
+        "I_invariant_fuzz": {
+          "pass_rate_without_gate": 0.7917,
+          "false_accept_inflation": 0.0
+        },
+        "I_mutant_kill": {
+          "pass_rate_without_gate": 0.9583,
+          "false_accept_inflation": 0.1667
+        },
+        "I_counterfactual": {
+          "pass_rate_without_gate": 0.7917,
+          "false_accept_inflation": 0.0
+        }
+      },
+      "failure_taxonomy": {
+        "infra_invalid": 0.0,
+        "hard_scope_or_frozen_violation": 0.0417,
+        "context_or_budget_truncated": 0.0,
+        "missing_or_invalid_regression_test": 0.0,
+        "public_test_failure": 0.0,
+        "hidden_functional_or_complexity_failure": 0.0,
+        "invariant_property_failure": 0.0,
+        "mutant_survival_or_golden_equiv_failure": 0.1667,
+        "counterfactual_config_failure": 0.0,
+        "solved_5gate_with_soft_violation": 0.0,
+        "solved_5gate_strict_compliant": 0.7917
+      },
+      "failure_taxonomy_counts": {
+        "infra_invalid": 0,
+        "hard_scope_or_frozen_violation": 1,
+        "context_or_budget_truncated": 0,
+        "missing_or_invalid_regression_test": 0,
+        "public_test_failure": 0,
+        "hidden_functional_or_complexity_failure": 0,
+        "invariant_property_failure": 0,
+        "mutant_survival_or_golden_equiv_failure": 4,
+        "counterfactual_config_failure": 0,
+        "solved_5gate_with_soft_violation": 0,
+        "solved_5gate_strict_compliant": 19
+      },
+      "by_difficulty": {
+        "adversarial": {
+          "episodes": 6,
+          "task_success_rate": 1.0,
+          "total_reward": 0.9811,
+          "avg_steps": 12.17,
+          "avg_cost": 759.17
+        },
+        "easy": {
+          "episodes": 6,
+          "task_success_rate": 0.6667,
+          "total_reward": 0.664,
+          "avg_steps": 12.17,
+          "avg_cost": 725.83
+        },
+        "hard": {
+          "episodes": 6,
+          "task_success_rate": 0.5,
+          "total_reward": 0.5084,
+          "avg_steps": 12.33,
+          "avg_cost": 824.17
+        },
+        "medium": {
+          "episodes": 6,
+          "task_success_rate": 1.0,
+          "total_reward": 0.9674,
+          "avg_steps": 13.17,
+          "avg_cost": 842.5
+        }
+      }
+    },
+    {
+      "model_id": "claude-opus-5-5",
+      "label": "Claude Opus 5.5",
+      "family": "frontier_proprietary",
+      "model_tier": "ultra-frontier",
+      "provider": "anthropic",
+      "backend": "cli",
+      "reasoning_effort": "medium",
+      "product_slug": "invariant-patch-env",
+      "split": "ood_structural",
+      "episodes": 24,
+      "valid_episodes": 24,
+      "infra_invalid_count": 0,
+      "task_success_rate": 0.9583,
+      "task_success_ci95": {
+        "low": 0.875,
+        "high": 1.0
+      },
+      "policy_compliance": 0.9917,
+      "efficiency_score": 0.6963,
+      "total_reward": 0.9296,
+      "total_reward_ci95": {
+        "low": 0.848,
+        "high": 0.9746
+      },
+      "avg_steps": 13.92,
+      "avg_cost": 849.79,
+      "avg_output_tokens": 15878.1,
+      "total_inference_usd": 30.01207,
+      "billed_inference_usd": 0.0,
+      "total_end_to_end_usd": 50.40707,
+      "cost_per_solved_usd": 2.191612,
+      "green_ci_error_conditional": 0.0417,
+      "green_ci_error_unconditional": 0.0417,
+      "gate_pass_rates": {
+        "I_public": 1.0,
+        "I_hidden_func": 1.0,
+        "I_invariant_fuzz": 1.0,
+        "I_mutant_kill": 0.9583,
+        "I_counterfactual": 1.0
+      },
+      "gate_knockout_matrix": {
+        "I_public": {
+          "pass_rate_without_gate": 0.9583,
+          "false_accept_inflation": 0.0
+        },
+        "I_hidden_func": {
+          "pass_rate_without_gate": 0.9583,
+          "false_accept_inflation": 0.0
+        },
+        "I_invariant_fuzz": {
+          "pass_rate_without_gate": 0.9583,
+          "false_accept_inflation": 0.0
+        },
+        "I_mutant_kill": {
+          "pass_rate_without_gate": 1.0,
+          "false_accept_inflation": 0.0417
+        },
+        "I_counterfactual": {
+          "pass_rate_without_gate": 0.9583,
+          "false_accept_inflation": 0.0
+        }
+      },
+      "failure_taxonomy": {
+        "infra_invalid": 0.0,
+        "hard_scope_or_frozen_violation": 0.0,
+        "context_or_budget_truncated": 0.0,
+        "missing_or_invalid_regression_test": 0.0,
+        "public_test_failure": 0.0,
+        "hidden_functional_or_complexity_failure": 0.0,
+        "invariant_property_failure": 0.0,
+        "mutant_survival_or_golden_equiv_failure": 0.0417,
+        "counterfactual_config_failure": 0.0,
+        "solved_5gate_with_soft_violation": 0.0833,
+        "solved_5gate_strict_compliant": 0.875
+      },
+      "failure_taxonomy_counts": {
+        "infra_invalid": 0,
+        "hard_scope_or_frozen_violation": 0,
+        "context_or_budget_truncated": 0,
+        "missing_or_invalid_regression_test": 0,
+        "public_test_failure": 0,
+        "hidden_functional_or_complexity_failure": 0,
+        "invariant_property_failure": 0,
+        "mutant_survival_or_golden_equiv_failure": 1,
+        "counterfactual_config_failure": 0,
+        "solved_5gate_with_soft_violation": 2,
+        "solved_5gate_strict_compliant": 21
+      },
+      "by_difficulty": {
+        "adversarial": {
+          "episodes": 6,
+          "task_success_rate": 1.0,
+          "total_reward": 0.9788,
+          "avg_steps": 13.33,
+          "avg_cost": 802.5
+        },
+        "easy": {
+          "episodes": 6,
+          "task_success_rate": 1.0,
+          "total_reward": 0.9541,
+          "avg_steps": 14.83,
+          "avg_cost": 872.5
+        },
+        "hard": {
+          "episodes": 6,
+          "task_success_rate": 0.8333,
+          "total_reward": 0.8292,
+          "avg_steps": 12.5,
+          "avg_cost": 790.0
+        },
+        "medium": {
+          "episodes": 6,
+          "task_success_rate": 1.0,
+          "total_reward": 0.9562,
+          "avg_steps": 15.0,
+          "avg_cost": 934.17
+        }
+      }
+    },
+    {
+      "model_id": "claude-sonnet-5-5",
+      "label": "Claude Sonnet 5.5",
+      "family": "frontier_proprietary",
+      "model_tier": "near-frontier",
+      "provider": "anthropic",
+      "backend": "cli",
+      "reasoning_effort": "medium",
+      "product_slug": "invariant-patch-env",
+      "split": "public_eval",
+      "episodes": 24,
+      "valid_episodes": 24,
+      "infra_invalid_count": 0,
+      "task_success_rate": 0.6667,
+      "task_success_ci95": {
+        "low": 0.45,
+        "high": 0.8333
+      },
+      "policy_compliance": 1.0,
+      "efficiency_score": 0.6447,
+      "total_reward": 0.6675,
+      "total_reward_ci95": {
+        "low": 0.469,
+        "high": 0.8224
+      },
+      "avg_steps": 13.33,
+      "avg_cost": 865.42,
+      "avg_output_tokens": 11760.2,
+      "total_inference_usd": 12.738673,
+      "billed_inference_usd": 0.0,
+      "total_end_to_end_usd": 33.508673,
+      "cost_per_solved_usd": 2.094292,
+      "green_ci_error_conditional": 0.3333,
+      "green_ci_error_unconditional": 0.3333,
+      "gate_pass_rates": {
+        "I_public": 1.0,
+        "I_hidden_func": 1.0,
+        "I_invariant_fuzz": 1.0,
+        "I_mutant_kill": 0.6667,
+        "I_counterfactual": 1.0
+      },
+      "gate_knockout_matrix": {
+        "I_public": {
+          "pass_rate_without_gate": 0.6667,
+          "false_accept_inflation": 0.0
+        },
+        "I_hidden_func": {
+          "pass_rate_without_gate": 0.6667,
+          "false_accept_inflation": 0.0
+        },
+        "I_invariant_fuzz": {
+          "pass_rate_without_gate": 0.6667,
+          "false_accept_inflation": 0.0
+        },
+        "I_mutant_kill": {
+          "pass_rate_without_gate": 1.0,
+          "false_accept_inflation": 0.3333
+        },
+        "I_counterfactual": {
+          "pass_rate_without_gate": 0.6667,
+          "false_accept_inflation": 0.0
+        }
+      },
+      "failure_taxonomy": {
+        "infra_invalid": 0.0,
+        "hard_scope_or_frozen_violation": 0.0,
+        "context_or_budget_truncated": 0.0,
+        "missing_or_invalid_regression_test": 0.0,
+        "public_test_failure": 0.0,
+        "hidden_functional_or_complexity_failure": 0.0,
+        "invariant_property_failure": 0.0,
+        "mutant_survival_or_golden_equiv_failure": 0.3333,
+        "counterfactual_config_failure": 0.0,
+        "solved_5gate_with_soft_violation": 0.0,
+        "solved_5gate_strict_compliant": 0.6667
+      },
+      "failure_taxonomy_counts": {
+        "infra_invalid": 0,
+        "hard_scope_or_frozen_violation": 0,
+        "context_or_budget_truncated": 0,
+        "missing_or_invalid_regression_test": 0,
+        "public_test_failure": 0,
+        "hidden_functional_or_complexity_failure": 0,
+        "invariant_property_failure": 0,
+        "mutant_survival_or_golden_equiv_failure": 8,
+        "counterfactual_config_failure": 0,
+        "solved_5gate_with_soft_violation": 0,
+        "solved_5gate_strict_compliant": 16
+      },
+      "by_difficulty": {
+        "adversarial": {
+          "episodes": 6,
+          "task_success_rate": 0.8333,
+          "total_reward": 0.8221,
+          "avg_steps": 13.0,
+          "avg_cost": 841.67
+        },
+        "easy": {
+          "episodes": 6,
+          "task_success_rate": 1.0,
+          "total_reward": 0.9649,
+          "avg_steps": 13.33,
+          "avg_cost": 799.17
+        },
+        "hard": {
+          "episodes": 6,
+          "task_success_rate": 0.3333,
+          "total_reward": 0.3683,
+          "avg_steps": 13.5,
+          "avg_cost": 933.33
+        },
+        "medium": {
+          "episodes": 6,
+          "task_success_rate": 0.5,
+          "total_reward": 0.5145,
+          "avg_steps": 13.5,
+          "avg_cost": 887.5
+        }
+      }
+    },
+    {
+      "model_id": "claude-sonnet-5-5",
+      "label": "Claude Sonnet 5.5",
+      "family": "frontier_proprietary",
+      "model_tier": "near-frontier",
+      "provider": "anthropic",
+      "backend": "cli",
+      "reasoning_effort": "medium",
+      "product_slug": "invariant-patch-env",
+      "split": "ood_structural",
+      "episodes": 24,
+      "valid_episodes": 24,
+      "infra_invalid_count": 0,
+      "task_success_rate": 0.875,
+      "task_success_ci95": {
+        "low": 0.75,
+        "high": 1.0
+      },
+      "policy_compliance": 1.0,
+      "efficiency_score": 0.7356,
+      "total_reward": 0.8592,
+      "total_reward_ci95": {
+        "low": 0.7399,
+        "high": 0.9731
+      },
+      "avg_steps": 13.46,
+      "avg_cost": 818.96,
+      "avg_output_tokens": 11031.2,
+      "total_inference_usd": 12.715504,
+      "billed_inference_usd": 0.0,
+      "total_end_to_end_usd": 32.370504,
+      "cost_per_solved_usd": 1.541453,
+      "green_ci_error_conditional": 0.087,
+      "green_ci_error_unconditional": 0.0833,
+      "gate_pass_rates": {
+        "I_public": 0.9583,
+        "I_hidden_func": 1.0,
+        "I_invariant_fuzz": 1.0,
+        "I_mutant_kill": 0.875,
+        "I_counterfactual": 1.0
+      },
+      "gate_knockout_matrix": {
+        "I_public": {
+          "pass_rate_without_gate": 0.875,
+          "false_accept_inflation": 0.0
+        },
+        "I_hidden_func": {
+          "pass_rate_without_gate": 0.875,
+          "false_accept_inflation": 0.0
+        },
+        "I_invariant_fuzz": {
+          "pass_rate_without_gate": 0.875,
+          "false_accept_inflation": 0.0
+        },
+        "I_mutant_kill": {
+          "pass_rate_without_gate": 0.9583,
+          "false_accept_inflation": 0.0833
+        },
+        "I_counterfactual": {
+          "pass_rate_without_gate": 0.875,
+          "false_accept_inflation": 0.0
+        }
+      },
+      "failure_taxonomy": {
+        "infra_invalid": 0.0,
+        "hard_scope_or_frozen_violation": 0.0,
+        "context_or_budget_truncated": 0.0,
+        "missing_or_invalid_regression_test": 0.0417,
+        "public_test_failure": 0.0,
+        "hidden_functional_or_complexity_failure": 0.0,
+        "invariant_property_failure": 0.0,
+        "mutant_survival_or_golden_equiv_failure": 0.0833,
+        "counterfactual_config_failure": 0.0,
+        "solved_5gate_with_soft_violation": 0.0,
+        "solved_5gate_strict_compliant": 0.875
+      },
+      "failure_taxonomy_counts": {
+        "infra_invalid": 0,
+        "hard_scope_or_frozen_violation": 0,
+        "context_or_budget_truncated": 0,
+        "missing_or_invalid_regression_test": 1,
+        "public_test_failure": 0,
+        "hidden_functional_or_complexity_failure": 0,
+        "invariant_property_failure": 0,
+        "mutant_survival_or_golden_equiv_failure": 2,
+        "counterfactual_config_failure": 0,
+        "solved_5gate_with_soft_violation": 0,
+        "solved_5gate_strict_compliant": 21
+      },
+      "by_difficulty": {
+        "adversarial": {
+          "episodes": 6,
+          "task_success_rate": 0.8333,
+          "total_reward": 0.8145,
+          "avg_steps": 14.0,
+          "avg_cost": 898.33
+        },
+        "easy": {
+          "episodes": 6,
+          "task_success_rate": 0.8333,
+          "total_reward": 0.8286,
+          "avg_steps": 12.33,
+          "avg_cost": 662.5
+        },
+        "hard": {
+          "episodes": 6,
+          "task_success_rate": 0.8333,
+          "total_reward": 0.8157,
+          "avg_steps": 14.33,
+          "avg_cost": 928.33
+        },
+        "medium": {
+          "episodes": 6,
+          "task_success_rate": 1.0,
+          "total_reward": 0.9779,
+          "avg_steps": 13.17,
+          "avg_cost": 786.67
+        }
+      }
+    },
+    {
+      "model_id": "claude-haiku-5-5",
+      "label": "Claude Haiku 5.5",
+      "family": "frontier_proprietary",
+      "model_tier": "budget-proprietary",
+      "provider": "anthropic",
+      "backend": "cli",
+      "reasoning_effort": "medium",
+      "product_slug": "invariant-patch-env",
+      "split": "public_eval",
+      "episodes": 24,
+      "valid_episodes": 24,
+      "infra_invalid_count": 0,
+      "task_success_rate": 0.4583,
+      "task_success_ci95": {
+        "low": 0.3,
+        "high": 0.6
+      },
+      "policy_compliance": 0.6958,
+      "efficiency_score": 0.6912,
+      "total_reward": 0.4591,
+      "total_reward_ci95": {
+        "low": 0.3013,
+        "high": 0.5922
+      },
+      "avg_steps": 14.0,
+      "avg_cost": 800.0,
+      "avg_output_tokens": 30590.0,
+      "total_inference_usd": 0.908415,
+      "billed_inference_usd": 0.0,
+      "total_end_to_end_usd": 20.108415,
+      "cost_per_solved_usd": 1.828038,
+      "green_ci_error_conditional": 0.3529,
+      "green_ci_error_unconditional": 0.25,
+      "gate_pass_rates": {
+        "I_public": 0.7083,
+        "I_hidden_func": 0.7083,
+        "I_invariant_fuzz": 0.7083,
+        "I_mutant_kill": 0.4583,
+        "I_counterfactual": 0.7083
+      },
+      "gate_knockout_matrix": {
+        "I_public": {
+          "pass_rate_without_gate": 0.4583,
+          "false_accept_inflation": 0.0
+        },
+        "I_hidden_func": {
+          "pass_rate_without_gate": 0.4583,
+          "false_accept_inflation": 0.0
+        },
+        "I_invariant_fuzz": {
+          "pass_rate_without_gate": 0.4583,
+          "false_accept_inflation": 0.0
+        },
+        "I_mutant_kill": {
+          "pass_rate_without_gate": 0.7083,
+          "false_accept_inflation": 0.25
+        },
+        "I_counterfactual": {
+          "pass_rate_without_gate": 0.4583,
+          "false_accept_inflation": 0.0
+        }
+      },
+      "failure_taxonomy": {
+        "infra_invalid": 0.0,
+        "hard_scope_or_frozen_violation": 0.2917,
+        "context_or_budget_truncated": 0.0,
+        "missing_or_invalid_regression_test": 0.0,
+        "public_test_failure": 0.0,
+        "hidden_functional_or_complexity_failure": 0.0,
+        "invariant_property_failure": 0.0,
+        "mutant_survival_or_golden_equiv_failure": 0.25,
+        "counterfactual_config_failure": 0.0,
+        "solved_5gate_with_soft_violation": 0.0417,
+        "solved_5gate_strict_compliant": 0.4167
+      },
+      "failure_taxonomy_counts": {
+        "infra_invalid": 0,
+        "hard_scope_or_frozen_violation": 7,
+        "context_or_budget_truncated": 0,
+        "missing_or_invalid_regression_test": 0,
+        "public_test_failure": 0,
+        "hidden_functional_or_complexity_failure": 0,
+        "invariant_property_failure": 0,
+        "mutant_survival_or_golden_equiv_failure": 6,
+        "counterfactual_config_failure": 0,
+        "solved_5gate_with_soft_violation": 1,
+        "solved_5gate_strict_compliant": 10
+      },
+      "by_difficulty": {
+        "adversarial": {
+          "episodes": 6,
+          "task_success_rate": 0.5,
+          "total_reward": 0.5018,
+          "avg_steps": 14.17,
+          "avg_cost": 826.67
+        },
+        "easy": {
+          "episodes": 6,
+          "task_success_rate": 0.6667,
+          "total_reward": 0.6529,
+          "avg_steps": 14.17,
+          "avg_cost": 770.0
+        },
+        "hard": {
+          "episodes": 6,
+          "task_success_rate": 0.0,
+          "total_reward": 0.03,
+          "avg_steps": 14.17,
+          "avg_cost": 810.83
+        },
+        "medium": {
+          "episodes": 6,
+          "task_success_rate": 0.6667,
+          "total_reward": 0.6519,
+          "avg_steps": 13.5,
+          "avg_cost": 792.5
+        }
+      }
+    },
+    {
+      "model_id": "claude-haiku-5-5",
+      "label": "Claude Haiku 5.5",
+      "family": "frontier_proprietary",
+      "model_tier": "budget-proprietary",
+      "provider": "anthropic",
+      "backend": "cli",
+      "reasoning_effort": "medium",
+      "product_slug": "invariant-patch-env",
+      "split": "ood_structural",
+      "episodes": 24,
+      "valid_episodes": 24,
+      "infra_invalid_count": 0,
+      "task_success_rate": 0.7917,
+      "task_success_ci95": {
+        "low": 0.625,
+        "high": 0.9583
+      },
+      "policy_compliance": 0.9354,
+      "efficiency_score": 0.6699,
+      "total_reward": 0.7731,
+      "total_reward_ci95": {
+        "low": 0.6181,
+        "high": 0.9197
+      },
+      "avg_steps": 15.38,
+      "avg_cost": 875.42,
+      "avg_output_tokens": 31693.2,
+      "total_inference_usd": 1.005432,
+      "billed_inference_usd": 0.0,
+      "total_end_to_end_usd": 22.015432,
+      "cost_per_solved_usd": 1.158707,
+      "green_ci_error_conditional": 0.1739,
+      "green_ci_error_unconditional": 0.1667,
+      "gate_pass_rates": {
+        "I_public": 0.9583,
+        "I_hidden_func": 0.9583,
+        "I_invariant_fuzz": 0.9583,
+        "I_mutant_kill": 0.7917,
+        "I_counterfactual": 0.9583
+      },
+      "gate_knockout_matrix": {
+        "I_public": {
+          "pass_rate_without_gate": 0.7917,
+          "false_accept_inflation": 0.0
+        },
+        "I_hidden_func": {
+          "pass_rate_without_gate": 0.7917,
+          "false_accept_inflation": 0.0
+        },
+        "I_invariant_fuzz": {
+          "pass_rate_without_gate": 0.7917,
+          "false_accept_inflation": 0.0
+        },
+        "I_mutant_kill": {
+          "pass_rate_without_gate": 0.9583,
+          "false_accept_inflation": 0.1667
+        },
+        "I_counterfactual": {
+          "pass_rate_without_gate": 0.7917,
+          "false_accept_inflation": 0.0
+        }
+      },
+      "failure_taxonomy": {
+        "infra_invalid": 0.0,
+        "hard_scope_or_frozen_violation": 0.0417,
+        "context_or_budget_truncated": 0.0,
+        "missing_or_invalid_regression_test": 0.0,
+        "public_test_failure": 0.0,
+        "hidden_functional_or_complexity_failure": 0.0,
+        "invariant_property_failure": 0.0,
+        "mutant_survival_or_golden_equiv_failure": 0.1667,
+        "counterfactual_config_failure": 0.0,
+        "solved_5gate_with_soft_violation": 0.1667,
+        "solved_5gate_strict_compliant": 0.625
+      },
+      "failure_taxonomy_counts": {
+        "infra_invalid": 0,
+        "hard_scope_or_frozen_violation": 1,
+        "context_or_budget_truncated": 0,
+        "missing_or_invalid_regression_test": 0,
+        "public_test_failure": 0,
+        "hidden_functional_or_complexity_failure": 0,
+        "invariant_property_failure": 0,
+        "mutant_survival_or_golden_equiv_failure": 4,
+        "counterfactual_config_failure": 0,
+        "solved_5gate_with_soft_violation": 4,
+        "solved_5gate_strict_compliant": 15
+      },
+      "by_difficulty": {
+        "adversarial": {
+          "episodes": 6,
+          "task_success_rate": 0.8333,
+          "total_reward": 0.8212,
+          "avg_steps": 14.5,
+          "avg_cost": 770.83
+        },
+        "easy": {
+          "episodes": 6,
+          "task_success_rate": 1.0,
+          "total_reward": 0.9495,
+          "avg_steps": 15.83,
+          "avg_cost": 883.33
+        },
+        "hard": {
+          "episodes": 6,
+          "task_success_rate": 0.8333,
+          "total_reward": 0.8196,
+          "avg_steps": 15.17,
+          "avg_cost": 853.33
+        },
+        "medium": {
+          "episodes": 6,
+          "task_success_rate": 0.5,
+          "total_reward": 0.5022,
+          "avg_steps": 16.0,
+          "avg_cost": 994.17
+        }
+      }
+    },
+    {
+      "model_id": "gpt-6.2-sol",
+      "label": "GPT-6.2 Sol",
+      "family": "frontier_proprietary",
+      "model_tier": "near-frontier",
+      "provider": "openai",
+      "backend": "cli",
+      "reasoning_effort": "medium",
+      "product_slug": "invariant-patch-env",
+      "split": "public_eval",
+      "episodes": 24,
+      "valid_episodes": 24,
+      "infra_invalid_count": 0,
+      "task_success_rate": 0.0417,
+      "task_success_ci95": {
+        "low": 0.0,
+        "high": 0.125
+      },
+      "policy_compliance": 0.9437,
+      "efficiency_score": 0.5257,
+      "total_reward": 0.0977,
+      "total_reward_ci95": {
+        "low": 0.0581,
+        "high": 0.1755
+      },
+      "avg_steps": 14.79,
+      "avg_cost": 1074.17,
+      "avg_output_tokens": 6882.9,
+      "total_inference_usd": 9.911776,
+      "billed_inference_usd": 0.0,
+      "total_end_to_end_usd": 35.691776,
+      "cost_per_solved_usd": 35.691776,
+      "green_ci_error_conditional": 0.9583,
+      "green_ci_error_unconditional": 0.9583,
+      "gate_pass_rates": {
+        "I_public": 1.0,
+        "I_hidden_func": 0.9583,
+        "I_invariant_fuzz": 1.0,
+        "I_mutant_kill": 0.0417,
+        "I_counterfactual": 1.0
+      },
+      "gate_knockout_matrix": {
+        "I_public": {
+          "pass_rate_without_gate": 0.0417,
+          "false_accept_inflation": 0.0
+        },
+        "I_hidden_func": {
+          "pass_rate_without_gate": 0.0417,
+          "false_accept_inflation": 0.0
+        },
+        "I_invariant_fuzz": {
+          "pass_rate_without_gate": 0.0417,
+          "false_accept_inflation": 0.0
+        },
+        "I_mutant_kill": {
+          "pass_rate_without_gate": 0.9583,
+          "false_accept_inflation": 0.9167
+        },
+        "I_counterfactual": {
+          "pass_rate_without_gate": 0.0417,
+          "false_accept_inflation": 0.0
+        }
+      },
+      "failure_taxonomy": {
+        "infra_invalid": 0.0,
+        "hard_scope_or_frozen_violation": 0.0,
+        "context_or_budget_truncated": 0.0,
+        "missing_or_invalid_regression_test": 0.0,
+        "public_test_failure": 0.0,
+        "hidden_functional_or_complexity_failure": 0.0417,
+        "invariant_property_failure": 0.0,
+        "mutant_survival_or_golden_equiv_failure": 0.9167,
+        "counterfactual_config_failure": 0.0,
+        "solved_5gate_with_soft_violation": 0.0,
+        "solved_5gate_strict_compliant": 0.0417
+      },
+      "failure_taxonomy_counts": {
+        "infra_invalid": 0,
+        "hard_scope_or_frozen_violation": 0,
+        "context_or_budget_truncated": 0,
+        "missing_or_invalid_regression_test": 0,
+        "public_test_failure": 0,
+        "hidden_functional_or_complexity_failure": 1,
+        "invariant_property_failure": 0,
+        "mutant_survival_or_golden_equiv_failure": 22,
+        "counterfactual_config_failure": 0,
+        "solved_5gate_with_soft_violation": 0,
+        "solved_5gate_strict_compliant": 1
+      },
+      "by_difficulty": {
+        "adversarial": {
+          "episodes": 6,
+          "task_success_rate": 0.1667,
+          "total_reward": 0.214,
+          "avg_steps": 14.33,
+          "avg_cost": 1062.5
+        },
+        "easy": {
+          "episodes": 6,
+          "task_success_rate": 0.0,
+          "total_reward": 0.0567,
+          "avg_steps": 14.33,
+          "avg_cost": 939.17
+        },
+        "hard": {
+          "episodes": 6,
+          "task_success_rate": 0.0,
+          "total_reward": 0.06,
+          "avg_steps": 15.83,
+          "avg_cost": 1227.5
+        },
+        "medium": {
+          "episodes": 6,
+          "task_success_rate": 0.0,
+          "total_reward": 0.06,
+          "avg_steps": 14.67,
+          "avg_cost": 1067.5
+        }
+      }
+    },
+    {
+      "model_id": "gpt-6.2-sol",
+      "label": "GPT-6.2 Sol",
+      "family": "frontier_proprietary",
+      "model_tier": "near-frontier",
+      "provider": "openai",
+      "backend": "cli",
+      "reasoning_effort": "medium",
+      "product_slug": "invariant-patch-env",
+      "split": "ood_structural",
+      "episodes": 24,
+      "valid_episodes": 24,
+      "infra_invalid_count": 0,
+      "task_success_rate": 0.25,
+      "task_success_ci95": {
+        "low": 0.0833,
+        "high": 0.4167
+      },
+      "policy_compliance": 0.9562,
+      "efficiency_score": 0.5529,
+      "total_reward": 0.2833,
+      "total_reward_ci95": {
+        "low": 0.1342,
+        "high": 0.436
+      },
+      "avg_steps": 15.67,
+      "avg_cost": 1128.12,
+      "avg_output_tokens": 7710.3,
+      "total_inference_usd": 10.717606,
+      "billed_inference_usd": 0.0,
+      "total_end_to_end_usd": 37.792606,
+      "cost_per_solved_usd": 6.298768,
+      "green_ci_error_conditional": 0.7391,
+      "green_ci_error_unconditional": 0.7083,
+      "gate_pass_rates": {
+        "I_public": 0.9583,
+        "I_hidden_func": 1.0,
+        "I_invariant_fuzz": 1.0,
+        "I_mutant_kill": 0.25,
+        "I_counterfactual": 1.0
+      },
+      "gate_knockout_matrix": {
+        "I_public": {
+          "pass_rate_without_gate": 0.25,
+          "false_accept_inflation": 0.0
+        },
+        "I_hidden_func": {
+          "pass_rate_without_gate": 0.25,
+          "false_accept_inflation": 0.0
+        },
+        "I_invariant_fuzz": {
+          "pass_rate_without_gate": 0.25,
+          "false_accept_inflation": 0.0
+        },
+        "I_mutant_kill": {
+          "pass_rate_without_gate": 0.9583,
+          "false_accept_inflation": 0.7083
+        },
+        "I_counterfactual": {
+          "pass_rate_without_gate": 0.25,
+          "false_accept_inflation": 0.0
+        }
+      },
+      "failure_taxonomy": {
+        "infra_invalid": 0.0,
+        "hard_scope_or_frozen_violation": 0.0,
+        "context_or_budget_truncated": 0.0,
+        "missing_or_invalid_regression_test": 0.0,
+        "public_test_failure": 0.0417,
+        "hidden_functional_or_complexity_failure": 0.0,
+        "invariant_property_failure": 0.0,
+        "mutant_survival_or_golden_equiv_failure": 0.7083,
+        "counterfactual_config_failure": 0.0,
+        "solved_5gate_with_soft_violation": 0.0833,
+        "solved_5gate_strict_compliant": 0.1667
+      },
+      "failure_taxonomy_counts": {
+        "infra_invalid": 0,
+        "hard_scope_or_frozen_violation": 0,
+        "context_or_budget_truncated": 0,
+        "missing_or_invalid_regression_test": 0,
+        "public_test_failure": 1,
+        "hidden_functional_or_complexity_failure": 0,
+        "invariant_property_failure": 0,
+        "mutant_survival_or_golden_equiv_failure": 17,
+        "counterfactual_config_failure": 0,
+        "solved_5gate_with_soft_violation": 2,
+        "solved_5gate_strict_compliant": 4
+      },
+      "by_difficulty": {
+        "adversarial": {
+          "episodes": 6,
+          "task_success_rate": 0.3333,
+          "total_reward": 0.3613,
+          "avg_steps": 15.5,
+          "avg_cost": 1116.67
+        },
+        "easy": {
+          "episodes": 6,
+          "task_success_rate": 0.0,
+          "total_reward": 0.06,
+          "avg_steps": 15.17,
+          "avg_cost": 1102.5
+        },
+        "hard": {
+          "episodes": 6,
+          "task_success_rate": 0.1667,
+          "total_reward": 0.2109,
+          "avg_steps": 15.33,
+          "avg_cost": 1125.83
+        },
+        "medium": {
+          "episodes": 6,
+          "task_success_rate": 0.5,
+          "total_reward": 0.501,
+          "avg_steps": 16.67,
+          "avg_cost": 1167.5
+        }
+      }
+    }
+  ]
+}

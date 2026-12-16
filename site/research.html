@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Research | Lydius</title>
+  <meta name="description" content="Research notes and environment specifications from Lydius, with live figures computed from committed evaluation files." />
+  <link rel="canonical" href="https://lydius.ai/research.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://lydius.ai/research.html" />
+  <meta property="og:title" content="Research | Lydius" />
+  <meta property="og:description" content="Research notes and environment specifications from Lydius, with live figures computed from committed evaluation files." />
+  <meta property="og:image" content="https://lydius.ai/assets/og-difficulty-cliff.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="research">
+<nav class="top solid" id="nav">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/favicon.svg" alt="" width="26" height="26" />LYDIUS</a>
+    <div class="links">
+      <a class="opt" href="work.html">Work</a>
+      <a class="opt" href="research.html" aria-current="page">Research</a>
+      <a class="opt" href="methods.html">Methods</a>
+      <a class="opt" href="results.html">Results</a>
+      <a class="opt" href="about.html">About</a>
+      <button type="button" class="cta" data-open-brief>Contact</button>
+    </div>
+  </div>
+</nav>
+<main class="wrap">
+  <header class="page-head">
+    <div class="eyebrow">Research</div>
+    <h1>Research notes &amp; specifications.</h1>
+    <p class="lede">Empirical papers and technical environment sheets. Figures and tables are computed directly from committed evaluation JSONs, updating automatically as new runs land.</p>
+  </header>
+  <section class="papers">
+    <article class="paper-row">
+      <div class="date">December 2026</div>
+      <div>
+        <h3><a href="research/difficulty-cliff.html">The Value-of-Information cliff: frontier models and budget-aware Dr.GRPO on BudgetOps-RL</a></h3>
+        <p>Five frontier models and eight open-weight Qwen3.5 4B and 9B checkpoints across 2,912 episodes, difficulty tiers, lexical tool renaming, structural price shifts, interactive episode replay, and a three-way online Dr.GRPO reward ablation.</p>
+        <div class="paper-kpis">
+          <span class="kpi-pill">9B-RL: 0.8% → 52.5% (ties Sonnet 5.5, 5.4x fewer tokens)</span>
+          <span class="kpi-pill">4B-RL: 28.8% OOD (beats 4 of 5 frontier models)</span>
+          <span class="kpi-pill gold">Sonnet 5.5 cliff: 96.7% Medium → 3.3% Hard</span>
+        </div>
+      </div>
+      <div class="meta"><span class="badge live">Live paper I</span><span class="badge">Episode replay</span><svg class="spark" id="spark-cliff" viewBox="0 0 160 60" aria-hidden="true"></svg></div>
+    </article>
+    <article class="paper-row">
+      <div class="date">December 2026</div>
+      <div>
+        <h3><a href="research/beyond-the-gym.html">Beyond the training gym: zero-wrapper developer transfer, spurious-leak canaries, and GGUF quantization trade-offs</a></h3>
+        <p>Testing seven Qwen3.5 4B and 9B configurations across 274 frozen external tasks per model (1,918 runs) outside BudgetOps-RL: Python repo debugging, production SQL triage, BFCL abstention, 5-signature leak canaries, and Q8_0 versus Q4_K_M laptop deployment rules.</p>
+        <div class="paper-kpis">
+          <span class="kpi-pill">4B GGUF: 20.0% → 56.7% zero-wrapper</span>
+          <span class="kpi-pill">0 / 1,540 leaked tool tags (0.0%)</span>
+          <span class="kpi-pill gold">9B-RL: 66.7% solve · 100% safety · 92.5% HumanEval</span>
+        </div>
+      </div>
+      <div class="meta"><span class="badge live">Live paper II</span><span class="badge">274 external tasks</span><svg class="spark" id="spark-rw" viewBox="0 0 160 60" aria-hidden="true"></svg></div>
+    </article>
+    <article class="paper-row">
+      <div class="date">December 2026</div>
+      <div>
+        <h3><a href="research/invariant-patch-rl.html">The Green-CI illusion: 5-gate mutant-killing code repair and 3-seed causal Dr.GRPO on InvariantPatch-RL</a></h3>
+        <p>Seven frontier models, five zero-shot open-weight bases up to 35B-A3B, and twelve Stage-1 Causal SFT and Stage-2 Dr.GRPO checkpoints (including a 9-run, 3-seed compute-matched 4B causal ablation) across 8 multi-file Python topologies, ExternalBugBench-40, 274 retention tasks, and live Q8_0 versus Q4_K_M GGUF parity.</p>
+        <div class="paper-kpis">
+          <span class="kpi-pill">Gate-4 knockout: +33.3 pp Sonnet 5.5 · +47.5 pp Astra 6.3 external</span>
+          <span class="kpi-pill">4B: 0.0% → 92.5% SFT / 90.0% RL ID (0.0% false-green · n=40)</span>
+          <span class="kpi-pill gold">96.0% 9B retention · 0/220 leaks · 0.0 pp Q8_0 drift</span>
+        </div>
+      </div>
+      <div class="meta"><span class="badge live">Live paper IV</span><span class="badge">3-seed ablation</span><svg class="spark" id="spark-ip" viewBox="0 0 160 60" aria-hidden="true"></svg></div>
+    </article>
+    <article class="paper-row">
+      <div class="date">December 2026</div>
+      <div>
+        <h3><a href="research/schemashift-bench.html">Beyond row 400: 1:1 isomorphic contamination auditing and identifier-invariant Dr.GRPO on SchemaShift-Bench</a></h3>
+        <p>Six frontier models, four zero-shot open-weight bases (4B to 27B), and six Stage-1 SFT and Stage-2 Dr.GRPO checkpoints across 5,760 stateful SQLite migration episodes with anomalies past row 400, 1:1 isomorphic OOD twins, clean-room ontology augmentation, and Q8_0 versus Q4_K_M GGUF parity.</p>
+        <div class="paper-kpis">
+          <span class="kpi-pill">9B-RL-OOD: 0.0% → 80.0% (ties Sonnet 5.5 · 5.0x fewer tokens than Fable)</span>
+          <span class="kpi-pill">4B-RL-OOD: 6.9% → 66.3% OOD (9.6x jump · 0 hard violations)</span>
+          <span class="kpi-pill gold">95.7% IFEval · 0.0 pp Q8_0 GGUF drift</span>
+        </div>
+      </div>
+      <div class="meta"><span class="badge live">Live paper III</span><span class="badge">5,760 episodes</span><svg class="spark" id="spark-ss" viewBox="0 0 160 60" aria-hidden="true"></svg></div>
+    </article>
+    <article class="paper-row">
+      <div class="date">December 2026</div>
+      <div>
+        <h3><a href="environments/budgetops-rl.html">BudgetOps-RL v1.1.0: environment &amp; verifier specification</a></h3>
+        <p>Complete schema of the 6 in-memory SQLite tables, 12 priced tools across 4 cost tiers, 7 coupled multi-table parameter equations, negated change-freeze rules, and reproduction commands.</p>
+      </div>
+      <div class="meta"><span class="badge live">Audited v1.1.0</span><span class="badge">Specification</span></div>
+    </article>
+    <article class="paper-row">
+      <div class="date">December 2026</div>
+      <div>
+        <h3><a href="environments/schemashift-bench.html">SchemaShift-Bench v1.0.0: 3-DB environment, 10 tail anomalies &amp; 1:1 isomorphism specification</a></h3>
+        <p>Complete architecture of the three isolated in-memory SQLite databases, 8 priced tools, 10 composable long-tail (&gt; row 400) anomaly operators, five-gate multiset state verifier, and 6 disjoint ontologies.</p>
+      </div>
+      <div class="meta"><span class="badge live">Audited v1.0.0</span><span class="badge">Specification</span></div>
+    </article>
+    <article class="paper-row">
+      <div class="date">December 2026</div>
+      <div>
+        <h3><a href="environments/invariant-patch-rl.html">InvariantPatch-RL v1.0.0: disposable OS workers, 5-gate mutant verifier &amp; 8-topology specification</a></h3>
+        <p>Complete architecture of the one-shot OS-isolated Python workers, HMAC verdict pipe, AST abstract cost meter, 9 integer-credit tools, 10 composable defects, exhaustive 2<sup>|S|</sup> subset certifier, and ExternalBugBench-40.</p>
+      </div>
+      <div class="meta"><span class="badge live">Audited v1.0.0</span><span class="badge">Specification</span></div>
+    </article>
+    <article class="paper-row">
+      <div class="date">December 2026</div>
+      <div>
+        <h3><a href="methods.html#audit">Eight ways to cheat a reward, and how we check for them</a></h3>
+        <p>The automated anti-reward-hacking gate every Lydius environment passes before release, hydrated with current audit measurements and failure thresholds.</p>
+      </div>
+      <div class="meta"><span class="badge">Methods note</span></div>
+    </article>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <span id="footer-entity">Lydius is operated by SD TECH S.r.l., Rome, Italy.</span>
+    <span class="channels" id="footer-channels"></span>
+  </div>
+</footer>
+<script src="data/bundle.js"></script>
+<script src="episode.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

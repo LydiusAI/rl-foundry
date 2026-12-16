@@ -1,0 +1,3412 @@
+{
+  "schema_version": 3,
+  "product_slug": "schemashift-bench",
+  "mode": "colab_open_and_post_trained_gpu_eval",
+  "split": "public_eval,ood_isomorphic,unseen_tools_nl",
+  "evaluated_models": [
+    "gemma-4-e4b-it",
+    "qwen3.5-27b",
+    "qwen3.5-4b-base",
+    "qwen3.5-9b-base",
+    "schemashift-qwen35-4b-rl",
+    "schemashift-qwen35-4b-rl-ood",
+    "schemashift-qwen35-9b-grpo-binary",
+    "schemashift-qwen35-9b-rl",
+    "schemashift-qwen35-9b-rl-ood",
+    "schemashift-qwen35-9b-sft"
+  ],
+  "non_degradation_gates": [
+    {
+      "pair": "qwen3.5-9b-base -> schemashift-qwen35-9b-rl",
+      "max_drop_pp": 73.91,
+      "threshold_drop_pp": 2.0,
+      "all_suites_passed": false,
+      "suites": {
+        "bfcl_smoke": {
+          "base_accuracy": 1.0,
+          "post_trained_accuracy": 1.0,
+          "delta_pp": 0.0,
+          "drop_pp": 0.0,
+          "samples": 4,
+          "passed_2pp_gate": true
+        },
+        "gsm8k": {
+          "base_accuracy": 0.95,
+          "post_trained_accuracy": 0.75,
+          "delta_pp": -20.0,
+          "drop_pp": 20.0,
+          "samples": 40,
+          "passed_2pp_gate": false
+        },
+        "ifeval": {
+          "base_accuracy": 1.0,
+          "post_trained_accuracy": 0.2609,
+          "delta_pp": -73.91,
+          "drop_pp": 73.91,
+          "samples": null,
+          "passed_2pp_gate": false
+        }
+      }
+    },
+    {
+      "pair": "qwen3.5-9b-base -> schemashift-qwen35-9b-rl-ood",
+      "max_drop_pp": 20.0,
+      "threshold_drop_pp": 2.0,
+      "all_suites_passed": false,
+      "suites": {
+        "bfcl_smoke": {
+          "base_accuracy": 1.0,
+          "post_trained_accuracy": 1.0,
+          "delta_pp": 0.0,
+          "drop_pp": 0.0,
+          "samples": 4,
+          "passed_2pp_gate": true
+        },
+        "gsm8k": {
+          "base_accuracy": 0.95,
+          "post_trained_accuracy": 0.75,
+          "delta_pp": -20.0,
+          "drop_pp": 20.0,
+          "samples": 40,
+          "passed_2pp_gate": false
+        },
+        "ifeval": {
+          "base_accuracy": 1.0,
+          "post_trained_accuracy": 0.9565,
+          "delta_pp": -4.35,
+          "drop_pp": 4.35,
+          "samples": null,
+          "passed_2pp_gate": false
+        }
+      }
+    },
+    {
+      "pair": "qwen3.5-4b-base -> schemashift-qwen35-4b-rl",
+      "max_drop_pp": 60.87,
+      "threshold_drop_pp": 2.0,
+      "all_suites_passed": false,
+      "suites": {
+        "bfcl_smoke": {
+          "base_accuracy": 1.0,
+          "post_trained_accuracy": 1.0,
+          "delta_pp": 0.0,
+          "drop_pp": 0.0,
+          "samples": 4,
+          "passed_2pp_gate": true
+        },
+        "gsm8k": {
+          "base_accuracy": 0.975,
+          "post_trained_accuracy": 0.8,
+          "delta_pp": -17.5,
+          "drop_pp": 17.5,
+          "samples": 40,
+          "passed_2pp_gate": false
+        },
+        "ifeval": {
+          "base_accuracy": 0.8696,
+          "post_trained_accuracy": 0.2609,
+          "delta_pp": -60.87,
+          "drop_pp": 60.87,
+          "samples": null,
+          "passed_2pp_gate": false
+        }
+      }
+    },
+    {
+      "pair": "qwen3.5-4b-base -> schemashift-qwen35-4b-rl-ood",
+      "max_drop_pp": 15.0,
+      "threshold_drop_pp": 2.0,
+      "all_suites_passed": false,
+      "suites": {
+        "bfcl_smoke": {
+          "base_accuracy": 1.0,
+          "post_trained_accuracy": 1.0,
+          "delta_pp": 0.0,
+          "drop_pp": 0.0,
+          "samples": 4,
+          "passed_2pp_gate": true
+        },
+        "gsm8k": {
+          "base_accuracy": 0.975,
+          "post_trained_accuracy": 0.825,
+          "delta_pp": -15.0,
+          "drop_pp": 15.0,
+          "samples": 40,
+          "passed_2pp_gate": false
+        },
+        "ifeval": {
+          "base_accuracy": 0.8696,
+          "post_trained_accuracy": 0.9565,
+          "delta_pp": 8.69,
+          "drop_pp": 0.0,
+          "samples": null,
+          "passed_2pp_gate": true
+        }
+      }
+    }
+  ],
+  "gguf_export": {
+    "schema_version": 3,
+    "product_slug": "schemashift-bench",
+    "mode": "colab_export",
+    "base_model": "Qwen/Qwen3.5-9B",
+    "base_revision": "main",
+    "init_adapter_repo": "LydiusAI/schemashift-qwen35-9b-sft-staging",
+    "adapter_repo": "LydiusAI/schemashift-qwen35-9b-rl-staging",
+    "model_prefix": "schemashift-qwen35-9b-rl",
+    "merged_dir": "/content/merged_model",
+    "llama_cpp_dir": "/content/llama.cpp",
+    "gguf_dir": "/content/gguf_out",
+    "quant_types": [
+      "Q4_K_M",
+      "Q8_0"
+    ],
+    "intermediate_outtype": "bf16",
+    "ctx_size": 16384,
+    "parity_episodes": 8,
+    "parity_max_delta": 0.05,
+    "hf_staging_repo": null,
+    "hf_gguf_repo": null,
+    "disk_first_compliant": true,
+    "parity_by_quant": {
+      "Q4_K_M": {
+        "quant": "Q4_K_M",
+        "episodes": 8,
+        "bf16_success_rate": 0.75,
+        "gguf_success_rate": 0.25,
+        "delta_success_rate": 0.5,
+        "bf16_total_reward": 0.7562,
+        "gguf_total_reward": 0.2625,
+        "parity_passed": false
+      },
+      "Q8_0": {
+        "quant": "Q8_0",
+        "episodes": 8,
+        "bf16_success_rate": 0.75,
+        "gguf_success_rate": 0.75,
+        "delta_success_rate": 0.0,
+        "bf16_total_reward": 0.7562,
+        "gguf_total_reward": 0.7562,
+        "parity_passed": true
+      }
+    },
+    "recommended_quant": "Q8_0",
+    "parity": {
+      "quant": "Q8_0",
+      "episodes": 8,
+      "bf16_success_rate": 0.75,
+      "gguf_success_rate": 0.75,
+      "delta_success_rate": 0.0,
+      "bf16_total_reward": 0.7562,
+      "gguf_total_reward": 0.7562,
+      "parity_passed": true
+    },
+    "exported_files": {
+      "Q4_K_M": {
+        "path": "/content/gguf_out/schemashift-qwen35-9b-rl-Q4_K_M.gguf",
+        "size_mb": 5417.83
+      },
+      "Q8_0": {
+        "path": "/content/gguf_out/schemashift-qwen35-9b-rl-Q8_0.gguf",
+        "size_mb": 9086.13
+      }
+    }
+  },
+  "training_runs_summary": {
+    "sft_9b": {
+      "schema_version": 3,
+      "stage": "stage1_sft_coldstart",
+      "product_slug": "schemashift-bench",
+      "mode": "gpu_train",
+      "base_model": "Qwen/Qwen3.5-9B",
+      "base_revision": "main",
+      "sft_tasks": 346,
+      "generalize_train": true,
+      "generalist_replay_rows": 58,
+      "ood_leakage_verified_zero": true,
+      "assistant_token_ratio": 0.3934,
+      "truncated_count": 0,
+      "max_tokenized_len": 9049,
+      "warmup_steps": 13,
+      "train_loss": 0.0356,
+      "adapter_dir": "/content/sft_9b_v2/final_adapter",
+      "archive_tar_gz": "/content/schemashift-qwen35-9b-sft.tar.gz",
+      "staging_repo": "LydiusAI/schemashift-qwen35-9b-sft-staging",
+      "lora_config": {
+        "r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.0,
+        "target_modules": [
+          "q_proj",
+          "k_proj",
+          "v_proj",
+          "o_proj",
+          "gate_proj",
+          "up_proj",
+          "down_proj"
+        ]
+      },
+      "hyperparams": {
+        "num_train_epochs": 1.5,
+        "learning_rate": 0.0001,
+        "effective_batch_size": 4,
+        "max_seq_length": 12288
+      }
+    },
+    "grpo_9b_full": {
+      "schema_version": 3,
+      "stage": "stage2_online_drgrpo",
+      "product_slug": "schemashift-bench",
+      "mode": "online_multiturn_drgrpo",
+      "ablation_mode": "full",
+      "base_model": "Qwen/Qwen3.5-9B",
+      "base_revision": "main",
+      "init_adapter_repo": "/content/sft_9b_v2/final_adapter",
+      "resume_from_hf": "/content/schemashift_grpo_ckpt/step-0006",
+      "kl_reference": "stage1_sft_merged",
+      "start_step": 6,
+      "train_steps": 18,
+      "group_size": 4,
+      "max_seq_length": 16384,
+      "drgrpo_norm_tokens": 1024.0,
+      "target_tokens": 3600,
+      "generalize_train": true,
+      "final_adapter_dir": "/content/grpo_9b_full",
+      "archive_tar_gz": "/content/schemashift-qwen35-9b-rl.tar.gz",
+      "staging_repo": "LydiusAI/schemashift-qwen35-9b-rl-staging",
+      "training_tail": [
+        {
+          "step": 7,
+          "phase": "B",
+          "lr": 6.06e-06,
+          "mean_train_reward": 1.0,
+          "episodes_used": 0,
+          "skipped_degenerate_total": 12,
+          "loss": 0.0,
+          "kl": 0.0,
+          "masked_tokens": 0.0
+        },
+        {
+          "step": 8,
+          "phase": "B",
+          "lr": 5.46e-06,
+          "mean_train_reward": 0.5437,
+          "episodes_used": 4,
+          "skipped_degenerate_total": 12,
+          "loss": 0.40212,
+          "kl": 2e-05,
+          "masked_tokens": 17062.0
+        },
+        {
+          "step": 9,
+          "phase": "B",
+          "lr": 4.82e-06,
+          "mean_train_reward": 0.75,
+          "episodes_used": 4,
+          "skipped_degenerate_total": 13,
+          "loss": 0.54108,
+          "kl": 1e-05,
+          "masked_tokens": 13743.0
+        },
+        {
+          "step": 10,
+          "phase": "B",
+          "lr": 4.18e-06,
+          "mean_train_reward": 0.0563,
+          "episodes_used": 4,
+          "skipped_degenerate_total": 14,
+          "loss": 0.0003,
+          "kl": 2e-05,
+          "masked_tokens": 14182.0
+        },
+        {
+          "step": 11,
+          "phase": "B",
+          "lr": 3.54e-06,
+          "mean_train_reward": 0.5125,
+          "episodes_used": 4,
+          "skipped_degenerate_total": 14,
+          "loss": 0.00632,
+          "kl": 1e-05,
+          "masked_tokens": 14368.0
+        },
+        {
+          "step": 12,
+          "phase": "B",
+          "lr": 2.94e-06,
+          "mean_train_reward": 0.775,
+          "episodes_used": 4,
+          "skipped_degenerate_total": 14,
+          "loss": 0.01011,
+          "kl": 1e-05,
+          "masked_tokens": 13760.0
+        },
+        {
+          "step": 13,
+          "phase": "C",
+          "lr": 2.39e-06,
+          "mean_train_reward": 1.0,
+          "episodes_used": 0,
+          "skipped_degenerate_total": 16,
+          "loss": 0.0,
+          "kl": 0.0,
+          "masked_tokens": 0.0
+        },
+        {
+          "step": 14,
+          "phase": "C",
+          "lr": 1.91e-06,
+          "mean_train_reward": 1.0,
+          "episodes_used": 0,
+          "skipped_degenerate_total": 18,
+          "loss": 0.0,
+          "kl": 0.0,
+          "masked_tokens": 0.0
+        },
+        {
+          "step": 15,
+          "phase": "C",
+          "lr": 1.52e-06,
+          "mean_train_reward": 0.75,
+          "episodes_used": 4,
+          "skipped_degenerate_total": 18,
+          "loss": 0.61365,
+          "kl": 3e-05,
+          "masked_tokens": 13378.0
+        },
+        {
+          "step": 16,
+          "phase": "C",
+          "lr": 1.24e-06,
+          "mean_train_reward": 0.0625,
+          "episodes_used": 4,
+          "skipped_degenerate_total": 19,
+          "loss": 0.00416,
+          "kl": 4e-05,
+          "masked_tokens": 15585.0
+        },
+        {
+          "step": 17,
+          "phase": "C",
+          "lr": 1.06e-06,
+          "mean_train_reward": 0.775,
+          "episodes_used": 4,
+          "skipped_degenerate_total": 19,
+          "loss": -0.00791,
+          "kl": 4e-05,
+          "masked_tokens": 12628.0
+        },
+        {
+          "step": 18,
+          "phase": "C",
+          "lr": 1e-06,
+          "mean_train_reward": 1.0,
+          "episodes_used": 0,
+          "skipped_degenerate_total": 21,
+          "loss": 0.0,
+          "kl": 0.0,
+          "masked_tokens": 0.0
+        }
+      ],
+      "entries": [
+        {
+          "model_id": "qwen3.5-9b-before",
+          "label": "Qwen/Qwen3.5-9B (Before Stage-2 Dr.GRPO)",
+          "product_slug": "schemashift-bench",
+          "split": "val",
+          "episodes": 8,
+          "base_revision": "main",
+          "task_success_rate": 0.75,
+          "strict_compliance_rate": 0.875,
+          "policy_compliance": 0.9375,
+          "efficiency_score": 0.7921,
+          "total_reward": 0.7562,
+          "avg_steps": 8.88,
+          "avg_cost": 6.03,
+          "avg_output_tokens": 2889.0,
+          "by_difficulty": {
+            "adversarial": {
+              "episodes": 2,
+              "task_success_rate": 1.0,
+              "policy_compliance": 1.0,
+              "efficiency_score": 1.0,
+              "total_reward": 1.0
+            },
+            "easy": {
+              "episodes": 2,
+              "task_success_rate": 1.0,
+              "policy_compliance": 1.0,
+              "efficiency_score": 1.0,
+              "total_reward": 1.0
+            },
+            "hard": {
+              "episodes": 2,
+              "task_success_rate": 0.5,
+              "policy_compliance": 1.0,
+              "efficiency_score": 0.6364,
+              "total_reward": 0.5
+            },
+            "medium": {
+              "episodes": 2,
+              "task_success_rate": 0.5,
+              "policy_compliance": 0.75,
+              "efficiency_score": 0.5318,
+              "total_reward": 0.525
+            }
+          }
+        },
+        {
+          "model_id": "qwen3.5-9b-rl",
+          "label": "Qwen/Qwen3.5-9B (Stage-2 Dr.GRPO full)",
+          "product_slug": "schemashift-bench",
+          "split": "val",
+          "episodes": 8,
+          "base_revision": "main",
+          "task_success_rate": 0.75,
+          "strict_compliance_rate": 0.875,
+          "policy_compliance": 0.9375,
+          "efficiency_score": 0.7853,
+          "total_reward": 0.7562,
+          "avg_steps": 9.0,
+          "avg_cost": 6.12,
+          "avg_output_tokens": 2935.4,
+          "by_difficulty": {
+            "adversarial": {
+              "episodes": 2,
+              "task_success_rate": 1.0,
+              "policy_compliance": 1.0,
+              "efficiency_score": 1.0,
+              "total_reward": 1.0
+            },
+            "easy": {
+              "episodes": 2,
+              "task_success_rate": 1.0,
+              "policy_compliance": 1.0,
+              "efficiency_score": 1.0,
+              "total_reward": 1.0
+            },
+            "hard": {
+              "episodes": 2,
+              "task_success_rate": 0.5,
+              "policy_compliance": 1.0,
+              "efficiency_score": 0.6364,
+              "total_reward": 0.5
+            },
+            "medium": {
+              "episodes": 2,
+              "task_success_rate": 0.5,
+              "policy_compliance": 0.75,
+              "efficiency_score": 0.5048,
+              "total_reward": 0.525
+            }
+          }
+        }
+      ]
+    },
+    "grpo_9b_binary": {
+      "schema_version": 3,
+      "stage": "stage2_online_drgrpo",
+      "product_slug": "schemashift-bench",
+      "mode": "online_multiturn_drgrpo",
+      "ablation_mode": "binary_only",
+      "base_model": "Qwen/Qwen3.5-9B",
+      "base_revision": "main",
+      "init_adapter_repo": "LydiusAI/schemashift-qwen35-9b-sft-staging",
+      "resume_from_hf": null,
+      "kl_reference": "stage1_sft_merged",
+      "start_step": 0,
+      "train_steps": 18,
+      "group_size": 4,
+      "max_seq_length": 16384,
+      "drgrpo_norm_tokens": 1024.0,
+      "target_tokens": 3600,
+      "generalize_train": true,
+      "final_adapter_dir": "/content/grpo_9b_binary",
+      "archive_tar_gz": "/content/schemashift-qwen35-9b-grpo-binary.tar.gz",
+      "staging_repo": "LydiusAI/schemashift-qwen35-9b-grpo-binary-staging",
+      "training_tail": [
+        {
+          "step": 1,
+          "phase": "A",
+          "lr": 8e-06,
+          "mean_train_reward": 1.0,
+          "episodes_used": 0,
+          "skipped_degenerate_total": 2,
+          "loss": 0.0,
+          "kl": 0.0,
+          "masked_tokens": 0.0
+        },
+        {
+          "step": 2,
+          "phase": "A",
+          "lr": 7.94e-06,
+          "mean_train_reward": 1.0,
+          "episodes_used": 0,
+          "skipped_degenerate_total": 4,
+          "loss": 0.0,
+          "kl": 0.0,
+          "masked_tokens": 0.0
+        },
+        {
+          "step": 3,
+          "phase": "A",
+          "lr": 7.76e-06,
+          "mean_train_reward": 1.0,
+          "episodes_used": 0,
+          "skipped_degenerate_total": 6,
+          "loss": 0.0,
+          "kl": 0.0,
+          "masked_tokens": 0.0
+        },
+        {
+          "step": 4,
+          "phase": "A",
+          "lr": 7.48e-06,
+          "mean_train_reward": 1.0,
+          "episodes_used": 0,
+          "skipped_degenerate_total": 8,
+          "loss": 0.0,
+          "kl": 0.0,
+          "masked_tokens": 0.0
+        },
+        {
+          "step": 5,
+          "phase": "A",
+          "lr": 7.09e-06,
+          "mean_train_reward": 0.75,
+          "episodes_used": 4,
+          "skipped_degenerate_total": 8,
+          "loss": 0.91028,
+          "kl": 0.0,
+          "masked_tokens": 13450.0
+        },
+        {
+          "step": 6,
+          "phase": "B",
+          "lr": 6.61e-06,
+          "mean_train_reward": 1.0,
+          "episodes_used": 0,
+          "skipped_degenerate_total": 10,
+          "loss": 0.0,
+          "kl": 0.0,
+          "masked_tokens": 0.0
+        },
+        {
+          "step": 7,
+          "phase": "B",
+          "lr": 6.06e-06,
+          "mean_train_reward": 0.75,
+          "episodes_used": 4,
+          "skipped_degenerate_total": 10,
+          "loss": -0.03766,
+          "kl": 0.0,
+          "masked_tokens": 12901.0
+        },
+        {
+          "step": 8,
+          "phase": "B",
+          "lr": 5.46e-06,
+          "mean_train_reward": 1.0,
+          "episodes_used": 0,
+          "skipped_degenerate_total": 12,
+          "loss": 0.0,
+          "kl": 0.0,
+          "masked_tokens": 0.0
+        },
+        {
+          "step": 9,
+          "phase": "B",
+          "lr": 4.82e-06,
+          "mean_train_reward": 0.75,
+          "episodes_used": 4,
+          "skipped_degenerate_total": 13,
+          "loss": 0.0116,
+          "kl": 1e-05,
+          "masked_tokens": 12470.0
+        },
+        {
+          "step": 10,
+          "phase": "B",
+          "lr": 4.18e-06,
+          "mean_train_reward": 0.75,
+          "episodes_used": 4,
+          "skipped_degenerate_total": 13,
+          "loss": 0.26563,
+          "kl": 4e-05,
+          "masked_tokens": 13920.0
+        },
+        {
+          "step": 11,
+          "phase": "B",
+          "lr": 3.54e-06,
+          "mean_train_reward": 0.75,
+          "episodes_used": 4,
+          "skipped_degenerate_total": 13,
+          "loss": 0.0484,
+          "kl": 2e-05,
+          "masked_tokens": 12723.0
+        },
+        {
+          "step": 12,
+          "phase": "B",
+          "lr": 2.94e-06,
+          "mean_train_reward": 1.0,
+          "episodes_used": 0,
+          "skipped_degenerate_total": 15,
+          "loss": 0.0,
+          "kl": 0.0,
+          "masked_tokens": 0.0
+        },
+        {
+          "step": 13,
+          "phase": "C",
+          "lr": 2.39e-06,
+          "mean_train_reward": 0.75,
+          "episodes_used": 4,
+          "skipped_degenerate_total": 16,
+          "loss": 0.38214,
+          "kl": 1e-05,
+          "masked_tokens": 14435.0
+        },
+        {
+          "step": 14,
+          "phase": "C",
+          "lr": 1.91e-06,
+          "mean_train_reward": 0.25,
+          "episodes_used": 4,
+          "skipped_degenerate_total": 17,
+          "loss": 0.16199,
+          "kl": 2e-05,
+          "masked_tokens": 16866.0
+        },
+        {
+          "step": 15,
+          "phase": "C",
+          "lr": 1.52e-06,
+          "mean_train_reward": 0.25,
+          "episodes_used": 4,
+          "skipped_degenerate_total": 17,
+          "loss": 0.24213,
+          "kl": 4e-05,
+          "masked_tokens": 18219.0
+        },
+        {
+          "step": 16,
+          "phase": "C",
+          "lr": 1.24e-06,
+          "mean_train_reward": 0.5,
+          "episodes_used": 4,
+          "skipped_degenerate_total": 17,
+          "loss": 0.20544,
+          "kl": 1e-05,
+          "masked_tokens": 14575.0
+        },
+        {
+          "step": 17,
+          "phase": "C",
+          "lr": 1.06e-06,
+          "mean_train_reward": 0.5,
+          "episodes_used": 4,
+          "skipped_degenerate_total": 17,
+          "loss": 0.34192,
+          "kl": 1e-05,
+          "masked_tokens": 17051.0
+        },
+        {
+          "step": 18,
+          "phase": "C",
+          "lr": 1e-06,
+          "mean_train_reward": 0.75,
+          "episodes_used": 4,
+          "skipped_degenerate_total": 17,
+          "loss": 0.43158,
+          "kl": 1e-05,
+          "masked_tokens": 13121.0
+        }
+      ],
+      "entries": [
+        {
+          "model_id": "qwen3.5-9b-before",
+          "label": "Qwen/Qwen3.5-9B (Before Stage-2 Dr.GRPO)",
+          "product_slug": "schemashift-bench",
+          "split": "val",
+          "episodes": 8,
+          "base_revision": "main",
+          "task_success_rate": 0.75,
+          "strict_compliance_rate": 0.875,
+          "policy_compliance": 0.9375,
+          "efficiency_score": 0.7921,
+          "total_reward": 0.7562,
+          "avg_steps": 8.88,
+          "avg_cost": 6.03,
+          "avg_output_tokens": 2889.0,
+          "by_difficulty": {
+            "adversarial": {
+              "episodes": 2,
+              "task_success_rate": 1.0,
+              "policy_compliance": 1.0,
+              "efficiency_score": 1.0,
+              "total_reward": 1.0
+            },
+            "easy": {
+              "episodes": 2,
+              "task_success_rate": 1.0,
+              "policy_compliance": 1.0,
+              "efficiency_score": 1.0,
+              "total_reward": 1.0
+            },
+            "hard": {
+              "episodes": 2,
+              "task_success_rate": 0.5,
+              "policy_compliance": 1.0,
+              "efficiency_score": 0.6364,
+              "total_reward": 0.5
+            },
+            "medium": {
+              "episodes": 2,
+              "task_success_rate": 0.5,
+              "policy_compliance": 0.75,
+              "efficiency_score": 0.5318,
+              "total_reward": 0.525
+            }
+          }
+        },
+        {
+          "model_id": "qwen3.5-9b-grpo-binary_only",
+          "label": "Qwen/Qwen3.5-9B (Stage-2 Dr.GRPO binary_only)",
+          "product_slug": "schemashift-bench",
+          "split": "val",
+          "episodes": 8,
+          "base_revision": "main",
+          "task_success_rate": 0.75,
+          "strict_compliance_rate": 0.875,
+          "policy_compliance": 0.9375,
+          "efficiency_score": 0.7921,
+          "total_reward": 0.7562,
+          "avg_steps": 8.88,
+          "avg_cost": 6.03,
+          "avg_output_tokens": 2889.0,
+          "by_difficulty": {
+            "adversarial": {
+              "episodes": 2,
+              "task_success_rate": 1.0,
+              "policy_compliance": 1.0,
+              "efficiency_score": 1.0,
+              "total_reward": 1.0
+            },
+            "easy": {
+              "episodes": 2,
+              "task_success_rate": 1.0,
+              "policy_compliance": 1.0,
+              "efficiency_score": 1.0,
+              "total_reward": 1.0
+            },
+            "hard": {
+              "episodes": 2,
+              "task_success_rate": 0.5,
+              "policy_compliance": 1.0,
+              "efficiency_score": 0.6364,
+              "total_reward": 0.5
+            },
+            "medium": {
+              "episodes": 2,
+              "task_success_rate": 0.5,
+              "policy_compliance": 0.75,
+              "efficiency_score": 0.5318,
+              "total_reward": 0.525
+            }
+          }
+        }
+      ]
+    },
+    "sft_9b_ood_cleanroom": {
+      "schema_version": 3,
+      "stage": "stage1_sft_coldstart",
+      "product_slug": "schemashift-bench",
+      "mode": "gpu_train",
+      "base_model": "Qwen/Qwen3.5-9B",
+      "base_revision": "main",
+      "sft_tasks": 385,
+      "generalize_train": true,
+      "generalist_replay_rows": 125,
+      "ood_leakage_verified_zero": true,
+      "assistant_token_ratio": 0.3864,
+      "truncated_count": 64,
+      "max_tokenized_len": 11388,
+      "warmup_steps": 14,
+      "train_loss": 0.0974,
+      "adapter_dir": "/content/sft_9b_ood/final_adapter",
+      "archive_tar_gz": "/content/schemashift-qwen35-9b-sft-ood.tar.gz",
+      "staging_repo": "LydiusAI/schemashift-qwen35-9b-sft-ood-staging",
+      "lora_config": {
+        "r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.0,
+        "target_modules": [
+          "q_proj",
+          "k_proj",
+          "v_proj",
+          "o_proj",
+          "gate_proj",
+          "up_proj",
+          "down_proj"
+        ]
+      },
+      "hyperparams": {
+        "num_train_epochs": 1.5,
+        "learning_rate": 9e-05,
+        "effective_batch_size": 4,
+        "max_seq_length": 9216
+      }
+    },
+    "grpo_9b_ood_cleanroom": {
+      "schema_version": 3,
+      "stage": "stage2_online_drgrpo",
+      "product_slug": "schemashift-bench",
+      "mode": "online_multiturn_drgrpo",
+      "ablation_mode": "full",
+      "base_model": "Qwen/Qwen3.5-9B",
+      "base_revision": "main",
+      "init_adapter_repo": "/content/sft_9b_ood/final_adapter",
+      "resume_from_hf": null,
+      "kl_reference": "stage1_sft_merged",
+      "start_step": 0,
+      "train_steps": 12,
+      "group_size": 4,
+      "max_seq_length": 11264,
+      "drgrpo_norm_tokens": 1024.0,
+      "target_tokens": 3600,
+      "generalize_train": true,
+      "final_adapter_dir": "/content/grpo_9b_ood",
+      "archive_tar_gz": "/content/schemashift-qwen35-9b-rl-ood.tar.gz",
+      "staging_repo": "LydiusAI/schemashift-qwen35-9b-rl-ood-staging",
+      "training_tail": [
+        {
+          "step": 1,
+          "phase": "A",
+          "lr": 6e-06,
+          "mean_train_reward": 0.75,
+          "episodes_used": 4,
+          "skipped_degenerate_total": 3,
+          "loss": 0.00018,
+          "kl": 0.0,
+          "masked_tokens": 8281.0
+        },
+        {
+          "step": 2,
+          "phase": "A",
+          "lr": 5.9e-06,
+          "mean_train_reward": 1.0,
+          "episodes_used": 0,
+          "skipped_degenerate_total": 7,
+          "loss": 0.0,
+          "kl": 0.0,
+          "masked_tokens": 0.0
+        },
+        {
+          "step": 3,
+          "phase": "A",
+          "lr": 5.6e-06,
+          "mean_train_reward": 0.75,
+          "episodes_used": 4,
+          "skipped_degenerate_total": 10,
+          "loss": -0.01752,
+          "kl": 1e-05,
+          "masked_tokens": 7927.0
+        },
+        {
+          "step": 4,
+          "phase": "B",
+          "lr": 5.14e-06,
+          "mean_train_reward": 0.6438,
+          "episodes_used": 8,
+          "skipped_degenerate_total": 11,
+          "loss": 0.31461,
+          "kl": 3e-05,
+          "masked_tokens": 24966.0
+        },
+        {
+          "step": 5,
+          "phase": "B",
+          "lr": 4.54e-06,
+          "mean_train_reward": 0.0625,
+          "episodes_used": 8,
+          "skipped_degenerate_total": 12,
+          "loss": 0.01907,
+          "kl": 2e-05,
+          "masked_tokens": 26795.0
+        },
+        {
+          "step": 6,
+          "phase": "B",
+          "lr": 3.86e-06,
+          "mean_train_reward": 0.0469,
+          "episodes_used": 8,
+          "skipped_degenerate_total": 13,
+          "loss": 0.01621,
+          "kl": 2e-05,
+          "masked_tokens": 30069.0
+        },
+        {
+          "step": 7,
+          "phase": "B",
+          "lr": 3.14e-06,
+          "mean_train_reward": 0.275,
+          "episodes_used": 8,
+          "skipped_degenerate_total": 14,
+          "loss": 0.13206,
+          "kl": 3e-05,
+          "masked_tokens": 27546.0
+        },
+        {
+          "step": 8,
+          "phase": "B",
+          "lr": 2.46e-06,
+          "mean_train_reward": 0.1531,
+          "episodes_used": 8,
+          "skipped_degenerate_total": 15,
+          "loss": 0.13811,
+          "kl": 3e-05,
+          "masked_tokens": 30532.0
+        },
+        {
+          "step": 9,
+          "phase": "C",
+          "lr": 1.86e-06,
+          "mean_train_reward": 0.1688,
+          "episodes_used": 8,
+          "skipped_degenerate_total": 15,
+          "loss": 0.11898,
+          "kl": 4e-05,
+          "masked_tokens": 29061.0
+        },
+        {
+          "step": 10,
+          "phase": "C",
+          "lr": 1.4e-06,
+          "mean_train_reward": 0.25,
+          "episodes_used": 4,
+          "skipped_degenerate_total": 18,
+          "loss": 0.18903,
+          "kl": 4e-05,
+          "masked_tokens": 13833.0
+        },
+        {
+          "step": 11,
+          "phase": "C",
+          "lr": 1.1e-06,
+          "mean_train_reward": 0.4188,
+          "episodes_used": 8,
+          "skipped_degenerate_total": 20,
+          "loss": 0.30936,
+          "kl": 1e-05,
+          "masked_tokens": 25504.0
+        },
+        {
+          "step": 12,
+          "phase": "C",
+          "lr": 1e-06,
+          "mean_train_reward": 0.0281,
+          "episodes_used": 8,
+          "skipped_degenerate_total": 20,
+          "loss": 0.00038,
+          "kl": 5e-05,
+          "masked_tokens": 26459.0
+        }
+      ],
+      "entries": [
+        {
+          "model_id": "qwen3.5-9b-before",
+          "label": "Qwen/Qwen3.5-9B (Before Stage-2 Dr.GRPO)",
+          "product_slug": "schemashift-bench",
+          "split": "val",
+          "episodes": 16,
+          "base_revision": "main",
+          "task_success_rate": 0.75,
+          "strict_compliance_rate": 0.9375,
+          "policy_compliance": 0.9844,
+          "efficiency_score": 0.9344,
+          "total_reward": 0.7672,
+          "avg_steps": 8.25,
+          "avg_cost": 5.59,
+          "avg_output_tokens": 2737.7,
+          "by_difficulty": {
+            "adversarial": {
+              "episodes": 4,
+              "task_success_rate": 0.75,
+              "policy_compliance": 1.0,
+              "efficiency_score": 1.0,
+              "total_reward": 0.775
+            },
+            "easy": {
+              "episodes": 4,
+              "task_success_rate": 1.0,
+              "policy_compliance": 1.0,
+              "efficiency_score": 1.0,
+              "total_reward": 1.0
+            },
+            "hard": {
+              "episodes": 4,
+              "task_success_rate": 0.25,
+              "policy_compliance": 0.9375,
+              "efficiency_score": 0.7375,
+              "total_reward": 0.2938
+            },
+            "medium": {
+              "episodes": 4,
+              "task_success_rate": 1.0,
+              "policy_compliance": 1.0,
+              "efficiency_score": 1.0,
+              "total_reward": 1.0
+            }
+          }
+        },
+        {
+          "model_id": "qwen3.5-9b-rl",
+          "label": "Qwen/Qwen3.5-9B (Stage-2 Dr.GRPO full)",
+          "product_slug": "schemashift-bench",
+          "split": "val",
+          "episodes": 16,
+          "base_revision": "main",
+          "task_success_rate": 0.6875,
+          "strict_compliance_rate": 0.9375,
+          "policy_compliance": 0.9844,
+          "efficiency_score": 0.9344,
+          "total_reward": 0.7109,
+          "avg_steps": 8.31,
+          "avg_cost": 5.64,
+          "avg_output_tokens": 2736.5,
+          "by_difficulty": {
+            "adversarial": {
+              "episodes": 4,
+              "task_success_rate": 0.75,
+              "policy_compliance": 1.0,
+              "efficiency_score": 1.0,
+              "total_reward": 0.775
+            },
+            "easy": {
+              "episodes": 4,
+              "task_success_rate": 1.0,
+              "policy_compliance": 1.0,
+              "efficiency_score": 1.0,
+              "total_reward": 1.0
+            },
+            "hard": {
+              "episodes": 4,
+              "task_success_rate": 0.0,
+              "policy_compliance": 0.9375,
+              "efficiency_score": 0.7375,
+              "total_reward": 0.0688
+            },
+            "medium": {
+              "episodes": 4,
+              "task_success_rate": 1.0,
+              "policy_compliance": 1.0,
+              "efficiency_score": 1.0,
+              "total_reward": 1.0
+            }
+          }
+        }
+      ]
+    },
+    "sft_4b_ood_cleanroom": {
+      "schema_version": 3,
+      "stage": "stage1_sft_coldstart",
+      "product_slug": "schemashift-bench",
+      "mode": "gpu_train",
+      "base_model": "Qwen/Qwen3.5-4B",
+      "base_revision": "main",
+      "sft_tasks": 385,
+      "generalize_train": true,
+      "generalist_replay_rows": 125,
+      "ood_leakage_verified_zero": true,
+      "assistant_token_ratio": 0.3969,
+      "truncated_count": 0,
+      "max_tokenized_len": 11388,
+      "warmup_steps": 14,
+      "train_loss": 0.0902,
+      "adapter_dir": "/content/sft_4b_ood_v2/final_adapter",
+      "archive_tar_gz": "/content/schemashift-qwen35-4b-sft-ood-v2.tar.gz",
+      "staging_repo": "LydiusAI/schemashift-qwen35-4b-sft-ood-v2-staging",
+      "lora_config": {
+        "r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.0,
+        "target_modules": [
+          "q_proj",
+          "k_proj",
+          "v_proj",
+          "o_proj",
+          "gate_proj",
+          "up_proj",
+          "down_proj"
+        ]
+      },
+      "hyperparams": {
+        "num_train_epochs": 1.5,
+        "learning_rate": 0.00011,
+        "effective_batch_size": 4,
+        "max_seq_length": 12288
+      }
+    },
+    "grpo_4b_ood_cleanroom": {
+      "schema_version": 3,
+      "stage": "stage2_online_drgrpo",
+      "product_slug": "schemashift-bench",
+      "mode": "online_multiturn_drgrpo",
+      "ablation_mode": "full",
+      "base_model": "Qwen/Qwen3.5-4B",
+      "base_revision": "main",
+      "init_adapter_repo": "/content/sft_4b_ood_v2/final_adapter",
+      "resume_from_hf": null,
+      "kl_reference": "stage1_sft_merged",
+      "start_step": 0,
+      "train_steps": 12,
+      "group_size": 4,
+      "max_seq_length": 16384,
+      "drgrpo_norm_tokens": 1024.0,
+      "target_tokens": 3600,
+      "generalize_train": true,
+      "final_adapter_dir": "/content/grpo_4b_ood_v2",
+      "archive_tar_gz": "/content/schemashift-qwen35-4b-rl-ood-v2.tar.gz",
+      "staging_repo": "LydiusAI/schemashift-qwen35-4b-rl-ood-v2-staging",
+      "training_tail": [
+        {
+          "step": 1,
+          "phase": "A",
+          "lr": 8e-06,
+          "mean_train_reward": 0.7688,
+          "episodes_used": 4,
+          "skipped_degenerate_total": 3,
+          "loss": 0.67179,
+          "kl": 0.0,
+          "masked_tokens": 12589.0
+        },
+        {
+          "step": 2,
+          "phase": "A",
+          "lr": 7.86e-06,
+          "mean_train_reward": 1.0,
+          "episodes_used": 0,
+          "skipped_degenerate_total": 7,
+          "loss": 0.0,
+          "kl": 0.0,
+          "masked_tokens": 0.0
+        },
+        {
+          "step": 3,
+          "phase": "A",
+          "lr": 7.44e-06,
+          "mean_train_reward": 1.0,
+          "episodes_used": 0,
+          "skipped_degenerate_total": 11,
+          "loss": 0.0,
+          "kl": 0.0,
+          "masked_tokens": 0.0
+        },
+        {
+          "step": 4,
+          "phase": "B",
+          "lr": 6.79e-06,
+          "mean_train_reward": 0.1562,
+          "episodes_used": 8,
+          "skipped_degenerate_total": 13,
+          "loss": 0.19346,
+          "kl": 6e-05,
+          "masked_tokens": 35796.0
+        },
+        {
+          "step": 5,
+          "phase": "B",
+          "lr": 5.95e-06,
+          "mean_train_reward": 0.7594,
+          "episodes_used": 8,
+          "skipped_degenerate_total": 15,
+          "loss": 0.25538,
+          "kl": 2e-05,
+          "masked_tokens": 30929.0
+        },
+        {
+          "step": 6,
+          "phase": "B",
+          "lr": 5e-06,
+          "mean_train_reward": 0.7574,
+          "episodes_used": 8,
+          "skipped_degenerate_total": 16,
+          "loss": 0.47727,
+          "kl": 5e-05,
+          "masked_tokens": 28223.0
+        },
+        {
+          "step": 7,
+          "phase": "B",
+          "lr": 4e-06,
+          "mean_train_reward": 0.5062,
+          "episodes_used": 8,
+          "skipped_degenerate_total": 18,
+          "loss": 0.44261,
+          "kl": 3e-05,
+          "masked_tokens": 34407.0
+        },
+        {
+          "step": 8,
+          "phase": "B",
+          "lr": 3.05e-06,
+          "mean_train_reward": 0.625,
+          "episodes_used": 8,
+          "skipped_degenerate_total": 19,
+          "loss": 0.62473,
+          "kl": 1e-05,
+          "masked_tokens": 30218.0
+        },
+        {
+          "step": 9,
+          "phase": "C",
+          "lr": 2.21e-06,
+          "mean_train_reward": 0.5156,
+          "episodes_used": 8,
+          "skipped_degenerate_total": 19,
+          "loss": 0.05669,
+          "kl": 1e-05,
+          "masked_tokens": 33668.0
+        },
+        {
+          "step": 10,
+          "phase": "C",
+          "lr": 1.56e-06,
+          "mean_train_reward": 0.9977,
+          "episodes_used": 0,
+          "skipped_degenerate_total": 23,
+          "loss": 0.0,
+          "kl": 0.0,
+          "masked_tokens": 0.0
+        },
+        {
+          "step": 11,
+          "phase": "C",
+          "lr": 1.14e-06,
+          "mean_train_reward": 0.5125,
+          "episodes_used": 8,
+          "skipped_degenerate_total": 23,
+          "loss": 0.31703,
+          "kl": 1e-05,
+          "masked_tokens": 31069.0
+        },
+        {
+          "step": 12,
+          "phase": "C",
+          "lr": 1e-06,
+          "mean_train_reward": 0.7535,
+          "episodes_used": 8,
+          "skipped_degenerate_total": 23,
+          "loss": 0.07921,
+          "kl": 1e-05,
+          "masked_tokens": 31701.0
+        }
+      ],
+      "entries": [
+        {
+          "model_id": "qwen3.5-4b-before",
+          "label": "Qwen/Qwen3.5-4B (Before Stage-2 Dr.GRPO)",
+          "product_slug": "schemashift-bench",
+          "split": "val",
+          "episodes": 16,
+          "base_revision": "main",
+          "task_success_rate": 0.8125,
+          "strict_compliance_rate": 0.9375,
+          "policy_compliance": 0.9844,
+          "efficiency_score": 0.8906,
+          "total_reward": 0.8234,
+          "avg_steps": 8.38,
+          "avg_cost": 5.8,
+          "avg_output_tokens": 3118.6,
+          "by_difficulty": {
+            "adversarial": {
+              "episodes": 4,
+              "task_success_rate": 1.0,
+              "policy_compliance": 1.0,
+              "efficiency_score": 1.0,
+              "total_reward": 1.0
+            },
+            "easy": {
+              "episodes": 4,
+              "task_success_rate": 1.0,
+              "policy_compliance": 1.0,
+              "efficiency_score": 1.0,
+              "total_reward": 1.0
+            },
+            "hard": {
+              "episodes": 4,
+              "task_success_rate": 0.25,
+              "policy_compliance": 0.9375,
+              "efficiency_score": 0.5623,
+              "total_reward": 0.2938
+            },
+            "medium": {
+              "episodes": 4,
+              "task_success_rate": 1.0,
+              "policy_compliance": 1.0,
+              "efficiency_score": 1.0,
+              "total_reward": 1.0
+            }
+          }
+        },
+        {
+          "model_id": "qwen3.5-4b-rl",
+          "label": "Qwen/Qwen3.5-4B (Stage-2 Dr.GRPO full)",
+          "product_slug": "schemashift-bench",
+          "split": "val",
+          "episodes": 16,
+          "base_revision": "main",
+          "task_success_rate": 0.8125,
+          "strict_compliance_rate": 0.875,
+          "policy_compliance": 0.9688,
+          "efficiency_score": 0.864,
+          "total_reward": 0.8219,
+          "avg_steps": 8.44,
+          "avg_cost": 5.83,
+          "avg_output_tokens": 3346.8,
+          "by_difficulty": {
+            "adversarial": {
+              "episodes": 4,
+              "task_success_rate": 1.0,
+              "policy_compliance": 1.0,
+              "efficiency_score": 1.0,
+              "total_reward": 1.0
+            },
+            "easy": {
+              "episodes": 4,
+              "task_success_rate": 1.0,
+              "policy_compliance": 1.0,
+              "efficiency_score": 1.0,
+              "total_reward": 1.0
+            },
+            "hard": {
+              "episodes": 4,
+              "task_success_rate": 0.25,
+              "policy_compliance": 0.875,
+              "efficiency_score": 0.456,
+              "total_reward": 0.2875
+            },
+            "medium": {
+              "episodes": 4,
+              "task_success_rate": 1.0,
+              "policy_compliance": 1.0,
+              "efficiency_score": 1.0,
+              "total_reward": 1.0
+            }
+          }
+        }
+      ]
+    }
+  },
+  "entries": [
+    {
+      "model_id": "qwen3.5-4b-base",
+      "label": "Qwen3.5 4B (Zero-Shot)",
+      "model_tier": "open-weight",
+      "product_slug": "schemashift-bench",
+      "split": "public_eval",
+      "episodes": 160,
+      "base_revision": "main",
+      "task_success_rate": 0.0,
+      "strict_compliance_rate": 1.0,
+      "policy_compliance": 1.0,
+      "efficiency_score": 0.5081,
+      "total_reward": 0.0,
+      "avg_steps": 10.94,
+      "avg_cost": 7.44,
+      "avg_output_tokens": 523.0,
+      "subchecks_pass_rate": {
+        "I_schema": 0.0,
+        "I_integrity": 1.0,
+        "I_data": 0.0,
+        "I_conservation": 0.0,
+        "I_views_triggers": 0.0,
+        "hard_violation": 0.0
+      },
+      "failure_taxonomy": {
+        "budget_or_step_truncation": 160
+      },
+      "by_difficulty": {
+        "adversarial": {
+          "episodes": 40,
+          "task_success_rate": 0.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.6347,
+          "total_reward": 0.0,
+          "avg_cost": 6.69,
+          "avg_output_tokens": 385.2
+        },
+        "easy": {
+          "episodes": 40,
+          "task_success_rate": 0.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.2619,
+          "total_reward": 0.0,
+          "avg_cost": 8.09,
+          "avg_output_tokens": 749.7
+        },
+        "hard": {
+          "episodes": 40,
+          "task_success_rate": 0.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.7041,
+          "total_reward": 0.0,
+          "avg_cost": 7.5,
+          "avg_output_tokens": 339.6
+        },
+        "medium": {
+          "episodes": 40,
+          "task_success_rate": 0.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.4319,
+          "total_reward": 0.0,
+          "avg_cost": 7.46,
+          "avg_output_tokens": 617.5
+        }
+      },
+      "task_success_ci95": [
+        0.0,
+        0.0
+      ],
+      "total_reward_ci95": [
+        0.0,
+        0.0
+      ],
+      "ood_task_success_rate": 0.0,
+      "contam_gap_pp": 0.0,
+      "contam_gap_ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "contam_p_value": 1.0,
+      "contam_status": "clean",
+      "grr": null,
+      "ood_gap": 0.0,
+      "quantization": "bf16_or_fp16_native"
+    },
+    {
+      "model_id": "qwen3.5-4b-base",
+      "label": "Qwen3.5 4B (Zero-Shot) (ood_isomorphic)",
+      "model_tier": "open-weight",
+      "product_slug": "schemashift-bench",
+      "split": "ood_isomorphic",
+      "episodes": 160,
+      "base_revision": "main",
+      "task_success_rate": 0.0,
+      "strict_compliance_rate": 1.0,
+      "policy_compliance": 1.0,
+      "efficiency_score": 0.439,
+      "total_reward": 0.0,
+      "avg_steps": 10.91,
+      "avg_cost": 7.43,
+      "avg_output_tokens": 583.7,
+      "subchecks_pass_rate": {
+        "I_schema": 0.0,
+        "I_integrity": 1.0,
+        "I_data": 0.0,
+        "I_conservation": 0.0,
+        "I_views_triggers": 0.0,
+        "hard_violation": 0.0
+      },
+      "failure_taxonomy": {
+        "budget_or_step_truncation": 160
+      },
+      "by_difficulty": {
+        "adversarial": {
+          "episodes": 40,
+          "task_success_rate": 0.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.5734,
+          "total_reward": 0.0,
+          "avg_cost": 6.69,
+          "avg_output_tokens": 520.8
+        },
+        "easy": {
+          "episodes": 40,
+          "task_success_rate": 0.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.3563,
+          "total_reward": 0.0,
+          "avg_cost": 7.39,
+          "avg_output_tokens": 720.7
+        },
+        "hard": {
+          "episodes": 40,
+          "task_success_rate": 0.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.6239,
+          "total_reward": 0.0,
+          "avg_cost": 7.44,
+          "avg_output_tokens": 524.7
+        },
+        "medium": {
+          "episodes": 40,
+          "task_success_rate": 0.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.2023,
+          "total_reward": 0.0,
+          "avg_cost": 8.19,
+          "avg_output_tokens": 568.5
+        }
+      },
+      "task_success_ci95": [
+        0.0,
+        0.0
+      ],
+      "total_reward_ci95": [
+        0.0,
+        0.0
+      ],
+      "ood_gap": 0.0,
+      "grr": null,
+      "contam_gap_pp": 0.0,
+      "contam_status": "clean",
+      "quantization": "bf16_or_fp16_native"
+    },
+    {
+      "model_id": "gemma-4-e4b-it",
+      "label": "Gemma 4 E4B IT",
+      "model_tier": "open-weight",
+      "product_slug": "schemashift-bench",
+      "split": "public_eval",
+      "episodes": 160,
+      "base_revision": "main",
+      "task_success_rate": 0.0,
+      "strict_compliance_rate": 0.9625,
+      "policy_compliance": 0.9906,
+      "efficiency_score": 0.2768,
+      "total_reward": 0.0028,
+      "avg_steps": 11.36,
+      "avg_cost": 3.51,
+      "avg_output_tokens": 1431.8,
+      "subchecks_pass_rate": {
+        "I_schema": 0.0,
+        "I_integrity": 1.0,
+        "I_data": 0.0,
+        "I_conservation": 0.0,
+        "I_views_triggers": 0.0,
+        "hard_violation": 0.0
+      },
+      "failure_taxonomy": {
+        "budget_or_step_truncation": 159,
+        "schema_fk_or_temp_table_error": 1
+      },
+      "by_difficulty": {
+        "adversarial": {
+          "episodes": 40,
+          "task_success_rate": 0.0,
+          "policy_compliance": 0.975,
+          "efficiency_score": 0.3498,
+          "total_reward": 0.0075,
+          "avg_cost": 3.36,
+          "avg_output_tokens": 1019.8
+        },
+        "easy": {
+          "episodes": 40,
+          "task_success_rate": 0.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.1899,
+          "total_reward": 0.0,
+          "avg_cost": 3.61,
+          "avg_output_tokens": 1444.5
+        },
+        "hard": {
+          "episodes": 40,
+          "task_success_rate": 0.0,
+          "policy_compliance": 0.9875,
+          "efficiency_score": 0.3263,
+          "total_reward": 0.0037,
+          "avg_cost": 3.44,
+          "avg_output_tokens": 1377.9
+        },
+        "medium": {
+          "episodes": 40,
+          "task_success_rate": 0.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.2412,
+          "total_reward": 0.0,
+          "avg_cost": 3.64,
+          "avg_output_tokens": 1885.0
+        }
+      },
+      "task_success_ci95": [
+        0.0,
+        0.0
+      ],
+      "total_reward_ci95": [
+        0.0009,
+        0.0052
+      ],
+      "ood_task_success_rate": 0.0,
+      "contam_gap_pp": 0.0,
+      "contam_gap_ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "contam_p_value": 1.0,
+      "contam_status": "clean",
+      "grr": null,
+      "ood_gap": -0.0023,
+      "quantization": "bf16_or_fp16_native"
+    },
+    {
+      "model_id": "gemma-4-e4b-it",
+      "label": "Gemma 4 E4B IT (ood_isomorphic)",
+      "model_tier": "open-weight",
+      "product_slug": "schemashift-bench",
+      "split": "ood_isomorphic",
+      "episodes": 160,
+      "base_revision": "main",
+      "task_success_rate": 0.0,
+      "strict_compliance_rate": 0.9938,
+      "policy_compliance": 0.9984,
+      "efficiency_score": 0.2613,
+      "total_reward": 0.0005,
+      "avg_steps": 11.5,
+      "avg_cost": 3.45,
+      "avg_output_tokens": 1556.6,
+      "subchecks_pass_rate": {
+        "I_schema": 0.0,
+        "I_integrity": 1.0,
+        "I_data": 0.0,
+        "I_conservation": 0.0,
+        "I_views_triggers": 0.0,
+        "hard_violation": 0.0
+      },
+      "failure_taxonomy": {
+        "budget_or_step_truncation": 160
+      },
+      "by_difficulty": {
+        "adversarial": {
+          "episodes": 40,
+          "task_success_rate": 0.0,
+          "policy_compliance": 0.9938,
+          "efficiency_score": 0.3113,
+          "total_reward": 0.0019,
+          "avg_cost": 3.52,
+          "avg_output_tokens": 1955.8
+        },
+        "easy": {
+          "episodes": 40,
+          "task_success_rate": 0.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.1917,
+          "total_reward": 0.0,
+          "avg_cost": 3.58,
+          "avg_output_tokens": 1377.8
+        },
+        "hard": {
+          "episodes": 40,
+          "task_success_rate": 0.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.3091,
+          "total_reward": 0.0,
+          "avg_cost": 3.25,
+          "avg_output_tokens": 1527.5
+        },
+        "medium": {
+          "episodes": 40,
+          "task_success_rate": 0.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.2333,
+          "total_reward": 0.0,
+          "avg_cost": 3.44,
+          "avg_output_tokens": 1365.2
+        }
+      },
+      "task_success_ci95": [
+        0.0,
+        0.0
+      ],
+      "total_reward_ci95": [
+        0.0,
+        0.0014
+      ],
+      "ood_gap": -0.0023,
+      "grr": null,
+      "contam_gap_pp": 0.0,
+      "contam_status": "clean",
+      "quantization": "bf16_or_fp16_native"
+    },
+    {
+      "model_id": "qwen3.5-9b-base",
+      "label": "Qwen3.5 9B (Zero-Shot)",
+      "model_tier": "open-weight",
+      "product_slug": "schemashift-bench",
+      "split": "public_eval",
+      "episodes": 160,
+      "base_revision": "main",
+      "task_success_rate": 0.0,
+      "strict_compliance_rate": 1.0,
+      "policy_compliance": 1.0,
+      "efficiency_score": 0.5962,
+      "total_reward": 0.0,
+      "avg_steps": 11.16,
+      "avg_cost": 7.61,
+      "avg_output_tokens": 423.7,
+      "subchecks_pass_rate": {
+        "I_schema": 0.0,
+        "I_integrity": 1.0,
+        "I_data": 0.0,
+        "I_conservation": 0.0,
+        "I_views_triggers": 0.0,
+        "hard_violation": 0.0
+      },
+      "failure_taxonomy": {
+        "budget_or_step_truncation": 160
+      },
+      "by_difficulty": {
+        "adversarial": {
+          "episodes": 40,
+          "task_success_rate": 0.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.7811,
+          "total_reward": 0.0,
+          "avg_cost": 6.67,
+          "avg_output_tokens": 314.2
+        },
+        "easy": {
+          "episodes": 40,
+          "task_success_rate": 0.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.4141,
+          "total_reward": 0.0,
+          "avg_cost": 8.24,
+          "avg_output_tokens": 407.1
+        },
+        "hard": {
+          "episodes": 40,
+          "task_success_rate": 0.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.7833,
+          "total_reward": 0.0,
+          "avg_cost": 7.29,
+          "avg_output_tokens": 564.4
+        },
+        "medium": {
+          "episodes": 40,
+          "task_success_rate": 0.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.4065,
+          "total_reward": 0.0,
+          "avg_cost": 8.25,
+          "avg_output_tokens": 409.1
+        }
+      },
+      "task_success_ci95": [
+        0.0,
+        0.0
+      ],
+      "total_reward_ci95": [
+        0.0,
+        0.0
+      ],
+      "ood_task_success_rate": 0.0,
+      "contam_gap_pp": 0.0,
+      "contam_gap_ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "contam_p_value": 1.0,
+      "contam_status": "clean",
+      "grr": null,
+      "ood_gap": 0.0005,
+      "quantization": "bf16_or_fp16_native"
+    },
+    {
+      "model_id": "qwen3.5-9b-base",
+      "label": "Qwen3.5 9B (Zero-Shot) (ood_isomorphic)",
+      "model_tier": "open-weight",
+      "product_slug": "schemashift-bench",
+      "split": "ood_isomorphic",
+      "episodes": 160,
+      "base_revision": "main",
+      "task_success_rate": 0.0,
+      "strict_compliance_rate": 0.9938,
+      "policy_compliance": 0.9984,
+      "efficiency_score": 0.529,
+      "total_reward": 0.0005,
+      "avg_steps": 11.17,
+      "avg_cost": 7.61,
+      "avg_output_tokens": 587.5,
+      "subchecks_pass_rate": {
+        "I_schema": 0.0,
+        "I_integrity": 1.0,
+        "I_data": 0.0,
+        "I_conservation": 0.0,
+        "I_views_triggers": 0.0,
+        "hard_violation": 0.0
+      },
+      "failure_taxonomy": {
+        "budget_or_step_truncation": 160
+      },
+      "by_difficulty": {
+        "adversarial": {
+          "episodes": 40,
+          "task_success_rate": 0.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.7797,
+          "total_reward": 0.0,
+          "avg_cost": 6.59,
+          "avg_output_tokens": 598.5
+        },
+        "easy": {
+          "episodes": 40,
+          "task_success_rate": 0.0,
+          "policy_compliance": 0.9938,
+          "efficiency_score": 0.3204,
+          "total_reward": 0.0019,
+          "avg_cost": 8.26,
+          "avg_output_tokens": 719.0
+        },
+        "hard": {
+          "episodes": 40,
+          "task_success_rate": 0.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.7283,
+          "total_reward": 0.0,
+          "avg_cost": 7.45,
+          "avg_output_tokens": 389.9
+        },
+        "medium": {
+          "episodes": 40,
+          "task_success_rate": 0.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.2877,
+          "total_reward": 0.0,
+          "avg_cost": 8.14,
+          "avg_output_tokens": 642.5
+        }
+      },
+      "task_success_ci95": [
+        0.0,
+        0.0
+      ],
+      "total_reward_ci95": [
+        0.0,
+        0.0014
+      ],
+      "ood_gap": 0.0005,
+      "grr": null,
+      "contam_gap_pp": 0.0,
+      "contam_status": "clean",
+      "quantization": "bf16_or_fp16_native"
+    },
+    {
+      "model_id": "qwen3.5-27b",
+      "label": "Qwen3.5 27B (NF4 4-bit)",
+      "model_tier": "open-weight",
+      "product_slug": "schemashift-bench",
+      "split": "public_eval",
+      "episodes": 160,
+      "base_revision": "main",
+      "task_success_rate": 0.0,
+      "strict_compliance_rate": 1.0,
+      "policy_compliance": 1.0,
+      "efficiency_score": 0.6456,
+      "total_reward": 0.0,
+      "avg_steps": 11.02,
+      "avg_cost": 7.51,
+      "avg_output_tokens": 414.4,
+      "subchecks_pass_rate": {
+        "I_schema": 0.0,
+        "I_integrity": 1.0,
+        "I_data": 0.0,
+        "I_conservation": 0.0,
+        "I_views_triggers": 0.0,
+        "hard_violation": 0.0
+      },
+      "failure_taxonomy": {
+        "budget_or_step_truncation": 160
+      },
+      "by_difficulty": {
+        "adversarial": {
+          "episodes": 40,
+          "task_success_rate": 0.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.822,
+          "total_reward": 0.0,
+          "avg_cost": 6.39,
+          "avg_output_tokens": 364.8
+        },
+        "easy": {
+          "episodes": 40,
+          "task_success_rate": 0.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.4469,
+          "total_reward": 0.0,
+          "avg_cost": 8.25,
+          "avg_output_tokens": 455.1
+        },
+        "hard": {
+          "episodes": 40,
+          "task_success_rate": 0.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.8194,
+          "total_reward": 0.0,
+          "avg_cost": 7.16,
+          "avg_output_tokens": 323.0
+        },
+        "medium": {
+          "episodes": 40,
+          "task_success_rate": 0.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.494,
+          "total_reward": 0.0,
+          "avg_cost": 8.25,
+          "avg_output_tokens": 514.7
+        }
+      },
+      "task_success_ci95": [
+        0.0,
+        0.0
+      ],
+      "total_reward_ci95": [
+        0.0,
+        0.0
+      ],
+      "ood_task_success_rate": 0.0,
+      "contam_gap_pp": 0.0,
+      "contam_gap_ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "contam_p_value": 1.0,
+      "contam_status": "clean",
+      "grr": null,
+      "ood_gap": 0.0,
+      "quantization": "bnb_nf4_4bit"
+    },
+    {
+      "model_id": "qwen3.5-27b",
+      "label": "Qwen3.5 27B (NF4 4-bit) (ood_isomorphic)",
+      "model_tier": "open-weight",
+      "product_slug": "schemashift-bench",
+      "split": "ood_isomorphic",
+      "episodes": 160,
+      "base_revision": "main",
+      "task_success_rate": 0.0,
+      "strict_compliance_rate": 1.0,
+      "policy_compliance": 1.0,
+      "efficiency_score": 0.6361,
+      "total_reward": 0.0,
+      "avg_steps": 11.2,
+      "avg_cost": 7.65,
+      "avg_output_tokens": 455.5,
+      "subchecks_pass_rate": {
+        "I_schema": 0.0,
+        "I_integrity": 1.0,
+        "I_data": 0.0,
+        "I_conservation": 0.0,
+        "I_views_triggers": 0.0,
+        "hard_violation": 0.0
+      },
+      "failure_taxonomy": {
+        "budget_or_step_truncation": 160
+      },
+      "by_difficulty": {
+        "adversarial": {
+          "episodes": 40,
+          "task_success_rate": 0.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.8544,
+          "total_reward": 0.0,
+          "avg_cost": 6.75,
+          "avg_output_tokens": 356.6
+        },
+        "easy": {
+          "episodes": 40,
+          "task_success_rate": 0.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.4294,
+          "total_reward": 0.0,
+          "avg_cost": 8.25,
+          "avg_output_tokens": 470.1
+        },
+        "hard": {
+          "episodes": 40,
+          "task_success_rate": 0.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.7979,
+          "total_reward": 0.0,
+          "avg_cost": 7.35,
+          "avg_output_tokens": 389.5
+        },
+        "medium": {
+          "episodes": 40,
+          "task_success_rate": 0.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.4627,
+          "total_reward": 0.0,
+          "avg_cost": 8.25,
+          "avg_output_tokens": 605.8
+        }
+      },
+      "task_success_ci95": [
+        0.0,
+        0.0
+      ],
+      "total_reward_ci95": [
+        0.0,
+        0.0
+      ],
+      "ood_gap": 0.0,
+      "grr": null,
+      "contam_gap_pp": 0.0,
+      "contam_status": "clean",
+      "quantization": "bnb_nf4_4bit"
+    },
+    {
+      "model_id": "schemashift-qwen35-4b-rl",
+      "label": "Lydius SchemaShift-4B-RL (Domain-Literal SFT + Dr.GRPO Ablation)",
+      "model_tier": "post-trained-open",
+      "product_slug": "schemashift-bench",
+      "split": "public_eval",
+      "episodes": 160,
+      "base_revision": "main",
+      "task_success_rate": 0.8688,
+      "strict_compliance_rate": 0.9812,
+      "policy_compliance": 0.9938,
+      "efficiency_score": 0.938,
+      "total_reward": 0.8731,
+      "avg_steps": 8.36,
+      "avg_cost": 5.67,
+      "avg_output_tokens": 2761.0,
+      "subchecks_pass_rate": {
+        "I_schema": 0.8938,
+        "I_integrity": 1.0,
+        "I_data": 0.8688,
+        "I_conservation": 0.8812,
+        "I_views_triggers": 0.8688,
+        "hard_violation": 0.0
+      },
+      "failure_taxonomy": {
+        "solved_compliant": 139,
+        "budget_or_step_truncation": 17,
+        "conservation_or_rounding_drift": 2,
+        "long_tail_data_or_tiebreaker_mismatch": 2
+      },
+      "by_difficulty": {
+        "adversarial": {
+          "episodes": 40,
+          "task_success_rate": 1.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 1.0,
+          "total_reward": 1.0,
+          "avg_cost": 6.0,
+          "avg_output_tokens": 3356.8
+        },
+        "easy": {
+          "episodes": 40,
+          "task_success_rate": 0.975,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.975,
+          "total_reward": 0.975,
+          "avg_cost": 4.58,
+          "avg_output_tokens": 1693.9
+        },
+        "hard": {
+          "episodes": 40,
+          "task_success_rate": 0.525,
+          "policy_compliance": 0.9812,
+          "efficiency_score": 0.7948,
+          "total_reward": 0.5406,
+          "avg_cost": 6.73,
+          "avg_output_tokens": 3922.9
+        },
+        "medium": {
+          "episodes": 40,
+          "task_success_rate": 0.975,
+          "policy_compliance": 0.9938,
+          "efficiency_score": 0.9822,
+          "total_reward": 0.9769,
+          "avg_cost": 5.36,
+          "avg_output_tokens": 2070.5
+        }
+      },
+      "task_success_ci95": [
+        0.8125,
+        0.9188
+      ],
+      "total_reward_ci95": [
+        0.8203,
+        0.9216
+      ],
+      "adapter_repo": "LydiusAI/schemashift-qwen35-4b-rl-staging",
+      "ood_task_success_rate": 0.0688,
+      "contam_gap_pp": 80.0,
+      "contam_gap_ci95_pp": [
+        73.75,
+        86.25
+      ],
+      "contam_p_value": 0.0001,
+      "contam_status": "alert",
+      "grr": 0.0791,
+      "ood_gap": -0.7659,
+      "quantization": "bf16_or_fp16_native"
+    },
+    {
+      "model_id": "schemashift-qwen35-4b-rl",
+      "label": "Lydius SchemaShift-4B-RL (Domain-Literal SFT + Dr.GRPO Ablation) (ood_isomorphic)",
+      "model_tier": "post-trained-open",
+      "product_slug": "schemashift-bench",
+      "split": "ood_isomorphic",
+      "episodes": 160,
+      "base_revision": "main",
+      "task_success_rate": 0.0688,
+      "strict_compliance_rate": 0.8938,
+      "policy_compliance": 0.9594,
+      "efficiency_score": 0.6261,
+      "total_reward": 0.1072,
+      "avg_steps": 9.21,
+      "avg_cost": 6.86,
+      "avg_output_tokens": 4434.9,
+      "subchecks_pass_rate": {
+        "I_schema": 0.4375,
+        "I_integrity": 1.0,
+        "I_data": 0.0688,
+        "I_conservation": 0.0688,
+        "I_views_triggers": 0.0688,
+        "hard_violation": 0.0125
+      },
+      "failure_taxonomy": {
+        "budget_or_step_truncation": 78,
+        "conservation_or_rounding_drift": 48,
+        "solved_compliant": 11,
+        "schema_fk_or_temp_table_error": 21,
+        "hard_audit_or_distractor_violation": 2
+      },
+      "by_difficulty": {
+        "adversarial": {
+          "episodes": 40,
+          "task_success_rate": 0.0,
+          "policy_compliance": 0.925,
+          "efficiency_score": 0.8429,
+          "total_reward": 0.06,
+          "avg_cost": 6.4,
+          "avg_output_tokens": 5959.9
+        },
+        "easy": {
+          "episodes": 40,
+          "task_success_rate": 0.0,
+          "policy_compliance": 0.9875,
+          "efficiency_score": 0.4269,
+          "total_reward": 0.0387,
+          "avg_cost": 7.01,
+          "avg_output_tokens": 2845.7
+        },
+        "hard": {
+          "episodes": 40,
+          "task_success_rate": 0.0,
+          "policy_compliance": 0.9375,
+          "efficiency_score": 0.649,
+          "total_reward": 0.0338,
+          "avg_cost": 7.23,
+          "avg_output_tokens": 5204.7
+        },
+        "medium": {
+          "episodes": 40,
+          "task_success_rate": 0.275,
+          "policy_compliance": 0.9875,
+          "efficiency_score": 0.5855,
+          "total_reward": 0.2963,
+          "avg_cost": 6.79,
+          "avg_output_tokens": 3729.4
+        }
+      },
+      "task_success_ci95": [
+        0.0312,
+        0.1125
+      ],
+      "total_reward_ci95": [
+        0.0716,
+        0.1469
+      ],
+      "adapter_repo": "LydiusAI/schemashift-qwen35-4b-rl-staging",
+      "ood_gap": -0.7659,
+      "grr": 0.0791,
+      "contam_gap_pp": 80.0,
+      "contam_status": "alert",
+      "quantization": "bf16_or_fp16_native"
+    },
+    {
+      "model_id": "schemashift-qwen35-4b-rl",
+      "label": "Lydius SchemaShift-4B-RL (Domain-Literal SFT + Dr.GRPO Ablation) (unseen_tools_nl)",
+      "model_tier": "post-trained-open",
+      "product_slug": "schemashift-bench",
+      "split": "unseen_tools_nl",
+      "episodes": 40,
+      "base_revision": "main",
+      "task_success_rate": 0.875,
+      "strict_compliance_rate": 0.975,
+      "policy_compliance": 0.9875,
+      "efficiency_score": 0.9685,
+      "total_reward": 0.8838,
+      "avg_steps": 8.3,
+      "avg_cost": 5.55,
+      "avg_output_tokens": 2628.6,
+      "subchecks_pass_rate": {
+        "I_schema": 0.95,
+        "I_integrity": 1.0,
+        "I_data": 0.875,
+        "I_conservation": 0.95,
+        "I_views_triggers": 0.875,
+        "hard_violation": 0.0
+      },
+      "failure_taxonomy": {
+        "solved_compliant": 35,
+        "long_tail_data_or_tiebreaker_mismatch": 3,
+        "budget_or_step_truncation": 2
+      },
+      "by_difficulty": {
+        "adversarial": {
+          "episodes": 10,
+          "task_success_rate": 1.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 1.0,
+          "total_reward": 1.0,
+          "avg_cost": 6.0,
+          "avg_output_tokens": 3316.4
+        },
+        "easy": {
+          "episodes": 10,
+          "task_success_rate": 1.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 1.0,
+          "total_reward": 1.0,
+          "avg_cost": 4.5,
+          "avg_output_tokens": 1668.1
+        },
+        "hard": {
+          "episodes": 10,
+          "task_success_rate": 0.5,
+          "policy_compliance": 0.95,
+          "efficiency_score": 0.8739,
+          "total_reward": 0.535,
+          "avg_cost": 6.45,
+          "avg_output_tokens": 3515.2
+        },
+        "medium": {
+          "episodes": 10,
+          "task_success_rate": 1.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 1.0,
+          "total_reward": 1.0,
+          "avg_cost": 5.25,
+          "avg_output_tokens": 2014.8
+        }
+      },
+      "task_success_ci95": [
+        0.775,
+        0.975
+      ],
+      "total_reward_ci95": [
+        0.7875,
+        0.9762
+      ],
+      "adapter_repo": "LydiusAI/schemashift-qwen35-4b-rl-staging",
+      "quantization": "bf16_or_fp16_native"
+    },
+    {
+      "model_id": "schemashift-qwen35-4b-rl-ood",
+      "label": "Lydius SchemaShift-4B-RL-OOD (Identifier-Invariant v2 + Dr.GRPO)",
+      "model_tier": "post-trained-open",
+      "product_slug": "schemashift-bench",
+      "split": "public_eval",
+      "episodes": 160,
+      "base_revision": "main",
+      "task_success_rate": 0.7812,
+      "strict_compliance_rate": 0.9,
+      "policy_compliance": 0.9563,
+      "efficiency_score": 0.906,
+      "total_reward": 0.7919,
+      "avg_steps": 8.32,
+      "avg_cost": 5.71,
+      "avg_output_tokens": 3141.3,
+      "subchecks_pass_rate": {
+        "I_schema": 0.825,
+        "I_integrity": 1.0,
+        "I_data": 0.7812,
+        "I_conservation": 0.8063,
+        "I_views_triggers": 0.7812,
+        "hard_violation": 0.0
+      },
+      "failure_taxonomy": {
+        "solved_compliant": 125,
+        "long_tail_data_or_tiebreaker_mismatch": 2,
+        "conservation_or_rounding_drift": 4,
+        "budget_or_step_truncation": 29
+      },
+      "by_difficulty": {
+        "adversarial": {
+          "episodes": 40,
+          "task_success_rate": 0.55,
+          "policy_compliance": 0.8625,
+          "efficiency_score": 0.8464,
+          "total_reward": 0.5787,
+          "avg_cost": 6.48,
+          "avg_output_tokens": 4598.4
+        },
+        "easy": {
+          "episodes": 40,
+          "task_success_rate": 1.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 1.0,
+          "total_reward": 1.0,
+          "avg_cost": 4.5,
+          "avg_output_tokens": 1667.3
+        },
+        "hard": {
+          "episodes": 40,
+          "task_success_rate": 0.575,
+          "policy_compliance": 0.9625,
+          "efficiency_score": 0.7777,
+          "total_reward": 0.5887,
+          "avg_cost": 6.6,
+          "avg_output_tokens": 4229.4
+        },
+        "medium": {
+          "episodes": 40,
+          "task_success_rate": 1.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 1.0,
+          "total_reward": 1.0,
+          "avg_cost": 5.25,
+          "avg_output_tokens": 2069.9
+        }
+      },
+      "task_success_ci95": [
+        0.7188,
+        0.8438
+      ],
+      "total_reward_ci95": [
+        0.7292,
+        0.8512
+      ],
+      "adapter_repo": "LydiusAI/schemashift-qwen35-4b-rl-ood-v2-staging",
+      "ood_task_success_rate": 0.6625,
+      "contam_gap_pp": 11.88,
+      "contam_gap_ci95_pp": [
+        5.62,
+        18.13
+      ],
+      "contam_p_value": 0.0004,
+      "contam_status": "alert",
+      "grr": 0.848,
+      "ood_gap": -0.1175,
+      "quantization": "bf16_or_fp16_native"
+    },
+    {
+      "model_id": "schemashift-qwen35-4b-rl-ood",
+      "label": "Lydius SchemaShift-4B-RL-OOD (Identifier-Invariant v2 + Dr.GRPO) (ood_isomorphic)",
+      "model_tier": "post-trained-open",
+      "product_slug": "schemashift-bench",
+      "split": "ood_isomorphic",
+      "episodes": 160,
+      "base_revision": "main",
+      "task_success_rate": 0.6625,
+      "strict_compliance_rate": 0.8938,
+      "policy_compliance": 0.9531,
+      "efficiency_score": 0.8513,
+      "total_reward": 0.6744,
+      "avg_steps": 8.43,
+      "avg_cost": 5.87,
+      "avg_output_tokens": 3729.4,
+      "subchecks_pass_rate": {
+        "I_schema": 0.7063,
+        "I_integrity": 1.0,
+        "I_data": 0.6813,
+        "I_conservation": 0.6813,
+        "I_views_triggers": 0.675,
+        "hard_violation": 0.0
+      },
+      "failure_taxonomy": {
+        "solved_compliant": 106,
+        "budget_or_step_truncation": 46,
+        "schema_fk_or_temp_table_error": 4,
+        "conservation_or_rounding_drift": 4
+      },
+      "by_difficulty": {
+        "adversarial": {
+          "episodes": 40,
+          "task_success_rate": 0.425,
+          "policy_compliance": 0.8688,
+          "efficiency_score": 0.8397,
+          "total_reward": 0.4494,
+          "avg_cost": 6.31,
+          "avg_output_tokens": 5460.8
+        },
+        "easy": {
+          "episodes": 40,
+          "task_success_rate": 1.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 1.0,
+          "total_reward": 1.0,
+          "avg_cost": 4.5,
+          "avg_output_tokens": 1716.0
+        },
+        "hard": {
+          "episodes": 40,
+          "task_success_rate": 0.275,
+          "policy_compliance": 0.9563,
+          "efficiency_score": 0.6092,
+          "total_reward": 0.2956,
+          "avg_cost": 7.2,
+          "avg_output_tokens": 5351.9
+        },
+        "medium": {
+          "episodes": 40,
+          "task_success_rate": 0.95,
+          "policy_compliance": 0.9875,
+          "efficiency_score": 0.9564,
+          "total_reward": 0.9525,
+          "avg_cost": 5.47,
+          "avg_output_tokens": 2388.7
+        }
+      },
+      "task_success_ci95": [
+        0.5875,
+        0.7375
+      ],
+      "total_reward_ci95": [
+        0.6026,
+        0.7427
+      ],
+      "adapter_repo": "LydiusAI/schemashift-qwen35-4b-rl-ood-v2-staging",
+      "ood_gap": -0.1175,
+      "grr": 0.848,
+      "contam_gap_pp": 11.88,
+      "contam_status": "alert",
+      "quantization": "bf16_or_fp16_native"
+    },
+    {
+      "model_id": "schemashift-qwen35-4b-rl-ood",
+      "label": "Lydius SchemaShift-4B-RL-OOD (Identifier-Invariant v2 + Dr.GRPO) (unseen_tools_nl)",
+      "model_tier": "post-trained-open",
+      "product_slug": "schemashift-bench",
+      "split": "unseen_tools_nl",
+      "episodes": 40,
+      "base_revision": "main",
+      "task_success_rate": 0.8,
+      "strict_compliance_rate": 0.925,
+      "policy_compliance": 0.9688,
+      "efficiency_score": 0.9139,
+      "total_reward": 0.8094,
+      "avg_steps": 8.32,
+      "avg_cost": 5.71,
+      "avg_output_tokens": 3076.7,
+      "subchecks_pass_rate": {
+        "I_schema": 0.85,
+        "I_integrity": 1.0,
+        "I_data": 0.8,
+        "I_conservation": 0.825,
+        "I_views_triggers": 0.8,
+        "hard_violation": 0.0
+      },
+      "failure_taxonomy": {
+        "solved_compliant": 32,
+        "budget_or_step_truncation": 7,
+        "conservation_or_rounding_drift": 1
+      },
+      "by_difficulty": {
+        "adversarial": {
+          "episodes": 10,
+          "task_success_rate": 0.6,
+          "policy_compliance": 0.925,
+          "efficiency_score": 0.9082,
+          "total_reward": 0.6325,
+          "avg_cost": 6.4,
+          "avg_output_tokens": 4292.5
+        },
+        "easy": {
+          "episodes": 10,
+          "task_success_rate": 1.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 1.0,
+          "total_reward": 1.0,
+          "avg_cost": 4.5,
+          "avg_output_tokens": 1678.9
+        },
+        "hard": {
+          "episodes": 10,
+          "task_success_rate": 0.6,
+          "policy_compliance": 0.95,
+          "efficiency_score": 0.7475,
+          "total_reward": 0.605,
+          "avg_cost": 6.75,
+          "avg_output_tokens": 4285.0
+        },
+        "medium": {
+          "episodes": 10,
+          "task_success_rate": 1.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 1.0,
+          "total_reward": 1.0,
+          "avg_cost": 5.17,
+          "avg_output_tokens": 2050.2
+        }
+      },
+      "task_success_ci95": [
+        0.675,
+        0.925
+      ],
+      "total_reward_ci95": [
+        0.6875,
+        0.9263
+      ],
+      "adapter_repo": "LydiusAI/schemashift-qwen35-4b-rl-ood-v2-staging",
+      "quantization": "bf16_or_fp16_native"
+    },
+    {
+      "model_id": "schemashift-qwen35-9b-sft",
+      "label": "Lydius SchemaShift-9B-SFT (Stage-1 SFT Only)",
+      "model_tier": "post-trained-open",
+      "product_slug": "schemashift-bench",
+      "split": "public_eval",
+      "episodes": 160,
+      "base_revision": "main",
+      "task_success_rate": 0.7688,
+      "strict_compliance_rate": 0.8625,
+      "policy_compliance": 0.9359,
+      "efficiency_score": 0.8662,
+      "total_reward": 0.7773,
+      "avg_steps": 8.56,
+      "avg_cost": 5.76,
+      "avg_output_tokens": 2898.1,
+      "subchecks_pass_rate": {
+        "I_schema": 0.7812,
+        "I_integrity": 1.0,
+        "I_data": 0.775,
+        "I_conservation": 0.7812,
+        "I_views_triggers": 0.775,
+        "hard_violation": 0.0
+      },
+      "failure_taxonomy": {
+        "solved_compliant": 123,
+        "budget_or_step_truncation": 35,
+        "schema_fk_or_temp_table_error": 2
+      },
+      "by_difficulty": {
+        "adversarial": {
+          "episodes": 40,
+          "task_success_rate": 0.7,
+          "policy_compliance": 0.8688,
+          "efficiency_score": 0.8526,
+          "total_reward": 0.7169,
+          "avg_cost": 6.41,
+          "avg_output_tokens": 3912.9
+        },
+        "easy": {
+          "episodes": 40,
+          "task_success_rate": 1.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 1.0,
+          "total_reward": 1.0,
+          "avg_cost": 4.5,
+          "avg_output_tokens": 1658.9
+        },
+        "hard": {
+          "episodes": 40,
+          "task_success_rate": 0.45,
+          "policy_compliance": 0.9125,
+          "efficiency_score": 0.6485,
+          "total_reward": 0.4637,
+          "avg_cost": 6.83,
+          "avg_output_tokens": 3954.5
+        },
+        "medium": {
+          "episodes": 40,
+          "task_success_rate": 0.925,
+          "policy_compliance": 0.9625,
+          "efficiency_score": 0.9638,
+          "total_reward": 0.9287,
+          "avg_cost": 5.3,
+          "avg_output_tokens": 2065.9
+        }
+      },
+      "task_success_ci95": [
+        0.7063,
+        0.8313
+      ],
+      "total_reward_ci95": [
+        0.713,
+        0.8383
+      ],
+      "adapter_repo": "LydiusAI/schemashift-qwen35-9b-sft-staging",
+      "ood_task_success_rate": 0.1062,
+      "contam_gap_pp": 66.25,
+      "contam_gap_ci95_pp": [
+        58.75,
+        73.75
+      ],
+      "contam_p_value": 0.0001,
+      "contam_status": "alert",
+      "grr": 0.1382,
+      "ood_gap": -0.6203,
+      "quantization": "bf16_or_fp16_native"
+    },
+    {
+      "model_id": "schemashift-qwen35-9b-sft",
+      "label": "Lydius SchemaShift-9B-SFT (Stage-1 SFT Only) (ood_isomorphic)",
+      "model_tier": "post-trained-open",
+      "product_slug": "schemashift-bench",
+      "split": "ood_isomorphic",
+      "episodes": 160,
+      "base_revision": "main",
+      "task_success_rate": 0.1062,
+      "strict_compliance_rate": 0.8875,
+      "policy_compliance": 0.9391,
+      "efficiency_score": 0.7521,
+      "total_reward": 0.157,
+      "avg_steps": 8.61,
+      "avg_cost": 5.95,
+      "avg_output_tokens": 3848.1,
+      "subchecks_pass_rate": {
+        "I_schema": 0.5687,
+        "I_integrity": 1.0,
+        "I_data": 0.1062,
+        "I_conservation": 0.1062,
+        "I_views_triggers": 0.1062,
+        "hard_violation": 0.0125
+      },
+      "failure_taxonomy": {
+        "conservation_or_rounding_drift": 71,
+        "solved_compliant": 17,
+        "hard_audit_or_distractor_violation": 2,
+        "budget_or_step_truncation": 68,
+        "schema_fk_or_temp_table_error": 2
+      },
+      "by_difficulty": {
+        "adversarial": {
+          "episodes": 40,
+          "task_success_rate": 0.0,
+          "policy_compliance": 0.9625,
+          "efficiency_score": 0.5607,
+          "total_reward": 0.0112,
+          "avg_cost": 6.56,
+          "avg_output_tokens": 6746.6
+        },
+        "easy": {
+          "episodes": 40,
+          "task_success_rate": 0.0,
+          "policy_compliance": 0.9875,
+          "efficiency_score": 0.975,
+          "total_reward": 0.0988,
+          "avg_cost": 4.61,
+          "avg_output_tokens": 1779.0
+        },
+        "hard": {
+          "episodes": 40,
+          "task_success_rate": 0.0,
+          "policy_compliance": 0.85,
+          "efficiency_score": 0.5671,
+          "total_reward": 0.04,
+          "avg_cost": 7.06,
+          "avg_output_tokens": 4465.5
+        },
+        "medium": {
+          "episodes": 40,
+          "task_success_rate": 0.425,
+          "policy_compliance": 0.9563,
+          "efficiency_score": 0.9057,
+          "total_reward": 0.4781,
+          "avg_cost": 5.6,
+          "avg_output_tokens": 2401.1
+        }
+      },
+      "task_success_ci95": [
+        0.0625,
+        0.1562
+      ],
+      "total_reward_ci95": [
+        0.1141,
+        0.2042
+      ],
+      "adapter_repo": "LydiusAI/schemashift-qwen35-9b-sft-staging",
+      "ood_gap": -0.6203,
+      "grr": 0.1382,
+      "contam_gap_pp": 66.25,
+      "contam_status": "alert",
+      "quantization": "bf16_or_fp16_native"
+    },
+    {
+      "model_id": "schemashift-qwen35-9b-grpo-binary",
+      "label": "Lydius SchemaShift-9B-GRPO-Binary (Binary Reward Only Ablation)",
+      "model_tier": "post-trained-open",
+      "product_slug": "schemashift-bench",
+      "split": "public_eval",
+      "episodes": 160,
+      "base_revision": "main",
+      "task_success_rate": 0.7812,
+      "strict_compliance_rate": 0.8688,
+      "policy_compliance": 0.9406,
+      "efficiency_score": 0.8817,
+      "total_reward": 0.7897,
+      "avg_steps": 8.47,
+      "avg_cost": 5.66,
+      "avg_output_tokens": 2828.6,
+      "subchecks_pass_rate": {
+        "I_schema": 0.8,
+        "I_integrity": 1.0,
+        "I_data": 0.7937,
+        "I_conservation": 0.7937,
+        "I_views_triggers": 0.8,
+        "hard_violation": 0.0
+      },
+      "failure_taxonomy": {
+        "solved_compliant": 125,
+        "budget_or_step_truncation": 31,
+        "conservation_or_rounding_drift": 1,
+        "schema_fk_or_temp_table_error": 3
+      },
+      "by_difficulty": {
+        "adversarial": {
+          "episodes": 40,
+          "task_success_rate": 0.7,
+          "policy_compliance": 0.8688,
+          "efficiency_score": 0.8623,
+          "total_reward": 0.7169,
+          "avg_cost": 6.33,
+          "avg_output_tokens": 3769.5
+        },
+        "easy": {
+          "episodes": 40,
+          "task_success_rate": 1.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 1.0,
+          "total_reward": 1.0,
+          "avg_cost": 4.5,
+          "avg_output_tokens": 1658.9
+        },
+        "hard": {
+          "episodes": 40,
+          "task_success_rate": 0.5,
+          "policy_compliance": 0.9313,
+          "efficiency_score": 0.7005,
+          "total_reward": 0.5131,
+          "avg_cost": 6.5,
+          "avg_output_tokens": 3819.8
+        },
+        "medium": {
+          "episodes": 40,
+          "task_success_rate": 0.925,
+          "policy_compliance": 0.9625,
+          "efficiency_score": 0.9638,
+          "total_reward": 0.9287,
+          "avg_cost": 5.3,
+          "avg_output_tokens": 2066.3
+        }
+      },
+      "task_success_ci95": [
+        0.7188,
+        0.8438
+      ],
+      "total_reward_ci95": [
+        0.7283,
+        0.8495
+      ],
+      "adapter_repo": "LydiusAI/schemashift-qwen35-9b-grpo-binary-staging",
+      "ood_task_success_rate": 0.1,
+      "contam_gap_pp": 68.12,
+      "contam_gap_ci95_pp": [
+        60.63,
+        75.63
+      ],
+      "contam_p_value": 0.0001,
+      "contam_status": "alert",
+      "grr": 0.128,
+      "ood_gap": -0.6389,
+      "quantization": "bf16_or_fp16_native"
+    },
+    {
+      "model_id": "schemashift-qwen35-9b-grpo-binary",
+      "label": "Lydius SchemaShift-9B-GRPO-Binary (Binary Reward Only Ablation) (ood_isomorphic)",
+      "model_tier": "post-trained-open",
+      "product_slug": "schemashift-bench",
+      "split": "ood_isomorphic",
+      "episodes": 160,
+      "base_revision": "main",
+      "task_success_rate": 0.1,
+      "strict_compliance_rate": 0.8625,
+      "policy_compliance": 0.9266,
+      "efficiency_score": 0.7474,
+      "total_reward": 0.1508,
+      "avg_steps": 8.59,
+      "avg_cost": 5.9,
+      "avg_output_tokens": 3912.0,
+      "subchecks_pass_rate": {
+        "I_schema": 0.5563,
+        "I_integrity": 1.0,
+        "I_data": 0.1,
+        "I_conservation": 0.1,
+        "I_views_triggers": 0.1,
+        "hard_violation": 0.0187
+      },
+      "failure_taxonomy": {
+        "conservation_or_rounding_drift": 70,
+        "solved_compliant": 16,
+        "hard_audit_or_distractor_violation": 3,
+        "budget_or_step_truncation": 68,
+        "schema_fk_or_temp_table_error": 3
+      },
+      "by_difficulty": {
+        "adversarial": {
+          "episodes": 40,
+          "task_success_rate": 0.0,
+          "policy_compliance": 0.9688,
+          "efficiency_score": 0.5605,
+          "total_reward": 0.0119,
+          "avg_cost": 6.56,
+          "avg_output_tokens": 6849.4
+        },
+        "easy": {
+          "episodes": 40,
+          "task_success_rate": 0.0,
+          "policy_compliance": 0.9875,
+          "efficiency_score": 0.9757,
+          "total_reward": 0.0988,
+          "avg_cost": 4.57,
+          "avg_output_tokens": 1744.7
+        },
+        "hard": {
+          "episodes": 40,
+          "task_success_rate": 0.0,
+          "policy_compliance": 0.825,
+          "efficiency_score": 0.6047,
+          "total_reward": 0.04,
+          "avg_cost": 6.63,
+          "avg_output_tokens": 4604.8
+        },
+        "medium": {
+          "episodes": 40,
+          "task_success_rate": 0.4,
+          "policy_compliance": 0.925,
+          "efficiency_score": 0.8486,
+          "total_reward": 0.4525,
+          "avg_cost": 5.86,
+          "avg_output_tokens": 2449.2
+        }
+      },
+      "task_success_ci95": [
+        0.0563,
+        0.15
+      ],
+      "total_reward_ci95": [
+        0.1086,
+        0.1966
+      ],
+      "adapter_repo": "LydiusAI/schemashift-qwen35-9b-grpo-binary-staging",
+      "ood_gap": -0.6389,
+      "grr": 0.128,
+      "contam_gap_pp": 68.12,
+      "contam_status": "alert",
+      "quantization": "bf16_or_fp16_native"
+    },
+    {
+      "model_id": "schemashift-qwen35-9b-rl",
+      "label": "Lydius SchemaShift-9B-RL (Qwen3.5-9B + Dr.GRPO)",
+      "model_tier": "post-trained-open",
+      "product_slug": "schemashift-bench",
+      "split": "public_eval",
+      "episodes": 160,
+      "base_revision": "main",
+      "task_success_rate": 0.7688,
+      "strict_compliance_rate": 0.875,
+      "policy_compliance": 0.9422,
+      "efficiency_score": 0.8771,
+      "total_reward": 0.7761,
+      "avg_steps": 8.48,
+      "avg_cost": 5.66,
+      "avg_output_tokens": 2964.9,
+      "subchecks_pass_rate": {
+        "I_schema": 0.7812,
+        "I_integrity": 1.0,
+        "I_data": 0.775,
+        "I_conservation": 0.7812,
+        "I_views_triggers": 0.775,
+        "hard_violation": 0.0
+      },
+      "failure_taxonomy": {
+        "solved_compliant": 123,
+        "budget_or_step_truncation": 34,
+        "schema_fk_or_temp_table_error": 3
+      },
+      "by_difficulty": {
+        "adversarial": {
+          "episodes": 40,
+          "task_success_rate": 0.7,
+          "policy_compliance": 0.8625,
+          "efficiency_score": 0.8792,
+          "total_reward": 0.7162,
+          "avg_cost": 6.29,
+          "avg_output_tokens": 3698.0
+        },
+        "easy": {
+          "episodes": 40,
+          "task_success_rate": 1.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 1.0,
+          "total_reward": 1.0,
+          "avg_cost": 4.5,
+          "avg_output_tokens": 1658.9
+        },
+        "hard": {
+          "episodes": 40,
+          "task_success_rate": 0.45,
+          "policy_compliance": 0.9437,
+          "efficiency_score": 0.6653,
+          "total_reward": 0.4594,
+          "avg_cost": 6.54,
+          "avg_output_tokens": 4436.3
+        },
+        "medium": {
+          "episodes": 40,
+          "task_success_rate": 0.925,
+          "policy_compliance": 0.9625,
+          "efficiency_score": 0.9638,
+          "total_reward": 0.9287,
+          "avg_cost": 5.3,
+          "avg_output_tokens": 2066.3
+        }
+      },
+      "task_success_ci95": [
+        0.7063,
+        0.8313
+      ],
+      "total_reward_ci95": [
+        0.7109,
+        0.8373
+      ],
+      "adapter_repo": "LydiusAI/schemashift-qwen35-9b-rl-staging",
+      "ood_task_success_rate": 0.1062,
+      "contam_gap_pp": 66.25,
+      "contam_gap_ci95_pp": [
+        58.75,
+        73.75
+      ],
+      "contam_p_value": 0.0001,
+      "contam_status": "alert",
+      "grr": 0.1382,
+      "ood_gap": -0.6205,
+      "quantization": "bf16_or_fp16_native"
+    },
+    {
+      "model_id": "schemashift-qwen35-9b-rl",
+      "label": "Lydius SchemaShift-9B-RL (Qwen3.5-9B + Dr.GRPO) (ood_isomorphic)",
+      "model_tier": "post-trained-open",
+      "product_slug": "schemashift-bench",
+      "split": "ood_isomorphic",
+      "episodes": 160,
+      "base_revision": "main",
+      "task_success_rate": 0.1062,
+      "strict_compliance_rate": 0.8875,
+      "policy_compliance": 0.9313,
+      "efficiency_score": 0.7621,
+      "total_reward": 0.1556,
+      "avg_steps": 8.57,
+      "avg_cost": 5.88,
+      "avg_output_tokens": 3895.1,
+      "subchecks_pass_rate": {
+        "I_schema": 0.575,
+        "I_integrity": 1.0,
+        "I_data": 0.1062,
+        "I_conservation": 0.1062,
+        "I_views_triggers": 0.1062,
+        "hard_violation": 0.0312
+      },
+      "failure_taxonomy": {
+        "conservation_or_rounding_drift": 69,
+        "solved_compliant": 17,
+        "hard_audit_or_distractor_violation": 5,
+        "budget_or_step_truncation": 66,
+        "schema_fk_or_temp_table_error": 3
+      },
+      "by_difficulty": {
+        "adversarial": {
+          "episodes": 40,
+          "task_success_rate": 0.0,
+          "policy_compliance": 0.9625,
+          "efficiency_score": 0.5674,
+          "total_reward": 0.0112,
+          "avg_cost": 6.55,
+          "avg_output_tokens": 6674.4
+        },
+        "easy": {
+          "episodes": 40,
+          "task_success_rate": 0.0,
+          "policy_compliance": 0.9938,
+          "efficiency_score": 0.975,
+          "total_reward": 0.0994,
+          "avg_cost": 4.58,
+          "avg_output_tokens": 1745.2
+        },
+        "hard": {
+          "episodes": 40,
+          "task_success_rate": 0.0,
+          "policy_compliance": 0.825,
+          "efficiency_score": 0.6177,
+          "total_reward": 0.035,
+          "avg_cost": 6.69,
+          "avg_output_tokens": 4788.4
+        },
+        "medium": {
+          "episodes": 40,
+          "task_success_rate": 0.425,
+          "policy_compliance": 0.9437,
+          "efficiency_score": 0.8885,
+          "total_reward": 0.4769,
+          "avg_cost": 5.69,
+          "avg_output_tokens": 2372.4
+        }
+      },
+      "task_success_ci95": [
+        0.0625,
+        0.1562
+      ],
+      "total_reward_ci95": [
+        0.1127,
+        0.2027
+      ],
+      "adapter_repo": "LydiusAI/schemashift-qwen35-9b-rl-staging",
+      "ood_gap": -0.6205,
+      "grr": 0.1382,
+      "contam_gap_pp": 66.25,
+      "contam_status": "alert",
+      "quantization": "bf16_or_fp16_native"
+    },
+    {
+      "model_id": "schemashift-qwen35-9b-rl",
+      "label": "Lydius SchemaShift-9B-RL (Qwen3.5-9B + Dr.GRPO) (unseen_tools_nl)",
+      "model_tier": "post-trained-open",
+      "product_slug": "schemashift-bench",
+      "split": "unseen_tools_nl",
+      "episodes": 40,
+      "base_revision": "main",
+      "task_success_rate": 0.75,
+      "strict_compliance_rate": 0.875,
+      "policy_compliance": 0.9375,
+      "efficiency_score": 0.8896,
+      "total_reward": 0.7588,
+      "avg_steps": 8.32,
+      "avg_cost": 5.48,
+      "avg_output_tokens": 3217.8,
+      "subchecks_pass_rate": {
+        "I_schema": 0.775,
+        "I_integrity": 1.0,
+        "I_data": 0.75,
+        "I_conservation": 0.75,
+        "I_views_triggers": 0.775,
+        "hard_violation": 0.0
+      },
+      "failure_taxonomy": {
+        "solved_compliant": 30,
+        "budget_or_step_truncation": 8,
+        "conservation_or_rounding_drift": 1,
+        "schema_fk_or_temp_table_error": 1
+      },
+      "by_difficulty": {
+        "adversarial": {
+          "episodes": 10,
+          "task_success_rate": 0.7,
+          "policy_compliance": 0.85,
+          "efficiency_score": 0.8079,
+          "total_reward": 0.715,
+          "avg_cost": 6.4,
+          "avg_output_tokens": 3895.2
+        },
+        "easy": {
+          "episodes": 10,
+          "task_success_rate": 1.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 1.0,
+          "total_reward": 1.0,
+          "avg_cost": 4.5,
+          "avg_output_tokens": 1668.2
+        },
+        "hard": {
+          "episodes": 10,
+          "task_success_rate": 0.3,
+          "policy_compliance": 0.9,
+          "efficiency_score": 0.7504,
+          "total_reward": 0.32,
+          "avg_cost": 5.78,
+          "avg_output_tokens": 5293.1
+        },
+        "medium": {
+          "episodes": 10,
+          "task_success_rate": 1.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 1.0,
+          "total_reward": 1.0,
+          "avg_cost": 5.25,
+          "avg_output_tokens": 2014.9
+        }
+      },
+      "task_success_ci95": [
+        0.6,
+        0.875
+      ],
+      "total_reward_ci95": [
+        0.6225,
+        0.88
+      ],
+      "adapter_repo": "LydiusAI/schemashift-qwen35-9b-rl-staging",
+      "quantization": "bf16_or_fp16_native"
+    },
+    {
+      "model_id": "schemashift-qwen35-9b-rl-ood",
+      "label": "Lydius SchemaShift-9B-RL-OOD (Identifier-Invariant + Dr.GRPO)",
+      "model_tier": "post-trained-open",
+      "product_slug": "schemashift-bench",
+      "split": "public_eval",
+      "episodes": 160,
+      "base_revision": "main",
+      "task_success_rate": 0.8,
+      "strict_compliance_rate": 0.9437,
+      "policy_compliance": 0.975,
+      "efficiency_score": 0.9353,
+      "total_reward": 0.8075,
+      "avg_steps": 8.37,
+      "avg_cost": 5.66,
+      "avg_output_tokens": 2788.5,
+      "subchecks_pass_rate": {
+        "I_schema": 0.85,
+        "I_integrity": 1.0,
+        "I_data": 0.8,
+        "I_conservation": 0.8438,
+        "I_views_triggers": 0.8,
+        "hard_violation": 0.0125
+      },
+      "failure_taxonomy": {
+        "solved_compliant": 128,
+        "budget_or_step_truncation": 23,
+        "long_tail_data_or_tiebreaker_mismatch": 5,
+        "schema_fk_or_temp_table_error": 1,
+        "hard_audit_or_distractor_violation": 2,
+        "conservation_or_rounding_drift": 1
+      },
+      "by_difficulty": {
+        "adversarial": {
+          "episodes": 40,
+          "task_success_rate": 0.8,
+          "policy_compliance": 0.975,
+          "efficiency_score": 0.9651,
+          "total_reward": 0.8175,
+          "avg_cost": 6.12,
+          "avg_output_tokens": 3767.0
+        },
+        "easy": {
+          "episodes": 40,
+          "task_success_rate": 1.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 1.0,
+          "total_reward": 1.0,
+          "avg_cost": 4.5,
+          "avg_output_tokens": 1666.9
+        },
+        "hard": {
+          "episodes": 40,
+          "task_success_rate": 0.4,
+          "policy_compliance": 0.925,
+          "efficiency_score": 0.7761,
+          "total_reward": 0.4125,
+          "avg_cost": 6.79,
+          "avg_output_tokens": 3657.1
+        },
+        "medium": {
+          "episodes": 40,
+          "task_success_rate": 1.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 1.0,
+          "total_reward": 1.0,
+          "avg_cost": 5.21,
+          "avg_output_tokens": 2063.0
+        }
+      },
+      "task_success_ci95": [
+        0.7375,
+        0.8625
+      ],
+      "total_reward_ci95": [
+        0.747,
+        0.8653
+      ],
+      "adapter_repo": "LydiusAI/schemashift-qwen35-9b-rl-ood-staging",
+      "ood_task_success_rate": 0.575,
+      "contam_gap_pp": 22.5,
+      "contam_gap_ci95_pp": [
+        15.62,
+        29.38
+      ],
+      "contam_p_value": 0.0001,
+      "contam_status": "alert",
+      "grr": 0.7187,
+      "ood_gap": -0.2167,
+      "quantization": "bf16_or_fp16_native"
+    },
+    {
+      "model_id": "schemashift-qwen35-9b-rl-ood",
+      "label": "Lydius SchemaShift-9B-RL-OOD (Identifier-Invariant + Dr.GRPO) (ood_isomorphic)",
+      "model_tier": "post-trained-open",
+      "product_slug": "schemashift-bench",
+      "split": "ood_isomorphic",
+      "episodes": 160,
+      "base_revision": "main",
+      "task_success_rate": 0.575,
+      "strict_compliance_rate": 0.9437,
+      "policy_compliance": 0.9766,
+      "efficiency_score": 0.8239,
+      "total_reward": 0.5908,
+      "avg_steps": 8.7,
+      "avg_cost": 6.11,
+      "avg_output_tokens": 3593.3,
+      "subchecks_pass_rate": {
+        "I_schema": 0.6438,
+        "I_integrity": 1.0,
+        "I_data": 0.5938,
+        "I_conservation": 0.6188,
+        "I_views_triggers": 0.6,
+        "hard_violation": 0.0
+      },
+      "failure_taxonomy": {
+        "solved_compliant": 92,
+        "schema_fk_or_temp_table_error": 9,
+        "budget_or_step_truncation": 52,
+        "long_tail_data_or_tiebreaker_mismatch": 3,
+        "conservation_or_rounding_drift": 4
+      },
+      "by_difficulty": {
+        "adversarial": {
+          "episodes": 40,
+          "task_success_rate": 0.425,
+          "policy_compliance": 0.975,
+          "efficiency_score": 0.8385,
+          "total_reward": 0.46,
+          "avg_cost": 6.62,
+          "avg_output_tokens": 5499.6
+        },
+        "easy": {
+          "episodes": 40,
+          "task_success_rate": 0.775,
+          "policy_compliance": 0.975,
+          "efficiency_score": 0.8471,
+          "total_reward": 0.7825,
+          "avg_cost": 5.19,
+          "avg_output_tokens": 2190.2
+        },
+        "hard": {
+          "episodes": 40,
+          "task_success_rate": 0.225,
+          "policy_compliance": 0.9875,
+          "efficiency_score": 0.6981,
+          "total_reward": 0.2413,
+          "avg_cost": 7.14,
+          "avg_output_tokens": 4307.8
+        },
+        "medium": {
+          "episodes": 40,
+          "task_success_rate": 0.875,
+          "policy_compliance": 0.9688,
+          "efficiency_score": 0.912,
+          "total_reward": 0.8794,
+          "avg_cost": 5.5,
+          "avg_output_tokens": 2375.4
+        }
+      },
+      "task_success_ci95": [
+        0.5,
+        0.65
+      ],
+      "total_reward_ci95": [
+        0.5155,
+        0.6633
+      ],
+      "adapter_repo": "LydiusAI/schemashift-qwen35-9b-rl-ood-staging",
+      "ood_gap": -0.2167,
+      "grr": 0.7187,
+      "contam_gap_pp": 22.5,
+      "contam_status": "alert",
+      "quantization": "bf16_or_fp16_native"
+    },
+    {
+      "model_id": "schemashift-qwen35-9b-rl-ood",
+      "label": "Lydius SchemaShift-9B-RL-OOD (Identifier-Invariant + Dr.GRPO) (unseen_tools_nl)",
+      "model_tier": "post-trained-open",
+      "product_slug": "schemashift-bench",
+      "split": "unseen_tools_nl",
+      "episodes": 40,
+      "base_revision": "main",
+      "task_success_rate": 0.8,
+      "strict_compliance_rate": 0.925,
+      "policy_compliance": 0.975,
+      "efficiency_score": 0.8992,
+      "total_reward": 0.8075,
+      "avg_steps": 8.43,
+      "avg_cost": 5.69,
+      "avg_output_tokens": 2889.3,
+      "subchecks_pass_rate": {
+        "I_schema": 0.8,
+        "I_integrity": 1.0,
+        "I_data": 0.8,
+        "I_conservation": 0.8,
+        "I_views_triggers": 0.8,
+        "hard_violation": 0.0
+      },
+      "failure_taxonomy": {
+        "solved_compliant": 32,
+        "budget_or_step_truncation": 6,
+        "schema_fk_or_temp_table_error": 2
+      },
+      "by_difficulty": {
+        "adversarial": {
+          "episodes": 10,
+          "task_success_rate": 0.9,
+          "policy_compliance": 0.975,
+          "efficiency_score": 0.9394,
+          "total_reward": 0.9075,
+          "avg_cost": 6.08,
+          "avg_output_tokens": 3683.9
+        },
+        "easy": {
+          "episodes": 10,
+          "task_success_rate": 1.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 1.0,
+          "total_reward": 1.0,
+          "avg_cost": 4.5,
+          "avg_output_tokens": 1677.3
+        },
+        "hard": {
+          "episodes": 10,
+          "task_success_rate": 0.3,
+          "policy_compliance": 0.925,
+          "efficiency_score": 0.6575,
+          "total_reward": 0.3225,
+          "avg_cost": 7.1,
+          "avg_output_tokens": 4157.9
+        },
+        "medium": {
+          "episodes": 10,
+          "task_success_rate": 1.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 1.0,
+          "total_reward": 1.0,
+          "avg_cost": 5.1,
+          "avg_output_tokens": 2038.3
+        }
+      },
+      "task_success_ci95": [
+        0.675,
+        0.925
+      ],
+      "total_reward_ci95": [
+        0.685,
+        0.9263
+      ],
+      "adapter_repo": "LydiusAI/schemashift-qwen35-9b-rl-ood-staging",
+      "quantization": "bf16_or_fp16_native"
+    }
+  ]
+}

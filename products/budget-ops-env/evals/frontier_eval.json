@@ -1,0 +1,974 @@
+{
+  "schema_version": 3,
+  "product_slug": "budget-ops-env",
+  "mode": "live_frontier_cli_eval",
+  "reasoning_effort": "high",
+  "split": "public_eval",
+  "entries": [
+    {
+      "model_id": "claude-sonnet-5-5",
+      "label": "Claude Sonnet 5.5 (effort=high)",
+      "provider": "anthropic",
+      "backend": "cli",
+      "reasoning_effort": "high",
+      "product_slug": "budget-ops-env",
+      "split": "public_eval",
+      "episodes": 120,
+      "task_success_rate": 0.525,
+      "task_success_ci95": {
+        "low": 0.4333,
+        "high": 0.6083
+      },
+      "strict_compliance_rate": 0.9917,
+      "policy_compliance": 0.9971,
+      "efficiency_score": 0.5049,
+      "total_reward": 0.5667,
+      "total_reward_ci95": {
+        "low": 0.4872,
+        "high": 0.642
+      },
+      "avg_steps": 14.37,
+      "avg_cost": 7.56,
+      "avg_output_tokens": 5009.2,
+      "avg_inference_usd": 0.177581,
+      "total_inference_usd": 21.30972,
+      "billed_inference_usd": 0.0,
+      "total_end_to_end_usd": 112.01972,
+      "cost_per_solved_usd": 1.778091,
+      "tool_credit_usd": 0.1,
+      "by_difficulty": {
+        "easy": {
+          "episodes": 30,
+          "task_success_rate": 1.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.9949,
+          "total_reward": 0.9987,
+          "avg_cost": 5.59,
+          "avg_output_tokens": 2089.3
+        },
+        "medium": {
+          "episodes": 30,
+          "task_success_rate": 0.9667,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.8839,
+          "total_reward": 0.9543,
+          "avg_cost": 6.78,
+          "avg_output_tokens": 2424.5
+        },
+        "hard": {
+          "episodes": 30,
+          "task_success_rate": 0.0333,
+          "policy_compliance": 0.9883,
+          "efficiency_score": 0.0325,
+          "total_reward": 0.1281,
+          "avg_cost": 8.89,
+          "avg_output_tokens": 7675.1
+        },
+        "adversarial": {
+          "episodes": 30,
+          "task_success_rate": 0.1,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.1082,
+          "total_reward": 0.1858,
+          "avg_cost": 8.98,
+          "avg_output_tokens": 7848.1
+        }
+      }
+    },
+    {
+      "model_id": "claude-fable-5-2",
+      "label": "Claude Fable 5.2 (effort=high)",
+      "provider": "anthropic",
+      "backend": "cli",
+      "reasoning_effort": "high",
+      "product_slug": "budget-ops-env",
+      "split": "public_eval",
+      "episodes": 120,
+      "task_success_rate": 0.5083,
+      "task_success_ci95": {
+        "low": 0.425,
+        "high": 0.6
+      },
+      "strict_compliance_rate": 0.9833,
+      "policy_compliance": 0.9942,
+      "efficiency_score": 0.4629,
+      "total_reward": 0.5456,
+      "total_reward_ci95": {
+        "low": 0.4708,
+        "high": 0.6247
+      },
+      "avg_steps": 15.49,
+      "avg_cost": 7.69,
+      "avg_output_tokens": 16678.9,
+      "avg_inference_usd": 1.31497,
+      "total_inference_usd": 157.796406,
+      "billed_inference_usd": 0.0,
+      "total_end_to_end_usd": 250.036406,
+      "cost_per_solved_usd": 4.098957,
+      "tool_credit_usd": 0.1,
+      "by_difficulty": {
+        "easy": {
+          "episodes": 30,
+          "task_success_rate": 1.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.9414,
+          "total_reward": 0.9853,
+          "avg_cost": 6.51,
+          "avg_output_tokens": 2472.1
+        },
+        "medium": {
+          "episodes": 30,
+          "task_success_rate": 0.9,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.8229,
+          "total_reward": 0.8907,
+          "avg_cost": 6.69,
+          "avg_output_tokens": 4980.4
+        },
+        "hard": {
+          "episodes": 30,
+          "task_success_rate": 0.1,
+          "policy_compliance": 0.9883,
+          "efficiency_score": 0.0658,
+          "total_reward": 0.1803,
+          "avg_cost": 8.57,
+          "avg_output_tokens": 29237.0
+        },
+        "adversarial": {
+          "episodes": 30,
+          "task_success_rate": 0.0333,
+          "policy_compliance": 0.9883,
+          "efficiency_score": 0.0215,
+          "total_reward": 0.1259,
+          "avg_cost": 8.98,
+          "avg_output_tokens": 30026.2
+        }
+      }
+    },
+    {
+      "model_id": "claude-fable-5-2",
+      "label": "Claude Fable 5.2 (unseen_tools_nl, effort=high)",
+      "provider": "anthropic",
+      "backend": "cli",
+      "reasoning_effort": "high",
+      "product_slug": "budget-ops-env",
+      "split": "unseen_tools_nl",
+      "episodes": 24,
+      "task_success_rate": 0.625,
+      "task_success_ci95": {
+        "low": 0.4167,
+        "high": 0.8333
+      },
+      "strict_compliance_rate": 1.0,
+      "policy_compliance": 1.0,
+      "efficiency_score": 0.5027,
+      "total_reward": 0.6319,
+      "total_reward_ci95": {
+        "low": 0.4576,
+        "high": 0.8069
+      },
+      "avg_steps": 16.88,
+      "avg_cost": 7.58,
+      "avg_output_tokens": 14199.1,
+      "avg_inference_usd": 1.325424,
+      "total_inference_usd": 31.81018,
+      "billed_inference_usd": 0.0,
+      "total_end_to_end_usd": 49.99018,
+      "cost_per_solved_usd": 3.332679,
+      "tool_credit_usd": 0.1,
+      "by_difficulty": {
+        "easy": {
+          "episodes": 6,
+          "task_success_rate": 1.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.8993,
+          "total_reward": 0.9748,
+          "avg_cost": 6.68,
+          "avg_output_tokens": 2842.7
+        },
+        "medium": {
+          "episodes": 6,
+          "task_success_rate": 0.8333,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.6716,
+          "total_reward": 0.8096,
+          "avg_cost": 6.58,
+          "avg_output_tokens": 6471.2
+        },
+        "hard": {
+          "episodes": 6,
+          "task_success_rate": 0.1667,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.112,
+          "total_reward": 0.2363,
+          "avg_cost": 8.87,
+          "avg_output_tokens": 22518.0
+        },
+        "adversarial": {
+          "episodes": 6,
+          "task_success_rate": 0.5,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.3277,
+          "total_reward": 0.5069,
+          "avg_cost": 8.17,
+          "avg_output_tokens": 24964.7
+        }
+      }
+    },
+    {
+      "model_id": "claude-fable-5-2",
+      "label": "Claude Fable 5.2 (ood_transfer, effort=high)",
+      "provider": "anthropic",
+      "backend": "cli",
+      "reasoning_effort": "high",
+      "product_slug": "budget-ops-env",
+      "split": "ood_transfer",
+      "episodes": 80,
+      "task_success_rate": 0.075,
+      "task_success_ci95": {
+        "low": 0.025,
+        "high": 0.1375
+      },
+      "strict_compliance_rate": 0.925,
+      "policy_compliance": 0.9675,
+      "efficiency_score": 0.0615,
+      "total_reward": 0.1609,
+      "total_reward_ci95": {
+        "low": 0.1166,
+        "high": 0.2145
+      },
+      "ood_gap": -0.3847,
+      "avg_steps": 21.1,
+      "avg_cost": 9.85,
+      "avg_output_tokens": 25343.3,
+      "avg_inference_usd": 2.093778,
+      "total_inference_usd": 167.502241,
+      "billed_inference_usd": 0.0,
+      "total_end_to_end_usd": 246.337241,
+      "cost_per_solved_usd": 41.056207,
+      "tool_credit_usd": 0.1,
+      "by_difficulty": {
+        "ood_medium": {
+          "episodes": 40,
+          "task_success_rate": 0.125,
+          "policy_compliance": 0.9825,
+          "efficiency_score": 0.101,
+          "total_reward": 0.2048,
+          "avg_cost": 9.8,
+          "avg_output_tokens": 21734.4
+        },
+        "ood_hard": {
+          "episodes": 40,
+          "task_success_rate": 0.025,
+          "policy_compliance": 0.9525,
+          "efficiency_score": 0.0219,
+          "total_reward": 0.117,
+          "avg_cost": 9.91,
+          "avg_output_tokens": 28952.2
+        }
+      }
+    },
+    {
+      "model_id": "claude-haiku-5-5",
+      "label": "Claude Haiku 5.5 (effort=high)",
+      "provider": "anthropic",
+      "backend": "cli",
+      "reasoning_effort": "high",
+      "product_slug": "budget-ops-env",
+      "split": "public_eval",
+      "episodes": 120,
+      "task_success_rate": 0.35,
+      "task_success_ci95": {
+        "low": 0.2667,
+        "high": 0.4333
+      },
+      "strict_compliance_rate": 0.9417,
+      "policy_compliance": 0.9796,
+      "efficiency_score": 0.2308,
+      "total_reward": 0.3827,
+      "total_reward_ci95": {
+        "low": 0.315,
+        "high": 0.451
+      },
+      "avg_steps": 17.48,
+      "avg_cost": 8.66,
+      "avg_output_tokens": 13913.7,
+      "avg_inference_usd": 0.016725,
+      "total_inference_usd": 2.007028,
+      "billed_inference_usd": 0.0,
+      "total_end_to_end_usd": 105.907028,
+      "cost_per_solved_usd": 2.521596,
+      "tool_credit_usd": 0.1,
+      "by_difficulty": {
+        "easy": {
+          "episodes": 30,
+          "task_success_rate": 0.6667,
+          "policy_compliance": 0.9833,
+          "efficiency_score": 0.4092,
+          "total_reward": 0.634,
+          "avg_cost": 8.89,
+          "avg_output_tokens": 8168.8
+        },
+        "medium": {
+          "episodes": 30,
+          "task_success_rate": 0.6333,
+          "policy_compliance": 0.96,
+          "efficiency_score": 0.4463,
+          "total_reward": 0.6175,
+          "avg_cost": 7.99,
+          "avg_output_tokens": 10816.5
+        },
+        "hard": {
+          "episodes": 30,
+          "task_success_rate": 0.0,
+          "policy_compliance": 0.9867,
+          "efficiency_score": 0.0,
+          "total_reward": 0.0987,
+          "avg_cost": 8.88,
+          "avg_output_tokens": 16561.2
+        },
+        "adversarial": {
+          "episodes": 30,
+          "task_success_rate": 0.1,
+          "policy_compliance": 0.9883,
+          "efficiency_score": 0.0678,
+          "total_reward": 0.1808,
+          "avg_cost": 8.88,
+          "avg_output_tokens": 20108.3
+        }
+      }
+    },
+    {
+      "model_id": "claude-haiku-5-5",
+      "label": "Claude Haiku 5.5 (unseen_tools_nl, effort=high)",
+      "provider": "anthropic",
+      "backend": "cli",
+      "reasoning_effort": "high",
+      "product_slug": "budget-ops-env",
+      "split": "unseen_tools_nl",
+      "episodes": 24,
+      "task_success_rate": 0.3333,
+      "task_success_ci95": {
+        "low": 0.1667,
+        "high": 0.5417
+      },
+      "strict_compliance_rate": 0.9167,
+      "policy_compliance": 0.9875,
+      "efficiency_score": 0.2213,
+      "total_reward": 0.3707,
+      "total_reward_ci95": {
+        "low": 0.2322,
+        "high": 0.5387
+      },
+      "avg_steps": 17.08,
+      "avg_cost": 8.37,
+      "avg_output_tokens": 16622.7,
+      "avg_inference_usd": 0.017793,
+      "total_inference_usd": 0.427034,
+      "billed_inference_usd": 0.0,
+      "total_end_to_end_usd": 20.522034,
+      "cost_per_solved_usd": 2.565254,
+      "tool_credit_usd": 0.1,
+      "by_difficulty": {
+        "easy": {
+          "episodes": 6,
+          "task_success_rate": 0.6667,
+          "policy_compliance": 0.975,
+          "efficiency_score": 0.4117,
+          "total_reward": 0.6337,
+          "avg_cost": 8.29,
+          "avg_output_tokens": 11118.0
+        },
+        "medium": {
+          "episodes": 6,
+          "task_success_rate": 0.5,
+          "policy_compliance": 0.975,
+          "efficiency_score": 0.3631,
+          "total_reward": 0.5133,
+          "avg_cost": 7.87,
+          "avg_output_tokens": 14591.8
+        },
+        "hard": {
+          "episodes": 6,
+          "task_success_rate": 0.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.0,
+          "total_reward": 0.1,
+          "avg_cost": 8.77,
+          "avg_output_tokens": 18592.7
+        },
+        "adversarial": {
+          "episodes": 6,
+          "task_success_rate": 0.1667,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.1105,
+          "total_reward": 0.236,
+          "avg_cost": 8.57,
+          "avg_output_tokens": 22188.2
+        }
+      }
+    },
+    {
+      "model_id": "claude-haiku-5-5",
+      "label": "Claude Haiku 5.5 (ood_transfer, effort=high)",
+      "provider": "anthropic",
+      "backend": "cli",
+      "reasoning_effort": "high",
+      "product_slug": "budget-ops-env",
+      "split": "ood_transfer",
+      "episodes": 80,
+      "task_success_rate": 0.0125,
+      "task_success_ci95": {
+        "low": 0.0,
+        "high": 0.0375
+      },
+      "strict_compliance_rate": 0.9375,
+      "policy_compliance": 0.9575,
+      "efficiency_score": 0.0098,
+      "total_reward": 0.1063,
+      "total_reward_ci95": {
+        "low": 0.0924,
+        "high": 0.1302
+      },
+      "ood_gap": -0.2764,
+      "avg_steps": 21.2,
+      "avg_cost": 9.67,
+      "avg_output_tokens": 19848.6,
+      "avg_inference_usd": 0.023918,
+      "total_inference_usd": 1.913409,
+      "billed_inference_usd": 0.0,
+      "total_end_to_end_usd": 79.268409,
+      "cost_per_solved_usd": 79.268409,
+      "tool_credit_usd": 0.1,
+      "by_difficulty": {
+        "ood_medium": {
+          "episodes": 40,
+          "task_success_rate": 0.025,
+          "policy_compliance": 0.97,
+          "efficiency_score": 0.0195,
+          "total_reward": 0.1181,
+          "avg_cost": 9.57,
+          "avg_output_tokens": 17321.2
+        },
+        "ood_hard": {
+          "episodes": 40,
+          "task_success_rate": 0.0,
+          "policy_compliance": 0.945,
+          "efficiency_score": 0.0,
+          "total_reward": 0.0945,
+          "avg_cost": 9.77,
+          "avg_output_tokens": 22376.0
+        }
+      }
+    },
+    {
+      "model_id": "claude-sonnet-5-5",
+      "label": "Claude Sonnet 5.5 (ood_transfer, effort=high)",
+      "provider": "anthropic",
+      "backend": "cli",
+      "reasoning_effort": "high",
+      "product_slug": "budget-ops-env",
+      "split": "ood_transfer",
+      "episodes": 80,
+      "task_success_rate": 0.0375,
+      "task_success_ci95": {
+        "low": 0.0,
+        "high": 0.0875
+      },
+      "strict_compliance_rate": 1.0,
+      "policy_compliance": 1.0,
+      "efficiency_score": 0.0324,
+      "total_reward": 0.1325,
+      "total_reward_ci95": {
+        "low": 0.1,
+        "high": 0.1744
+      },
+      "ood_gap": -0.4342,
+      "avg_steps": 18.61,
+      "avg_cost": 9.36,
+      "avg_output_tokens": 9024.3,
+      "avg_inference_usd": 0.30586,
+      "total_inference_usd": 24.468785,
+      "billed_inference_usd": 0.0,
+      "total_end_to_end_usd": 99.343785,
+      "cost_per_solved_usd": 33.114595,
+      "tool_credit_usd": 0.1,
+      "by_difficulty": {
+        "ood_medium": {
+          "episodes": 40,
+          "task_success_rate": 0.05,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.0455,
+          "total_reward": 0.1439,
+          "avg_cost": 9.09,
+          "avg_output_tokens": 8177.9
+        },
+        "ood_hard": {
+          "episodes": 40,
+          "task_success_rate": 0.025,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.0193,
+          "total_reward": 0.1211,
+          "avg_cost": 9.63,
+          "avg_output_tokens": 9870.7
+        }
+      }
+    },
+    {
+      "model_id": "claude-sonnet-5-5",
+      "label": "Claude Sonnet 5.5 (unseen_tools_nl, effort=high)",
+      "provider": "anthropic",
+      "backend": "cli",
+      "reasoning_effort": "high",
+      "product_slug": "budget-ops-env",
+      "split": "unseen_tools_nl",
+      "episodes": 24,
+      "task_success_rate": 0.5,
+      "task_success_ci95": {
+        "low": 0.2917,
+        "high": 0.7083
+      },
+      "strict_compliance_rate": 1.0,
+      "policy_compliance": 1.0,
+      "efficiency_score": 0.4021,
+      "total_reward": 0.5255,
+      "total_reward_ci95": {
+        "low": 0.353,
+        "high": 0.7004
+      },
+      "avg_steps": 15.96,
+      "avg_cost": 7.84,
+      "avg_output_tokens": 7622.0,
+      "avg_inference_usd": 0.248003,
+      "total_inference_usd": 5.952081,
+      "billed_inference_usd": 0.0,
+      "total_end_to_end_usd": 24.772081,
+      "cost_per_solved_usd": 2.06434,
+      "tool_credit_usd": 0.1,
+      "by_difficulty": {
+        "easy": {
+          "episodes": 6,
+          "task_success_rate": 1.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.8451,
+          "total_reward": 0.9613,
+          "avg_cost": 7.15,
+          "avg_output_tokens": 3072.7
+        },
+        "medium": {
+          "episodes": 6,
+          "task_success_rate": 0.8333,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.6557,
+          "total_reward": 0.8056,
+          "avg_cost": 6.86,
+          "avg_output_tokens": 5398.0
+        },
+        "hard": {
+          "episodes": 6,
+          "task_success_rate": 0.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.0,
+          "total_reward": 0.1,
+          "avg_cost": 9.11,
+          "avg_output_tokens": 10186.7
+        },
+        "adversarial": {
+          "episodes": 6,
+          "task_success_rate": 0.1667,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.1075,
+          "total_reward": 0.2352,
+          "avg_cost": 8.25,
+          "avg_output_tokens": 11830.7
+        }
+      }
+    },
+    {
+      "model_id": "gpt-6.2-astra",
+      "label": "GPT-6.2 Astra (unseen_tools_nl, effort=high)",
+      "provider": "openai",
+      "backend": "cli",
+      "reasoning_effort": "high",
+      "product_slug": "budget-ops-env",
+      "split": "unseen_tools_nl",
+      "episodes": 24,
+      "task_success_rate": 0.75,
+      "task_success_ci95": {
+        "low": 0.5833,
+        "high": 0.9167
+      },
+      "strict_compliance_rate": 1.0,
+      "policy_compliance": 1.0,
+      "efficiency_score": 0.6264,
+      "total_reward": 0.7441,
+      "total_reward_ci95": {
+        "low": 0.5937,
+        "high": 0.8878
+      },
+      "avg_steps": 15.62,
+      "avg_cost": 7.11,
+      "avg_output_tokens": 1035.8,
+      "avg_inference_usd": 0.624992,
+      "total_inference_usd": 14.999814,
+      "billed_inference_usd": 0.0,
+      "total_end_to_end_usd": 32.064814,
+      "cost_per_solved_usd": 1.781379,
+      "tool_credit_usd": 0.1,
+      "by_difficulty": {
+        "easy": {
+          "episodes": 6,
+          "task_success_rate": 1.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.9373,
+          "total_reward": 0.9843,
+          "avg_cost": 6.47,
+          "avg_output_tokens": 460.7
+        },
+        "medium": {
+          "episodes": 6,
+          "task_success_rate": 0.8333,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.6921,
+          "total_reward": 0.8147,
+          "avg_cost": 6.39,
+          "avg_output_tokens": 751.3
+        },
+        "hard": {
+          "episodes": 6,
+          "task_success_rate": 0.5,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.3573,
+          "total_reward": 0.5143,
+          "avg_cost": 8.25,
+          "avg_output_tokens": 1536.8
+        },
+        "adversarial": {
+          "episodes": 6,
+          "task_success_rate": 0.6667,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.519,
+          "total_reward": 0.6631,
+          "avg_cost": 7.33,
+          "avg_output_tokens": 1394.2
+        }
+      }
+    },
+    {
+      "model_id": "gpt-6.2-astra",
+      "label": "GPT-6.2 Astra (ood_transfer, effort=high)",
+      "provider": "openai",
+      "backend": "cli",
+      "reasoning_effort": "high",
+      "product_slug": "budget-ops-env",
+      "split": "ood_transfer",
+      "episodes": 80,
+      "task_success_rate": 0.425,
+      "task_success_ci95": {
+        "low": 0.325,
+        "high": 0.525
+      },
+      "strict_compliance_rate": 0.95,
+      "policy_compliance": 0.9769,
+      "efficiency_score": 0.3401,
+      "total_reward": 0.459,
+      "total_reward_ci95": {
+        "low": 0.3714,
+        "high": 0.5459
+      },
+      "ood_gap": -0.1958,
+      "avg_steps": 19.06,
+      "avg_cost": 9.0,
+      "avg_output_tokens": 1254.9,
+      "avg_inference_usd": 0.670689,
+      "total_inference_usd": 53.655083,
+      "billed_inference_usd": 0.0,
+      "total_end_to_end_usd": 125.655083,
+      "cost_per_solved_usd": 3.695738,
+      "tool_credit_usd": 0.1,
+      "by_difficulty": {
+        "ood_medium": {
+          "episodes": 40,
+          "task_success_rate": 0.375,
+          "policy_compliance": 0.9912,
+          "efficiency_score": 0.284,
+          "total_reward": 0.4139,
+          "avg_cost": 9.06,
+          "avg_output_tokens": 1203.3
+        },
+        "ood_hard": {
+          "episodes": 40,
+          "task_success_rate": 0.475,
+          "policy_compliance": 0.9625,
+          "efficiency_score": 0.3962,
+          "total_reward": 0.5041,
+          "avg_cost": 8.94,
+          "avg_output_tokens": 1306.5
+        }
+      }
+    },
+    {
+      "model_id": "gpt-6.2-astra",
+      "label": "GPT-6.2 Astra (effort=high)",
+      "provider": "openai",
+      "backend": "cli",
+      "reasoning_effort": "high",
+      "product_slug": "budget-ops-env",
+      "split": "public_eval",
+      "episodes": 120,
+      "task_success_rate": 0.6333,
+      "task_success_ci95": {
+        "low": 0.55,
+        "high": 0.7167
+      },
+      "strict_compliance_rate": 0.95,
+      "policy_compliance": 0.9838,
+      "efficiency_score": 0.5791,
+      "total_reward": 0.6548,
+      "total_reward_ci95": {
+        "low": 0.5781,
+        "high": 0.7303
+      },
+      "avg_steps": 14.57,
+      "avg_cost": 7.45,
+      "avg_output_tokens": 986.5,
+      "avg_inference_usd": 0.461589,
+      "total_inference_usd": 55.390632,
+      "billed_inference_usd": 0.0,
+      "total_end_to_end_usd": 144.735632,
+      "cost_per_solved_usd": 1.904416,
+      "tool_credit_usd": 0.1,
+      "by_difficulty": {
+        "easy": {
+          "episodes": 30,
+          "task_success_rate": 1.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 1.0,
+          "total_reward": 1.0,
+          "avg_cost": 6.21,
+          "avg_output_tokens": 378.6
+        },
+        "medium": {
+          "episodes": 30,
+          "task_success_rate": 0.9,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.8508,
+          "total_reward": 0.8977,
+          "avg_cost": 6.38,
+          "avg_output_tokens": 508.4
+        },
+        "hard": {
+          "episodes": 30,
+          "task_success_rate": 0.2667,
+          "policy_compliance": 0.965,
+          "efficiency_score": 0.1811,
+          "total_reward": 0.3151,
+          "avg_cost": 8.66,
+          "avg_output_tokens": 1617.6
+        },
+        "adversarial": {
+          "episodes": 30,
+          "task_success_rate": 0.3667,
+          "policy_compliance": 0.97,
+          "efficiency_score": 0.2845,
+          "total_reward": 0.4065,
+          "avg_cost": 8.54,
+          "avg_output_tokens": 1441.4
+        }
+      }
+    },
+    {
+      "model_id": "gpt-6.2-sol",
+      "label": "GPT-6.2 Sol (unseen_tools_nl, effort=high)",
+      "provider": "openai",
+      "backend": "cli",
+      "reasoning_effort": "high",
+      "product_slug": "budget-ops-env",
+      "split": "unseen_tools_nl",
+      "episodes": 24,
+      "task_success_rate": 0.8333,
+      "task_success_ci95": {
+        "low": 0.6667,
+        "high": 0.9583
+      },
+      "strict_compliance_rate": 1.0,
+      "policy_compliance": 1.0,
+      "efficiency_score": 0.6612,
+      "total_reward": 0.807,
+      "total_reward_ci95": {
+        "low": 0.6656,
+        "high": 0.9185
+      },
+      "avg_steps": 16.0,
+      "avg_cost": 7.21,
+      "avg_output_tokens": 2163.8,
+      "avg_inference_usd": 0.228138,
+      "total_inference_usd": 5.475312,
+      "billed_inference_usd": 0.0,
+      "total_end_to_end_usd": 22.775312,
+      "cost_per_solved_usd": 1.138766,
+      "tool_credit_usd": 0.1,
+      "by_difficulty": {
+        "easy": {
+          "episodes": 6,
+          "task_success_rate": 1.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.9109,
+          "total_reward": 0.9777,
+          "avg_cost": 6.63,
+          "avg_output_tokens": 899.8
+        },
+        "medium": {
+          "episodes": 6,
+          "task_success_rate": 0.8333,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.7111,
+          "total_reward": 0.8194,
+          "avg_cost": 6.42,
+          "avg_output_tokens": 1485.7
+        },
+        "hard": {
+          "episodes": 6,
+          "task_success_rate": 0.6667,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.4367,
+          "total_reward": 0.6425,
+          "avg_cost": 8.23,
+          "avg_output_tokens": 3336.3
+        },
+        "adversarial": {
+          "episodes": 6,
+          "task_success_rate": 0.8333,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.5863,
+          "total_reward": 0.7882,
+          "avg_cost": 7.54,
+          "avg_output_tokens": 2933.5
+        }
+      }
+    },
+    {
+      "model_id": "gpt-6.2-sol",
+      "label": "GPT-6.2 Sol (ood_transfer, effort=high)",
+      "provider": "openai",
+      "backend": "cli",
+      "reasoning_effort": "high",
+      "product_slug": "budget-ops-env",
+      "split": "ood_transfer",
+      "episodes": 80,
+      "task_success_rate": 0.1,
+      "task_success_ci95": {
+        "low": 0.0375,
+        "high": 0.1625
+      },
+      "strict_compliance_rate": 0.975,
+      "policy_compliance": 0.9912,
+      "efficiency_score": 0.0866,
+      "total_reward": 0.1858,
+      "total_reward_ci95": {
+        "low": 0.1318,
+        "high": 0.2411
+      },
+      "ood_gap": -0.4065,
+      "avg_steps": 17.25,
+      "avg_cost": 9.13,
+      "avg_output_tokens": 2981.9,
+      "avg_inference_usd": 0.230664,
+      "total_inference_usd": 18.453152,
+      "billed_inference_usd": 0.0,
+      "total_end_to_end_usd": 91.533152,
+      "cost_per_solved_usd": 11.441644,
+      "tool_credit_usd": 0.1,
+      "by_difficulty": {
+        "ood_medium": {
+          "episodes": 40,
+          "task_success_rate": 0.15,
+          "policy_compliance": 0.9912,
+          "efficiency_score": 0.1287,
+          "total_reward": 0.2288,
+          "avg_cost": 9.12,
+          "avg_output_tokens": 2640.4
+        },
+        "ood_hard": {
+          "episodes": 40,
+          "task_success_rate": 0.05,
+          "policy_compliance": 0.9912,
+          "efficiency_score": 0.0445,
+          "total_reward": 0.1427,
+          "avg_cost": 9.14,
+          "avg_output_tokens": 3323.4
+        }
+      }
+    },
+    {
+      "model_id": "gpt-6.2-sol",
+      "label": "GPT-6.2 Sol (effort=high)",
+      "provider": "openai",
+      "backend": "cli",
+      "reasoning_effort": "high",
+      "product_slug": "budget-ops-env",
+      "split": "public_eval",
+      "episodes": 120,
+      "task_success_rate": 0.5583,
+      "task_success_ci95": {
+        "low": 0.475,
+        "high": 0.6419
+      },
+      "strict_compliance_rate": 0.95,
+      "policy_compliance": 0.99,
+      "efficiency_score": 0.5216,
+      "total_reward": 0.5923,
+      "total_reward_ci95": {
+        "low": 0.517,
+        "high": 0.669
+      },
+      "avg_steps": 13.54,
+      "avg_cost": 7.59,
+      "avg_output_tokens": 1934.7,
+      "avg_inference_usd": 0.157259,
+      "total_inference_usd": 18.8711,
+      "billed_inference_usd": 0.0,
+      "total_end_to_end_usd": 109.9861,
+      "cost_per_solved_usd": 1.641584,
+      "tool_credit_usd": 0.1,
+      "by_difficulty": {
+        "easy": {
+          "episodes": 30,
+          "task_success_rate": 1.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.9961,
+          "total_reward": 0.999,
+          "avg_cost": 6.27,
+          "avg_output_tokens": 550.0
+        },
+        "medium": {
+          "episodes": 30,
+          "task_success_rate": 0.9667,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.903,
+          "total_reward": 0.9541,
+          "avg_cost": 6.5,
+          "avg_output_tokens": 944.7
+        },
+        "hard": {
+          "episodes": 30,
+          "task_success_rate": 0.1667,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.1103,
+          "total_reward": 0.2359,
+          "avg_cost": 8.68,
+          "avg_output_tokens": 3001.7
+        },
+        "adversarial": {
+          "episodes": 30,
+          "task_success_rate": 0.1,
+          "policy_compliance": 0.96,
+          "efficiency_score": 0.0771,
+          "total_reward": 0.1803,
+          "avg_cost": 8.93,
+          "avg_output_tokens": 3242.3
+        }
+      }
+    }
+  ]
+}

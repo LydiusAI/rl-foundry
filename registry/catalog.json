@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "product_count": 3,
+  "products": [
+    {
+      "slug": "budget-ops-env",
+      "name": "BudgetOps-RL",
+      "kind": "environment",
+      "version": "1.1.0",
+      "status": "trained",
+      "summary": "Deterministic 6-table SQLite multi-turn SRE & FinOps RL environment with connected decoy subgraphs, silent warning passthrough proxies, 4-tier 12-tool Value-of-Information cost pyramid, 7 coupled multi-table fault equations, negated Change Freeze carve-outs, transient HTTP 429 recovery, no feedback oracle, and OOD structural transfer.",
+      "tags": [
+        "rl-environment",
+        "efficiency-rl",
+        "anti-contamination",
+        "multi-turn",
+        "tool-use",
+        "diamond-dag",
+        "change-freeze",
+        "ood-transfer",
+        "sqlite"
+      ],
+      "license_code": "Apache-2.0",
+      "license_data": "CC-BY-4.0",
+      "verifier_type": "deterministic_state",
+      "provenance": {
+        "clean_room_attested": true,
+        "origin": "100% synthetic parametric DAG & runbook generator authored in-house",
+        "external_datasets_used": [],
+        "holdout_commitment_sha256": "pending-private-seed"
+      },
+      "entrypoints": {
+        "env_module": "env:BudgetOpsEnv",
+        "generator_module": "generator:BudgetOpsGenerator",
+        "eval_runner": "baselines:run_baseline_suite"
+      },
+      "colab": {
+        "train_script": "products/budget-ops-env/colab/train_grpo.py",
+        "requirements": "products/budget-ops-env/colab/requirements.txt",
+        "recommended_gpu": "L4",
+        "estimated_cu_per_run": 45
+      },
+      "links": {
+        "github": "https://github.com/LydiusAI/rl-foundry/tree/main/products/budget-ops-env",
+        "huggingface_dataset": "",
+        "huggingface_model": ""
+      },
+      "path": "products/budget-ops-env"
+    },
+    {
+      "slug": "invariant-patch-env",
+      "name": "InvariantPatch-RL",
+      "kind": "environment",
+      "version": "1.0.0",
+      "status": "released",
+      "summary": "Deterministic multi-file Python code-repair and mutant-killing test-synthesis RL environment across 8 architectural topologies (6 core + 2 held-out structural OOD), verified out-of-process against an independent abstract spec oracle, a 3-implementation golden equivalence class, 100% certified semantic mutant kills, constant-folded counterfactual config perturbations, and ExternalBugBench-40.",
+      "tags": [
+        "rl-environment",
+        "benchmark",
+        "code-repair",
+        "mutation-testing",
+        "counterfactual-eval",
+        "anti-contamination",
+        "multi-turn",
+        "lydius"
+      ],
+      "license_code": "Apache-2.0",
+      "license_data": "CC-BY-4.0",
+      "verifier_type": "deterministic_state",
+      "provenance": {
+        "clean_room_attested": true,
+        "origin": "100% clean-room ContractIR, 8-topology PAIGE-v2 synthesizer, exhaustive 2^|S| defect-subset certifier, and ExternalBugBench-40 authored in-house by Lydius (SD TECH S.r.l.)",
+        "external_datasets_used": [],
+        "holdout_commitment_sha256": "c3d7afe62ba4a9f80ea021cd63ef3865634475d640dfa88f6015a61da33fd3cf",
+        "composite_holdout_commitment_sha256": "f63c13b044bb973cead07db9ab169b27d229d950ebf3151d0e7b5a5d67aa53f6",
+        "runtime_fingerprint": "python=3.12.9;cost_meter=abstract_ast_v1"
+      },
+      "entrypoints": {
+        "env_module": "env:InvariantPatchEnv",
+        "generator_module": "generator:InvariantPatchGenerator",
+        "eval_runner": "baselines:run_baseline_suite"
+      },
+      "colab": {
+        "train_script": "products/invariant-patch-env/colab/train_grpo.py",
+        "requirements": "products/invariant-patch-env/colab/requirements.txt",
+        "recommended_gpu": "A100",
+        "estimated_cu_per_run": 28
+      },
+      "links": {
+        "github": "https://github.com/LydiusAI/rl-foundry/tree/main/products/invariant-patch-env",
+        "huggingface_dataset": "https://huggingface.co/datasets/LydiusAI/invariant-patch-bench",
+        "huggingface_model": "https://huggingface.co/LydiusAI/invariant-patch-qwen35-9b-rl"
+      },
+      "path": "products/invariant-patch-env"
+    },
+    {
+      "slug": "schemashift-bench",
+      "name": "SchemaShift-Bench",
+      "kind": "benchmark",
+      "version": "1.0.0",
+      "status": "trained",
+      "summary": "Anti-contamination parametric SQLite stateful schema migration and dirty-data reconciliation benchmark with 10 composable long-tail anomaly operators (> row 400), 1:1 isomorphic task bijections across 6 disjoint enterprise ontologies (4 core + 2 held-out OOD), strict authorizer/progress sandbox, and an 8-point audited state verifier.",
+      "tags": [
+        "benchmark",
+        "rl-environment",
+        "anti-contamination",
+        "sqlite",
+        "schema-migration",
+        "isomorphic-ood",
+        "multi-turn",
+        "lydius"
+      ],
+      "license_code": "Apache-2.0",
+      "license_data": "CC-BY-4.0",
+      "verifier_type": "deterministic_state",
+      "provenance": {
+        "clean_room_attested": true,
+        "origin": "100% synthetic parametric relational algebra, anomaly injector, and bijection engine authored in-house by Lydius (SD TECH S.r.l.)",
+        "external_datasets_used": [],
+        "holdout_commitment_sha256": "c10811227812671a8690ed3e3fadf1eeb1c4ccd9ca13053d04a0f780d2f26edb"
+      },
+      "entrypoints": {
+        "env_module": "env:SchemaShiftEnv",
+        "generator_module": "generator:SchemaShiftGenerator",
+        "eval_runner": "baselines:run_baseline_suite"
+      },
+      "colab": {
+        "train_script": "products/schemashift-bench/colab/train_sft_grpo.py",
+        "requirements": "products/schemashift-bench/colab/requirements.txt",
+        "recommended_gpu": "A100",
+        "estimated_cu_per_run": 140
+      },
+      "links": {
+        "github": "https://github.com/LydiusAI/rl-foundry/tree/main/products/schemashift-bench",
+        "huggingface_dataset": "",
+        "huggingface_model": ""
+      },
+      "path": "products/schemashift-bench"
+    }
+  ]
+}

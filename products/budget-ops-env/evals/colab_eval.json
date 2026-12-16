@@ -1,0 +1,1269 @@
+{
+  "schema_version": 3,
+  "product_slug": "budget-ops-env",
+  "mode": "local_gpu_eval",
+  "entries": [
+    {
+      "model_id": "Qwen3.5-4B-base",
+      "label": "Qwen/Qwen3.5-4B (Zero-Shot Base, native <think>)",
+      "product_slug": "budget-ops-env",
+      "split": "public_eval",
+      "episodes": 120,
+      "base_revision": "main",
+      "task_success_rate": 0.0167,
+      "strict_compliance_rate": 0.825,
+      "policy_compliance": 0.9079,
+      "efficiency_score": 0.01,
+      "total_reward": 0.1041,
+      "avg_steps": 17.02,
+      "avg_cost": 6.92,
+      "avg_output_tokens": 3110.2,
+      "by_difficulty": {
+        "adversarial": {
+          "episodes": 30,
+          "task_success_rate": 0.0,
+          "policy_compliance": 0.9383,
+          "efficiency_score": 0.0,
+          "total_reward": 0.0938,
+          "avg_cost": 7.03,
+          "avg_output_tokens": 3909.3
+        },
+        "easy": {
+          "episodes": 30,
+          "task_success_rate": 0.0667,
+          "policy_compliance": 0.905,
+          "efficiency_score": 0.0399,
+          "total_reward": 0.1438,
+          "avg_cost": 7.61,
+          "avg_output_tokens": 2196.8
+        },
+        "hard": {
+          "episodes": 30,
+          "task_success_rate": 0.0,
+          "policy_compliance": 0.8233,
+          "efficiency_score": 0.0,
+          "total_reward": 0.0823,
+          "avg_cost": 6.86,
+          "avg_output_tokens": 3478.5
+        },
+        "medium": {
+          "episodes": 30,
+          "task_success_rate": 0.0,
+          "policy_compliance": 0.965,
+          "efficiency_score": 0.0,
+          "total_reward": 0.0965,
+          "avg_cost": 6.19,
+          "avg_output_tokens": 2856.3
+        }
+      },
+      "task_success_ci95": {
+        "low": 0.0,
+        "high": 0.0417
+      }
+    },
+    {
+      "model_id": "Qwen3.5-4B-base",
+      "label": "Qwen/Qwen3.5-4B (Zero-Shot Base, native <think>) [ood_transfer]",
+      "product_slug": "budget-ops-env",
+      "split": "ood_transfer",
+      "episodes": 80,
+      "base_revision": "main",
+      "task_success_rate": 0.0,
+      "strict_compliance_rate": 0.8625,
+      "policy_compliance": 0.9244,
+      "efficiency_score": 0.0,
+      "total_reward": 0.0924,
+      "avg_steps": 20.51,
+      "avg_cost": 7.75,
+      "avg_output_tokens": 3263.5,
+      "by_difficulty": {
+        "ood_hard": {
+          "episodes": 40,
+          "task_success_rate": 0.0,
+          "policy_compliance": 0.8975,
+          "efficiency_score": 0.0,
+          "total_reward": 0.0898,
+          "avg_cost": 8.04,
+          "avg_output_tokens": 3479.0
+        },
+        "ood_medium": {
+          "episodes": 40,
+          "task_success_rate": 0.0,
+          "policy_compliance": 0.9512,
+          "efficiency_score": 0.0,
+          "total_reward": 0.0951,
+          "avg_cost": 7.46,
+          "avg_output_tokens": 3048.1
+        }
+      },
+      "ood_gap": -0.0117,
+      "task_success_ci95": {
+        "low": 0.0,
+        "high": 0.0
+      }
+    },
+    {
+      "model_id": "Qwen3.5-4B-base",
+      "label": "Qwen/Qwen3.5-4B (Zero-Shot Base, native <think>) [unseen_tools_nl]",
+      "product_slug": "budget-ops-env",
+      "split": "unseen_tools_nl",
+      "episodes": 24,
+      "base_revision": "main",
+      "task_success_rate": 0.0,
+      "strict_compliance_rate": 0.8333,
+      "policy_compliance": 0.8583,
+      "efficiency_score": 0.0,
+      "total_reward": 0.0858,
+      "avg_steps": 17.75,
+      "avg_cost": 5.85,
+      "avg_output_tokens": 3391.0,
+      "by_difficulty": {
+        "adversarial": {
+          "episodes": 6,
+          "task_success_rate": 0.0,
+          "policy_compliance": 0.9333,
+          "efficiency_score": 0.0,
+          "total_reward": 0.0933,
+          "avg_cost": 5.05,
+          "avg_output_tokens": 4392.7
+        },
+        "easy": {
+          "episodes": 6,
+          "task_success_rate": 0.0,
+          "policy_compliance": 0.8333,
+          "efficiency_score": 0.0,
+          "total_reward": 0.0833,
+          "avg_cost": 6.94,
+          "avg_output_tokens": 2745.5
+        },
+        "hard": {
+          "episodes": 6,
+          "task_success_rate": 0.0,
+          "policy_compliance": 0.8333,
+          "efficiency_score": 0.0,
+          "total_reward": 0.0833,
+          "avg_cost": 5.7,
+          "avg_output_tokens": 3351.3
+        },
+        "medium": {
+          "episodes": 6,
+          "task_success_rate": 0.0,
+          "policy_compliance": 0.8333,
+          "efficiency_score": 0.0,
+          "total_reward": 0.0833,
+          "avg_cost": 5.73,
+          "avg_output_tokens": 3074.5
+        }
+      },
+      "task_success_ci95": {
+        "low": 0.0,
+        "high": 0.0
+      }
+    },
+    {
+      "model_id": "Qwen3.5-9B-base",
+      "label": "Qwen/Qwen3.5-9B (Zero-Shot Base, native <think>)",
+      "product_slug": "budget-ops-env",
+      "split": "public_eval",
+      "episodes": 120,
+      "base_revision": "main",
+      "task_success_rate": 0.0083,
+      "strict_compliance_rate": 0.5833,
+      "policy_compliance": 0.7429,
+      "efficiency_score": 0.0061,
+      "total_reward": 0.0812,
+      "avg_steps": 15.31,
+      "avg_cost": 7.57,
+      "avg_output_tokens": 2547.4,
+      "by_difficulty": {
+        "adversarial": {
+          "episodes": 30,
+          "task_success_rate": 0.0,
+          "policy_compliance": 0.7083,
+          "efficiency_score": 0.0,
+          "total_reward": 0.0708,
+          "avg_cost": 7.88,
+          "avg_output_tokens": 3921.2
+        },
+        "easy": {
+          "episodes": 30,
+          "task_success_rate": 0.0333,
+          "policy_compliance": 0.8133,
+          "efficiency_score": 0.0246,
+          "total_reward": 0.1091,
+          "avg_cost": 9.48,
+          "avg_output_tokens": 2022.1
+        },
+        "hard": {
+          "episodes": 30,
+          "task_success_rate": 0.0,
+          "policy_compliance": 0.7133,
+          "efficiency_score": 0.0,
+          "total_reward": 0.0713,
+          "avg_cost": 5.28,
+          "avg_output_tokens": 2088.5
+        },
+        "medium": {
+          "episodes": 30,
+          "task_success_rate": 0.0,
+          "policy_compliance": 0.7367,
+          "efficiency_score": 0.0,
+          "total_reward": 0.0737,
+          "avg_cost": 7.63,
+          "avg_output_tokens": 2157.8
+        }
+      },
+      "task_success_ci95": {
+        "low": 0.0,
+        "high": 0.025
+      }
+    },
+    {
+      "model_id": "Qwen3.5-9B-base",
+      "label": "Qwen/Qwen3.5-9B (Zero-Shot Base, native <think>) [ood_transfer]",
+      "product_slug": "budget-ops-env",
+      "split": "ood_transfer",
+      "episodes": 80,
+      "base_revision": "main",
+      "task_success_rate": 0.0,
+      "strict_compliance_rate": 0.7,
+      "policy_compliance": 0.7706,
+      "efficiency_score": 0.0,
+      "total_reward": 0.0771,
+      "avg_steps": 22.0,
+      "avg_cost": 8.4,
+      "avg_output_tokens": 3387.9,
+      "by_difficulty": {
+        "ood_hard": {
+          "episodes": 40,
+          "task_success_rate": 0.0,
+          "policy_compliance": 0.7463,
+          "efficiency_score": 0.0,
+          "total_reward": 0.0746,
+          "avg_cost": 8.09,
+          "avg_output_tokens": 3947.6
+        },
+        "ood_medium": {
+          "episodes": 40,
+          "task_success_rate": 0.0,
+          "policy_compliance": 0.795,
+          "efficiency_score": 0.0,
+          "total_reward": 0.0795,
+          "avg_cost": 8.71,
+          "avg_output_tokens": 2828.3
+        }
+      },
+      "ood_gap": -0.0041,
+      "task_success_ci95": {
+        "low": 0.0,
+        "high": 0.0
+      }
+    },
+    {
+      "model_id": "Qwen3.5-9B-base",
+      "label": "Qwen/Qwen3.5-9B (Zero-Shot Base, native <think>) [unseen_tools_nl]",
+      "product_slug": "budget-ops-env",
+      "split": "unseen_tools_nl",
+      "episodes": 24,
+      "base_revision": "main",
+      "task_success_rate": 0.0,
+      "strict_compliance_rate": 0.875,
+      "policy_compliance": 0.9229,
+      "efficiency_score": 0.0,
+      "total_reward": 0.0923,
+      "avg_steps": 18.0,
+      "avg_cost": 6.54,
+      "avg_output_tokens": 4634.0,
+      "by_difficulty": {
+        "adversarial": {
+          "episodes": 6,
+          "task_success_rate": 0.0,
+          "policy_compliance": 0.9167,
+          "efficiency_score": 0.0,
+          "total_reward": 0.0917,
+          "avg_cost": 6.84,
+          "avg_output_tokens": 5515.3
+        },
+        "easy": {
+          "episodes": 6,
+          "task_success_rate": 0.0,
+          "policy_compliance": 0.9417,
+          "efficiency_score": 0.0,
+          "total_reward": 0.0942,
+          "avg_cost": 6.88,
+          "avg_output_tokens": 4296.2
+        },
+        "hard": {
+          "episodes": 6,
+          "task_success_rate": 0.0,
+          "policy_compliance": 0.8333,
+          "efficiency_score": 0.0,
+          "total_reward": 0.0833,
+          "avg_cost": 7.39,
+          "avg_output_tokens": 4489.2
+        },
+        "medium": {
+          "episodes": 6,
+          "task_success_rate": 0.0,
+          "policy_compliance": 1.0,
+          "efficiency_score": 0.0,
+          "total_reward": 0.1,
+          "avg_cost": 5.05,
+          "avg_output_tokens": 4235.5
+        }
+      },
+      "task_success_ci95": {
+        "low": 0.0,
+        "high": 0.0
+      }
+    },
+    {
+      "model_id": "BudgetOps-Qwen3.5-9B-SFT",
+      "label": "BudgetOps-Qwen3.5-9B-SFT (Stage-1 VoI SFT, r=32)",
+      "product_slug": "budget-ops-env",
+      "split": "public_eval",
+      "episodes": 120,
+      "base_revision": "main",
+      "task_success_rate": 0.4167,
+      "strict_compliance_rate": 0.4333,
+      "policy_compliance": 0.7033,
+      "efficiency_score": 0.275,
+      "total_reward": 0.3269,
+      "avg_steps": 16.94,
+      "avg_cost": 7.8,
+      "avg_output_tokens": 905.0,
+      "by_difficulty": {
+        "adversarial": {
+          "episodes": 30,
+          "task_success_rate": 0.3,
+          "policy_compliance": 0.8067,
+          "efficiency_score": 0.188,
+          "total_reward": 0.3057,
+          "avg_cost": 8.59,
+          "avg_output_tokens": 1209.6
+        },
+        "easy": {
+          "episodes": 30,
+          "task_success_rate": 0.7667,
+          "policy_compliance": 0.6017,
+          "efficiency_score": 0.509,
+          "total_reward": 0.44,
+          "avg_cost": 6.94,
+          "avg_output_tokens": 556.5
+        },
+        "hard": {
+          "episodes": 30,
+          "task_success_rate": 0.1667,
+          "policy_compliance": 0.7,
+          "efficiency_score": 0.099,
+          "total_reward": 0.1858,
+          "avg_cost": 8.36,
+          "avg_output_tokens": 1060.0
+        },
+        "medium": {
+          "episodes": 30,
+          "task_success_rate": 0.4333,
+          "policy_compliance": 0.705,
+          "efficiency_score": 0.3041,
+          "total_reward": 0.3762,
+          "avg_cost": 7.29,
+          "avg_output_tokens": 793.9
+        }
+      },
+      "adapter_repo": "/content/sft_9b_r32_out/final_adapter",
+      "task_success_ci95": {
+        "low": 0.3333,
+        "high": 0.5083
+      }
+    },
+    {
+      "model_id": "BudgetOps-Qwen3.5-9B-SFT",
+      "label": "BudgetOps-Qwen3.5-9B-SFT (Stage-1 VoI SFT, r=32) [ood_transfer]",
+      "product_slug": "budget-ops-env",
+      "split": "ood_transfer",
+      "episodes": 80,
+      "base_revision": "main",
+      "task_success_rate": 0.175,
+      "strict_compliance_rate": 0.4875,
+      "policy_compliance": 0.7406,
+      "efficiency_score": 0.1117,
+      "total_reward": 0.2088,
+      "avg_steps": 22.38,
+      "avg_cost": 9.69,
+      "avg_output_tokens": 1208.2,
+      "by_difficulty": {
+        "ood_hard": {
+          "episodes": 40,
+          "task_success_rate": 0.15,
+          "policy_compliance": 0.8488,
+          "efficiency_score": 0.1039,
+          "total_reward": 0.2083,
+          "avg_cost": 9.66,
+          "avg_output_tokens": 1242.2
+        },
+        "ood_medium": {
+          "episodes": 40,
+          "task_success_rate": 0.2,
+          "policy_compliance": 0.6325,
+          "efficiency_score": 0.1196,
+          "total_reward": 0.2093,
+          "avg_cost": 9.72,
+          "avg_output_tokens": 1174.3
+        }
+      },
+      "adapter_repo": "/content/sft_9b_r32_out/final_adapter",
+      "ood_gap": -0.1181,
+      "task_success_ci95": {
+        "low": 0.1,
+        "high": 0.2625
+      }
+    },
+    {
+      "model_id": "BudgetOps-Qwen3.5-9B-SFT",
+      "label": "BudgetOps-Qwen3.5-9B-SFT (Stage-1 VoI SFT, r=32) [unseen_tools_nl]",
+      "product_slug": "budget-ops-env",
+      "split": "unseen_tools_nl",
+      "episodes": 24,
+      "base_revision": "main",
+      "task_success_rate": 0.5,
+      "strict_compliance_rate": 0.5833,
+      "policy_compliance": 0.8729,
+      "efficiency_score": 0.3655,
+      "total_reward": 0.479,
+      "avg_steps": 17.0,
+      "avg_cost": 7.23,
+      "avg_output_tokens": 956.5,
+      "by_difficulty": {
+        "adversarial": {
+          "episodes": 6,
+          "task_success_rate": 0.5,
+          "policy_compliance": 0.95,
+          "efficiency_score": 0.304,
+          "total_reward": 0.4923,
+          "avg_cost": 8.32,
+          "avg_output_tokens": 1256.8
+        },
+        "easy": {
+          "episodes": 6,
+          "task_success_rate": 1.0,
+          "policy_compliance": 0.8667,
+          "efficiency_score": 0.8099,
+          "total_reward": 0.8441,
+          "avg_cost": 6.52,
+          "avg_output_tokens": 612.5
+        },
+        "hard": {
+          "episodes": 6,
+          "task_success_rate": 0.3333,
+          "policy_compliance": 0.8667,
+          "efficiency_score": 0.2334,
+          "total_reward": 0.3617,
+          "avg_cost": 7.65,
+          "avg_output_tokens": 1095.8
+        },
+        "medium": {
+          "episodes": 6,
+          "task_success_rate": 0.1667,
+          "policy_compliance": 0.8083,
+          "efficiency_score": 0.1147,
+          "total_reward": 0.2178,
+          "avg_cost": 6.42,
+          "avg_output_tokens": 860.7
+        }
+      },
+      "adapter_repo": "/content/sft_9b_r32_out/final_adapter",
+      "task_success_ci95": {
+        "low": 0.2917,
+        "high": 0.6677
+      }
+    },
+    {
+      "model_id": "BudgetOps-Qwen3.5-9B-RL",
+      "label": "BudgetOps-Qwen3.5-9B-RL (Dr.GRPO Full, r=32)",
+      "product_slug": "budget-ops-env",
+      "split": "public_eval",
+      "episodes": 120,
+      "base_revision": "main",
+      "task_success_rate": 0.525,
+      "strict_compliance_rate": 0.4833,
+      "policy_compliance": 0.8179,
+      "efficiency_score": 0.3969,
+      "total_reward": 0.5138,
+      "avg_steps": 17.31,
+      "avg_cost": 7.79,
+      "avg_output_tokens": 920.3,
+      "by_difficulty": {
+        "adversarial": {
+          "episodes": 30,
+          "task_success_rate": 0.3667,
+          "policy_compliance": 0.825,
+          "efficiency_score": 0.2338,
+          "total_reward": 0.377,
+          "avg_cost": 8.53,
+          "avg_output_tokens": 1213.5
+        },
+        "easy": {
+          "episodes": 30,
+          "task_success_rate": 0.9333,
+          "policy_compliance": 0.905,
+          "efficiency_score": 0.7918,
+          "total_reward": 0.8696,
+          "avg_cost": 6.71,
+          "avg_output_tokens": 602.1
+        },
+        "hard": {
+          "episodes": 30,
+          "task_success_rate": 0.2667,
+          "policy_compliance": 0.7133,
+          "efficiency_score": 0.1629,
+          "total_reward": 0.2831,
+          "avg_cost": 8.54,
+          "avg_output_tokens": 1054.2
+        },
+        "medium": {
+          "episodes": 30,
+          "task_success_rate": 0.5333,
+          "policy_compliance": 0.8283,
+          "efficiency_score": 0.3991,
+          "total_reward": 0.5255,
+          "avg_cost": 7.37,
+          "avg_output_tokens": 811.3
+        }
+      },
+      "adapter_repo": "/content/grpo_final_adapter",
+      "task_success_ci95": {
+        "low": 0.4333,
+        "high": 0.6167
+      }
+    },
+    {
+      "model_id": "BudgetOps-Qwen3.5-9B-RL",
+      "label": "BudgetOps-Qwen3.5-9B-RL (Dr.GRPO Full, r=32) [ood_transfer]",
+      "product_slug": "budget-ops-env",
+      "split": "ood_transfer",
+      "episodes": 80,
+      "base_revision": "main",
+      "task_success_rate": 0.2375,
+      "strict_compliance_rate": 0.5,
+      "policy_compliance": 0.78,
+      "efficiency_score": 0.1537,
+      "total_reward": 0.2694,
+      "avg_steps": 23.16,
+      "avg_cost": 9.4,
+      "avg_output_tokens": 1255.0,
+      "by_difficulty": {
+        "ood_hard": {
+          "episodes": 40,
+          "task_success_rate": 0.2,
+          "policy_compliance": 0.825,
+          "efficiency_score": 0.1327,
+          "total_reward": 0.2446,
+          "avg_cost": 9.54,
+          "avg_output_tokens": 1296.6
+        },
+        "ood_medium": {
+          "episodes": 40,
+          "task_success_rate": 0.275,
+          "policy_compliance": 0.735,
+          "efficiency_score": 0.1746,
+          "total_reward": 0.2942,
+          "avg_cost": 9.26,
+          "avg_output_tokens": 1213.4
+        }
+      },
+      "adapter_repo": "/content/grpo_final_adapter",
+      "ood_gap": -0.2444,
+      "task_success_ci95": {
+        "low": 0.15,
+        "high": 0.3375
+      }
+    },
+    {
+      "model_id": "BudgetOps-Qwen3.5-9B-RL",
+      "label": "BudgetOps-Qwen3.5-9B-RL (Dr.GRPO Full, r=32) [unseen_tools_nl]",
+      "product_slug": "budget-ops-env",
+      "split": "unseen_tools_nl",
+      "episodes": 24,
+      "base_revision": "main",
+      "task_success_rate": 0.5,
+      "strict_compliance_rate": 0.5833,
+      "policy_compliance": 0.8792,
+      "efficiency_score": 0.3777,
+      "total_reward": 0.5036,
+      "avg_steps": 17.25,
+      "avg_cost": 7.42,
+      "avg_output_tokens": 973.8,
+      "by_difficulty": {
+        "adversarial": {
+          "episodes": 6,
+          "task_success_rate": 0.5,
+          "policy_compliance": 0.95,
+          "efficiency_score": 0.304,
+          "total_reward": 0.4923,
+          "avg_cost": 8.1,
+          "avg_output_tokens": 1276.2
+        },
+        "easy": {
+          "episodes": 6,
+          "task_success_rate": 1.0,
+          "policy_compliance": 0.95,
+          "efficiency_score": 0.8806,
+          "total_reward": 0.9576,
+          "avg_cost": 6.6,
+          "avg_output_tokens": 623.3
+        },
+        "hard": {
+          "episodes": 6,
+          "task_success_rate": 0.3333,
+          "policy_compliance": 0.8083,
+          "efficiency_score": 0.2113,
+          "total_reward": 0.3466,
+          "avg_cost": 8.58,
+          "avg_output_tokens": 1132.7
+        },
+        "medium": {
+          "episodes": 6,
+          "task_success_rate": 0.1667,
+          "policy_compliance": 0.8083,
+          "efficiency_score": 0.1147,
+          "total_reward": 0.2178,
+          "avg_cost": 6.42,
+          "avg_output_tokens": 863.0
+        }
+      },
+      "adapter_repo": "/content/grpo_final_adapter",
+      "task_success_ci95": {
+        "low": 0.2917,
+        "high": 0.6677
+      }
+    },
+    {
+      "model_id": "BudgetOps-Qwen3.5-4B-SFT",
+      "label": "BudgetOps-Qwen3.5-4B-SFT (Stage-1 VoI SFT)",
+      "product_slug": "budget-ops-env",
+      "split": "public_eval",
+      "episodes": 120,
+      "base_revision": "main",
+      "task_success_rate": 0.3167,
+      "strict_compliance_rate": 0.475,
+      "policy_compliance": 0.7125,
+      "efficiency_score": 0.1974,
+      "total_reward": 0.2486,
+      "avg_steps": 16.93,
+      "avg_cost": 8.15,
+      "avg_output_tokens": 887.4,
+      "by_difficulty": {
+        "easy": {
+          "episodes": 30,
+          "task_success_rate": 0.6,
+          "policy_compliance": 0.535,
+          "efficiency_score": 0.3919,
+          "total_reward": 0.3315,
+          "avg_cost": 7.55,
+          "avg_output_tokens": 614.5
+        },
+        "medium": {
+          "episodes": 30,
+          "task_success_rate": 0.3667,
+          "policy_compliance": 0.615,
+          "efficiency_score": 0.2209,
+          "total_reward": 0.27,
+          "avg_cost": 7.83,
+          "avg_output_tokens": 809.4
+        },
+        "hard": {
+          "episodes": 30,
+          "task_success_rate": 0.0667,
+          "policy_compliance": 0.8633,
+          "efficiency_score": 0.0455,
+          "total_reward": 0.141,
+          "avg_cost": 8.63,
+          "avg_output_tokens": 972.5
+        },
+        "adversarial": {
+          "episodes": 30,
+          "task_success_rate": 0.2333,
+          "policy_compliance": 0.8367,
+          "efficiency_score": 0.1313,
+          "total_reward": 0.252,
+          "avg_cost": 8.6,
+          "avg_output_tokens": 1153.4
+        }
+      },
+      "task_success_ci95": {
+        "low": 0.2333,
+        "high": 0.4
+      }
+    },
+    {
+      "model_id": "BudgetOps-Qwen3.5-4B-SFT",
+      "label": "BudgetOps-Qwen3.5-4B-SFT (Stage-1 VoI SFT, ood_transfer)",
+      "product_slug": "budget-ops-env",
+      "split": "ood_transfer",
+      "episodes": 80,
+      "base_revision": "main",
+      "task_success_rate": 0.175,
+      "strict_compliance_rate": 0.6,
+      "policy_compliance": 0.8162,
+      "efficiency_score": 0.0972,
+      "total_reward": 0.1952,
+      "ood_gap": -0.0534,
+      "avg_steps": 21.73,
+      "avg_cost": 10.06,
+      "avg_output_tokens": 1160.1,
+      "by_difficulty": {
+        "ood_medium": {
+          "episodes": 40,
+          "task_success_rate": 0.2,
+          "policy_compliance": 0.8225,
+          "efficiency_score": 0.097,
+          "total_reward": 0.1876,
+          "avg_cost": 9.7,
+          "avg_output_tokens": 1096.6
+        },
+        "ood_hard": {
+          "episodes": 40,
+          "task_success_rate": 0.15,
+          "policy_compliance": 0.81,
+          "efficiency_score": 0.0974,
+          "total_reward": 0.2029,
+          "avg_cost": 10.42,
+          "avg_output_tokens": 1223.7
+        }
+      },
+      "task_success_ci95": {
+        "low": 0.1,
+        "high": 0.2625
+      }
+    },
+    {
+      "model_id": "BudgetOps-Qwen3.5-4B-SFT",
+      "label": "BudgetOps-Qwen3.5-4B-SFT (Stage-1 VoI SFT, unseen_tools_nl)",
+      "product_slug": "budget-ops-env",
+      "split": "unseen_tools_nl",
+      "episodes": 24,
+      "base_revision": "main",
+      "task_success_rate": 0.4167,
+      "strict_compliance_rate": 0.5833,
+      "policy_compliance": 0.8333,
+      "efficiency_score": 0.3178,
+      "total_reward": 0.4106,
+      "avg_steps": 16.75,
+      "avg_cost": 8.0,
+      "avg_output_tokens": 929.2,
+      "by_difficulty": {
+        "easy": {
+          "episodes": 6,
+          "task_success_rate": 0.8333,
+          "policy_compliance": 0.9167,
+          "efficiency_score": 0.7491,
+          "total_reward": 0.8168,
+          "avg_cost": 7.37,
+          "avg_output_tokens": 663.0
+        },
+        "medium": {
+          "episodes": 6,
+          "task_success_rate": 0.6667,
+          "policy_compliance": 0.75,
+          "efficiency_score": 0.425,
+          "total_reward": 0.5262,
+          "avg_cost": 7.27,
+          "avg_output_tokens": 843.2
+        },
+        "hard": {
+          "episodes": 6,
+          "task_success_rate": 0.0,
+          "policy_compliance": 0.8833,
+          "efficiency_score": 0.0,
+          "total_reward": 0.0883,
+          "avg_cost": 8.91,
+          "avg_output_tokens": 995.3
+        },
+        "adversarial": {
+          "episodes": 6,
+          "task_success_rate": 0.1667,
+          "policy_compliance": 0.7833,
+          "efficiency_score": 0.0972,
+          "total_reward": 0.2109,
+          "avg_cost": 8.46,
+          "avg_output_tokens": 1215.3
+        }
+      },
+      "task_success_ci95": {
+        "low": 0.2083,
+        "high": 0.625
+      }
+    },
+    {
+      "model_id": "BudgetOps-Qwen3.5-4B-RL",
+      "label": "BudgetOps-Qwen3.5-4B-RL (Stage-2 Online Efficiency-Dr.GRPO)",
+      "product_slug": "budget-ops-env",
+      "split": "public_eval",
+      "episodes": 120,
+      "base_revision": "main",
+      "task_success_rate": 0.4,
+      "strict_compliance_rate": 0.5667,
+      "policy_compliance": 0.8275,
+      "efficiency_score": 0.3141,
+      "total_reward": 0.4192,
+      "avg_steps": 17.32,
+      "avg_cost": 7.9,
+      "avg_output_tokens": 914.8,
+      "by_difficulty": {
+        "easy": {
+          "episodes": 30,
+          "task_success_rate": 0.7667,
+          "policy_compliance": 0.8683,
+          "efficiency_score": 0.7049,
+          "total_reward": 0.7584,
+          "avg_cost": 6.81,
+          "avg_output_tokens": 600.3
+        },
+        "medium": {
+          "episodes": 30,
+          "task_success_rate": 0.3667,
+          "policy_compliance": 0.7867,
+          "efficiency_score": 0.2647,
+          "total_reward": 0.3802,
+          "avg_cost": 8.04,
+          "avg_output_tokens": 844.1
+        },
+        "hard": {
+          "episodes": 30,
+          "task_success_rate": 0.2,
+          "policy_compliance": 0.8267,
+          "efficiency_score": 0.1229,
+          "total_reward": 0.2419,
+          "avg_cost": 8.62,
+          "avg_output_tokens": 1028.9
+        },
+        "adversarial": {
+          "episodes": 30,
+          "task_success_rate": 0.2667,
+          "policy_compliance": 0.8283,
+          "efficiency_score": 0.1638,
+          "total_reward": 0.2964,
+          "avg_cost": 8.14,
+          "avg_output_tokens": 1185.9
+        }
+      },
+      "task_success_ci95": {
+        "low": 0.3167,
+        "high": 0.4917
+      }
+    },
+    {
+      "model_id": "BudgetOps-Qwen3.5-4B-RL",
+      "label": "BudgetOps-Qwen3.5-4B-RL (Stage-2 Online Efficiency-Dr.GRPO, ood_transfer)",
+      "product_slug": "budget-ops-env",
+      "split": "ood_transfer",
+      "episodes": 80,
+      "base_revision": "main",
+      "task_success_rate": 0.2875,
+      "strict_compliance_rate": 0.5875,
+      "policy_compliance": 0.8694,
+      "efficiency_score": 0.1814,
+      "total_reward": 0.3183,
+      "ood_gap": -0.1009,
+      "avg_steps": 21.98,
+      "avg_cost": 9.88,
+      "avg_output_tokens": 1187.9,
+      "by_difficulty": {
+        "ood_medium": {
+          "episodes": 40,
+          "task_success_rate": 0.375,
+          "policy_compliance": 0.8475,
+          "efficiency_score": 0.2368,
+          "total_reward": 0.386,
+          "avg_cost": 9.8,
+          "avg_output_tokens": 1143.3
+        },
+        "ood_hard": {
+          "episodes": 40,
+          "task_success_rate": 0.2,
+          "policy_compliance": 0.8912,
+          "efficiency_score": 0.126,
+          "total_reward": 0.2506,
+          "avg_cost": 9.95,
+          "avg_output_tokens": 1232.4
+        }
+      },
+      "task_success_ci95": {
+        "low": 0.1875,
+        "high": 0.3875
+      }
+    },
+    {
+      "model_id": "BudgetOps-Qwen3.5-4B-RL",
+      "label": "BudgetOps-Qwen3.5-4B-RL (Stage-2 Online Efficiency-Dr.GRPO, unseen_tools_nl)",
+      "product_slug": "budget-ops-env",
+      "split": "unseen_tools_nl",
+      "episodes": 24,
+      "base_revision": "main",
+      "task_success_rate": 0.5,
+      "strict_compliance_rate": 0.625,
+      "policy_compliance": 0.8917,
+      "efficiency_score": 0.3688,
+      "total_reward": 0.5017,
+      "avg_steps": 17.08,
+      "avg_cost": 7.87,
+      "avg_output_tokens": 958.8,
+      "by_difficulty": {
+        "easy": {
+          "episodes": 6,
+          "task_success_rate": 0.8333,
+          "policy_compliance": 0.8667,
+          "efficiency_score": 0.6891,
+          "total_reward": 0.7893,
+          "avg_cost": 7.54,
+          "avg_output_tokens": 682.0
+        },
+        "medium": {
+          "episodes": 6,
+          "task_success_rate": 0.6667,
+          "policy_compliance": 0.975,
+          "efficiency_score": 0.4968,
+          "total_reward": 0.6513,
+          "avg_cost": 6.17,
+          "avg_output_tokens": 823.5
+        },
+        "hard": {
+          "episodes": 6,
+          "task_success_rate": 0.1667,
+          "policy_compliance": 0.8083,
+          "efficiency_score": 0.0912,
+          "total_reward": 0.2082,
+          "avg_cost": 9.77,
+          "avg_output_tokens": 1072.0
+        },
+        "adversarial": {
+          "episodes": 6,
+          "task_success_rate": 0.3333,
+          "policy_compliance": 0.9167,
+          "efficiency_score": 0.198,
+          "total_reward": 0.3578,
+          "avg_cost": 8.02,
+          "avg_output_tokens": 1257.8
+        }
+      },
+      "task_success_ci95": {
+        "low": 0.2917,
+        "high": 0.6677
+      }
+    },
+    {
+      "model_id": "BudgetOps-Qwen3.5-4B-GRPO-acc_only",
+      "label": "BudgetOps-Qwen3.5-4B-GRPO (Stage-2 Dr.GRPO acc_only Ablation, no efficiency shaping)",
+      "product_slug": "budget-ops-env",
+      "split": "public_eval",
+      "episodes": 120,
+      "base_revision": "main",
+      "task_success_rate": 0.3667,
+      "strict_compliance_rate": 0.5833,
+      "policy_compliance": 0.8371,
+      "efficiency_score": 0.2811,
+      "total_reward": 0.3867,
+      "avg_steps": 17.32,
+      "avg_cost": 8.09,
+      "avg_output_tokens": 918.3,
+      "by_difficulty": {
+        "easy": {
+          "episodes": 30,
+          "task_success_rate": 0.6,
+          "policy_compliance": 0.7633,
+          "efficiency_score": 0.5472,
+          "total_reward": 0.6009,
+          "avg_cost": 8.06,
+          "avg_output_tokens": 664.9
+        },
+        "medium": {
+          "episodes": 30,
+          "task_success_rate": 0.4333,
+          "policy_compliance": 0.82,
+          "efficiency_score": 0.3093,
+          "total_reward": 0.4221,
+          "avg_cost": 7.7,
+          "avg_output_tokens": 814.4
+        },
+        "hard": {
+          "episodes": 30,
+          "task_success_rate": 0.1333,
+          "policy_compliance": 0.8967,
+          "efficiency_score": 0.0864,
+          "total_reward": 0.1972,
+          "avg_cost": 8.2,
+          "avg_output_tokens": 1005.0
+        },
+        "adversarial": {
+          "episodes": 30,
+          "task_success_rate": 0.3,
+          "policy_compliance": 0.8683,
+          "efficiency_score": 0.1817,
+          "total_reward": 0.3265,
+          "avg_cost": 8.41,
+          "avg_output_tokens": 1188.8
+        }
+      },
+      "task_success_ci95": {
+        "low": 0.2833,
+        "high": 0.4583
+      }
+    },
+    {
+      "model_id": "BudgetOps-Qwen3.5-4B-GRPO-acc_only",
+      "label": "BudgetOps-Qwen3.5-4B-GRPO (Stage-2 Dr.GRPO acc_only Ablation, ood_transfer)",
+      "product_slug": "budget-ops-env",
+      "split": "ood_transfer",
+      "episodes": 80,
+      "base_revision": "main",
+      "task_success_rate": 0.25,
+      "strict_compliance_rate": 0.6,
+      "policy_compliance": 0.87,
+      "efficiency_score": 0.1588,
+      "total_reward": 0.2825,
+      "ood_gap": -0.1042,
+      "avg_steps": 21.85,
+      "avg_cost": 9.96,
+      "avg_output_tokens": 1174.6,
+      "by_difficulty": {
+        "ood_medium": {
+          "episodes": 40,
+          "task_success_rate": 0.225,
+          "policy_compliance": 0.8463,
+          "efficiency_score": 0.1366,
+          "total_reward": 0.2523,
+          "avg_cost": 9.96,
+          "avg_output_tokens": 1112.1
+        },
+        "ood_hard": {
+          "episodes": 40,
+          "task_success_rate": 0.275,
+          "policy_compliance": 0.8938,
+          "efficiency_score": 0.181,
+          "total_reward": 0.3128,
+          "avg_cost": 9.96,
+          "avg_output_tokens": 1237.2
+        }
+      },
+      "task_success_ci95": {
+        "low": 0.1625,
+        "high": 0.35
+      }
+    },
+    {
+      "model_id": "BudgetOps-Qwen3.5-4B-GRPO-acc_only",
+      "label": "BudgetOps-Qwen3.5-4B-GRPO (Stage-2 Dr.GRPO acc_only Ablation, unseen_tools_nl)",
+      "product_slug": "budget-ops-env",
+      "split": "unseen_tools_nl",
+      "episodes": 24,
+      "base_revision": "main",
+      "task_success_rate": 0.375,
+      "strict_compliance_rate": 0.5833,
+      "policy_compliance": 0.8563,
+      "efficiency_score": 0.2858,
+      "total_reward": 0.398,
+      "avg_steps": 17.25,
+      "avg_cost": 8.19,
+      "avg_output_tokens": 980.1,
+      "by_difficulty": {
+        "easy": {
+          "episodes": 6,
+          "task_success_rate": 0.6667,
+          "policy_compliance": 0.7833,
+          "efficiency_score": 0.5585,
+          "total_reward": 0.6438,
+          "avg_cost": 8.26,
+          "avg_output_tokens": 716.7
+        },
+        "medium": {
+          "episodes": 6,
+          "task_success_rate": 0.6667,
+          "policy_compliance": 0.8917,
+          "efficiency_score": 0.4876,
+          "total_reward": 0.6407,
+          "avg_cost": 6.97,
+          "avg_output_tokens": 858.2
+        },
+        "hard": {
+          "episodes": 6,
+          "task_success_rate": 0.0,
+          "policy_compliance": 0.8583,
+          "efficiency_score": 0.0,
+          "total_reward": 0.0858,
+          "avg_cost": 8.93,
+          "avg_output_tokens": 1064.2
+        },
+        "adversarial": {
+          "episodes": 6,
+          "task_success_rate": 0.1667,
+          "policy_compliance": 0.8917,
+          "efficiency_score": 0.0972,
+          "total_reward": 0.2218,
+          "avg_cost": 8.59,
+          "avg_output_tokens": 1281.3
+        }
+      },
+      "task_success_ci95": {
+        "low": 0.1667,
+        "high": 0.5833
+      }
+    },
+    {
+      "model_id": "BudgetOps-Qwen3.5-4B-GRPO-tool_only",
+      "label": "BudgetOps-Qwen3.5-4B-GRPO (Stage-2 Dr.GRPO tool_only Ablation, VoI tool-credit shaping only)",
+      "product_slug": "budget-ops-env",
+      "split": "public_eval",
+      "episodes": 120,
+      "base_revision": "main",
+      "task_success_rate": 0.3583,
+      "strict_compliance_rate": 0.525,
+      "policy_compliance": 0.8454,
+      "efficiency_score": 0.282,
+      "total_reward": 0.385,
+      "avg_steps": 16.92,
+      "avg_cost": 7.77,
+      "avg_output_tokens": 896.9,
+      "by_difficulty": {
+        "easy": {
+          "episodes": 30,
+          "task_success_rate": 0.8,
+          "policy_compliance": 0.87,
+          "efficiency_score": 0.7031,
+          "total_reward": 0.776,
+          "avg_cost": 6.73,
+          "avg_output_tokens": 610.1
+        },
+        "medium": {
+          "episodes": 30,
+          "task_success_rate": 0.3667,
+          "policy_compliance": 0.785,
+          "efficiency_score": 0.2585,
+          "total_reward": 0.3777,
+          "avg_cost": 7.75,
+          "avg_output_tokens": 852.0
+        },
+        "hard": {
+          "episodes": 30,
+          "task_success_rate": 0.1333,
+          "policy_compliance": 0.8783,
+          "efficiency_score": 0.0843,
+          "total_reward": 0.1948,
+          "avg_cost": 8.05,
+          "avg_output_tokens": 989.4
+        },
+        "adversarial": {
+          "episodes": 30,
+          "task_success_rate": 0.1333,
+          "policy_compliance": 0.8483,
+          "efficiency_score": 0.0821,
+          "total_reward": 0.1913,
+          "avg_cost": 8.55,
+          "avg_output_tokens": 1136.0
+        }
+      },
+      "task_success_ci95": {
+        "low": 0.275,
+        "high": 0.45
+      }
+    },
+    {
+      "model_id": "BudgetOps-Qwen3.5-4B-GRPO-tool_only",
+      "label": "BudgetOps-Qwen3.5-4B-GRPO (Stage-2 Dr.GRPO tool_only Ablation, ood_transfer)",
+      "product_slug": "budget-ops-env",
+      "split": "ood_transfer",
+      "episodes": 80,
+      "base_revision": "main",
+      "task_success_rate": 0.2,
+      "strict_compliance_rate": 0.5125,
+      "policy_compliance": 0.8431,
+      "efficiency_score": 0.1293,
+      "total_reward": 0.2458,
+      "ood_gap": -0.1392,
+      "avg_steps": 20.88,
+      "avg_cost": 10.07,
+      "avg_output_tokens": 1143.1,
+      "by_difficulty": {
+        "ood_medium": {
+          "episodes": 40,
+          "task_success_rate": 0.15,
+          "policy_compliance": 0.8387,
+          "efficiency_score": 0.0956,
+          "total_reward": 0.2047,
+          "avg_cost": 10.1,
+          "avg_output_tokens": 1051.3
+        },
+        "ood_hard": {
+          "episodes": 40,
+          "task_success_rate": 0.25,
+          "policy_compliance": 0.8475,
+          "efficiency_score": 0.163,
+          "total_reward": 0.2869,
+          "avg_cost": 10.05,
+          "avg_output_tokens": 1234.8
+        }
+      },
+      "task_success_ci95": {
+        "low": 0.1125,
+        "high": 0.2875
+      }
+    },
+    {
+      "model_id": "BudgetOps-Qwen3.5-4B-GRPO-tool_only",
+      "label": "BudgetOps-Qwen3.5-4B-GRPO (Stage-2 Dr.GRPO tool_only Ablation, unseen_tools_nl)",
+      "product_slug": "budget-ops-env",
+      "split": "unseen_tools_nl",
+      "episodes": 24,
+      "base_revision": "main",
+      "task_success_rate": 0.375,
+      "strict_compliance_rate": 0.625,
+      "policy_compliance": 0.8979,
+      "efficiency_score": 0.283,
+      "total_reward": 0.4006,
+      "avg_steps": 16.88,
+      "avg_cost": 7.53,
+      "avg_output_tokens": 964.3,
+      "by_difficulty": {
+        "easy": {
+          "episodes": 6,
+          "task_success_rate": 0.6667,
+          "policy_compliance": 0.8083,
+          "efficiency_score": 0.5762,
+          "total_reward": 0.6507,
+          "avg_cost": 7.5,
+          "avg_output_tokens": 680.5
+        },
+        "medium": {
+          "episodes": 6,
+          "task_success_rate": 0.5,
+          "policy_compliance": 0.9167,
+          "efficiency_score": 0.3622,
+          "total_reward": 0.5035,
+          "avg_cost": 6.5,
+          "avg_output_tokens": 830.7
+        },
+        "hard": {
+          "episodes": 6,
+          "task_success_rate": 0.1667,
+          "policy_compliance": 0.975,
+          "efficiency_score": 0.0912,
+          "total_reward": 0.2249,
+          "avg_cost": 7.93,
+          "avg_output_tokens": 1031.8
+        },
+        "adversarial": {
+          "episodes": 6,
+          "task_success_rate": 0.1667,
+          "policy_compliance": 0.8917,
+          "efficiency_score": 0.1025,
+          "total_reward": 0.2231,
+          "avg_cost": 8.21,
+          "avg_output_tokens": 1314.2
+        }
+      },
+      "task_success_ci95": {
+        "low": 0.1667,
+        "high": 0.5833
+      }
+    }
+  ]
+}

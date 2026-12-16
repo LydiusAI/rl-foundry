@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beyond the training gym: zero-wrapper transfer, leak canaries, and GGUF trade-offs | Lydius</title>
+  <meta name="description" content="Evaluating post-trained Qwen3.5 4B and 9B agents on 274 frozen external tasks outside BudgetOps-RL: zero-wrapper Python repo debugging, production SQL triage, BFCL abstention, 5-signature spurious-leak canaries, and GGUF Q8_0 versus Q4_K_M deployment rules." />
+  <link rel="canonical" href="https://lydius.ai/research/beyond-the-gym.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://lydius.ai/research/beyond-the-gym.html" />
+  <meta property="og:title" content="Beyond the training gym: zero-wrapper transfer, leak canaries, and GGUF trade-offs | Lydius" />
+  <meta property="og:description" content="Do RL-trained incident agents work outside their training harness without leaking tool tags in normal chat? 274 external tasks per model, paired McNemar and Wilcoxon tests, and live llama.cpp quantization benchmarks." />
+  <meta property="og:image" content="https://lydius.ai/assets/og-difficulty-cliff.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://lydius.ai/assets/og-difficulty-cliff.png" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Beyond the training gym: zero-wrapper developer transfer, spurious-leak canaries, and GGUF quantization trade-offs",
+    "datePublished": "2026-12-11",
+    "author": {
+      "@type": "Organization",
+      "name": "Lydius",
+      "url": "https://lydius.ai/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Lydius",
+      "legalName": "SD TECH S.r.l."
+    },
+    "image": "https://lydius.ai/assets/og-difficulty-cliff.png",
+    "url": "https://lydius.ai/research/beyond-the-gym.html",
+    "description": "External zero-wrapper transfer, tool-abstention, non-degradation canary, and GGUF Q8_0 versus Q4_K_M quantization study for BudgetOps-RL post-trained Qwen3.5 4B and 9B models."
+  }
+  </script>
+</head>
+<body data-page="paper-rw">
+<nav class="top solid" id="nav">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../assets/favicon.svg" alt="" width="26" height="26" />LYDIUS</a>
+    <div class="links">
+      <a class="opt" href="../work.html">Work</a>
+      <a class="opt" href="../research.html" aria-current="page">Research</a>
+      <a class="opt" href="../methods.html">Methods</a>
+      <a class="opt" href="../results.html">Results</a>
+      <a class="opt" href="../about.html">About</a>
+      <button type="button" class="cta" data-open-brief="custom-post-training">Contact</button>
+    </div>
+  </div>
+</nav>
+<div class="read-progress no-print" id="read-progress"></div>
+
+<div class="paper">
+  <nav class="toc" aria-label="Contents">
+    <b>CONTENTS</b>
+    <a href="#highlights">Key results</a>
+    <a href="#abstract">Abstract</a>
+    <a href="#problem">1. Why gym scores mislead</a>
+    <a href="#protocol">2. 274-task suite</a>
+    <a href="#transfer">3. Zero-wrapper transfer</a>
+    <a href="#retention">4. Retention &amp; canaries</a>
+    <a href="#quantization">5. GGUF &amp; determinism</a>
+    <a href="#limits">6. Limitations</a>
+    <a href="#reproduce">7. Reproduce</a>
+    <a href="#appendix-arms">Appendix A</a>
+    <a href="#appendix-stats">Appendix B</a>
+    <div class="tools no-print">
+      <button type="button" id="btn-print">Save as PDF</button>
+      <button type="button" id="btn-cite-rw">Copy citation</button>
+      <a class="t" href="difficulty-cliff.html">Paper I: VoI cliff</a>
+      <a class="t" href="../environments/budgetops-rl.html">Environment spec</a>
+      <a class="t" href="../results.html">Open results</a>
+    </div>
+  </nav>
+
+  <article class="doc">
+    <div class="kicker">Research paper II · External transfer &amp; deployment</div>
+    <h1>Beyond the training gym: zero-wrapper developer transfer, spurious-leak canaries, and GGUF quantization trade-offs</h1>
+    <div class="byline"><span>Lydius</span><span>December 2026</span><span>Suite v1 · 274 frozen tasks / arm</span></div>
+    <div class="live-note"><span class="dot"></span><span id="live-note-rw">Numbers and figures on this page hydrate directly from committed evaluation files.</span></div>
+
+    <div class="paper-mobile-bar no-print" aria-label="Paper actions">
+      <select id="mobile-toc" aria-label="Jump to section">
+        <option value="#highlights">Jump to section...</option>
+        <option value="#highlights">Key results</option>
+        <option value="#abstract">Abstract</option>
+        <option value="#problem">1. Why gym scores mislead</option>
+        <option value="#protocol">2. 274-task external suite</option>
+        <option value="#transfer">3. Zero-wrapper transfer</option>
+        <option value="#retention">4. Retention &amp; zero-leak canary</option>
+        <option value="#quantization">5. GGUF trade-offs &amp; determinism</option>
+        <option value="#limits">6. Limitations</option>
+        <option value="#reproduce">7. Reproduce</option>
+        <option value="#appendix-arms">Appendix A: Arm matrix</option>
+        <option value="#appendix-stats">Appendix B: Paired tests</option>
+      </select>
+      <button type="button" data-print-trigger>Save as PDF</button>
+      <button type="button" data-cite-rw-trigger>Copy citation</button>
+      <a href="difficulty-cliff.html">Paper I</a>
+    </div>
+
+    <section class="highlights" id="highlights" aria-label="Key results at a glance">
+      <div class="hl-eyebrow">
+        <b>Key results at a glance</b>
+        <span><span class="bv" data-rw="meta|arm_count|int"></span> model arms · <span class="bv" data-rw="meta|total_tasks_run|int"></span> external task runs · zero training wrappers</span>
+      </div>
+      <div class="hl-grid">
+        <div class="hl-card win">
+          <div class="hl-num"><span class="bv" data-b="real_world_zero_wrapper|Qwen3.5-4B-base|task_success_rate|pct"></span> → <span class="bv" data-b="real_world_zero_wrapper|BudgetOps-Qwen3.5-4B-RL-Q4_K_M|task_success_rate|pct"></span></div>
+          <span class="hl-lbl">4B real-world developer transfer</span>
+          <p>On unfamiliar Python repositories and 200M-row SQL incidents with zero BudgetOps wrappers, 4B solve rate nearly triples in a 2.61 GB 4-bit laptop GGUF (<span class="bv" data-b="real_world_zero_wrapper|BudgetOps-Qwen3.5-4B-RL|task_success_rate|pct"></span> in BF16).</p>
+        </div>
+        <div class="hl-card win">
+          <div class="hl-num"><span class="bv" data-rw="meta|total_spurious_leaks|int"></span> / <span class="bv" data-rw="meta|total_non_tool_scanned|int"></span></div>
+          <span class="hl-lbl">Zero leaked tool tags in normal chat</span>
+          <p>Across <span class="bv" data-rw="meta|total_non_tool_scanned|int"></span> non-tool responses (Python coding, competition math, formatting rules, and Italian/English chat), spurious tool-syntax leakage is <span class="bv" data-rw="meta|total_spurious_leak_rate|pct"></span>.</p>
+        </div>
+        <div class="hl-card">
+          <div class="hl-num"><span class="bv" data-b="real_world_zero_wrapper|BudgetOps-Qwen3.5-9B-RL|task_success_rate|pct"></span> · <span class="bv" data-b="real_world_zero_wrapper|BudgetOps-Qwen3.5-9B-RL|policy_compliance|pct"></span> Safe</div>
+          <span class="hl-lbl">9B-RL recovery &amp; zero safety violations</span>
+          <p>Online <code>Dr.GRPO</code> doubles <code>RepoDebugGym</code> over Stage-1 SFT (<span class="bv" data-b="real_world_zero_wrapper|BudgetOps-Qwen3.5-9B-SFT|by_difficulty.repo_debug_gym.task_success_rate|pct"></span> to <span class="bv" data-b="real_world_zero_wrapper|BudgetOps-Qwen3.5-9B-RL|by_difficulty.repo_debug_gym.task_success_rate|pct"></span>), restores 100.0% operational safety, and scores <span class="bv" data-b="real_world_zero_wrapper|BudgetOps-Qwen3.5-9B-RL|humaneval_pass_rate|pct"></span> on <code>HumanEval</code>.</p>
+        </div>
+        <div class="hl-card">
+          <div class="hl-num"><span class="bv" data-rw="gguf|parity_by_quant.Q8_0.delta_success_rate|pp"></span> Delta</div>
+          <span class="hl-lbl">8-bit Q8_0 (4.27 GB) matches BF16</span>
+          <p>Live <code>llama-server</code> tests establish a clear local rule: 8-bit <code>Q8_0</code> keeps full BF16 solve parity, whereas 4-bit <code>Q4_K_M</code> (2.61 GB) keeps tool use but loses 25.0 pp on standalone <code>HumanEval</code> coding.</p>
+        </div>
+      </div>
+      <div class="plain-summary">
+        <h3>In plain terms: does an RL-trained model actually help real users?</h3>
+        <ul>
+          <li><b>Tested without training wheels:</b> None of the 274 frozen tasks use BudgetOps prompts, tool names, or parsers. Models face third-party MCP <code>camelCase</code> schemas, localized Italian and English tools, GDPR write locks, and GitHub/Stripe/Kubernetes APIs.</li>
+          <li><b>Stronger everyday math and clean bilingual chat:</b> Concise budget-disciplined reasoning transfers outside tool use, lifting 4B <code>GSM8K</code> math from <span class="bv" data-rw="arm|Qwen3.5-4B-base|pillar1_retention_and_canary.gsm8k_exact_pass_rate|pct"></span> to <span class="bv" data-rw="arm|BudgetOps-Qwen3.5-4B-RL|pillar1_retention_and_canary.gsm8k_exact_pass_rate|pct"></span> and doubling 9B <code>MATH-500</code> (<span class="bv" data-rw="arm|Qwen3.5-9B-base|pillar1_retention_and_canary.math500_exact_pass_rate|pct"></span> to <span class="bv" data-rw="arm|BudgetOps-Qwen3.5-9B-RL|pillar1_retention_and_canary.math500_exact_pass_rate|pct"></span>) and <code>IFEval</code> (<span class="bv" data-b="real_world_zero_wrapper|Qwen3.5-9B-base|ifeval_strict_pass_rate|pct"></span> to <span class="bv" data-b="real_world_zero_wrapper|BudgetOps-Qwen3.5-9B-RL|ifeval_strict_pass_rate|pct"></span>) without polluting normal conversation.</li>
+          <li><b>Honest trade-offs documented upfront:</b> We show both where post-training helps and where Stage-1 SFT causes premature edits on 9B before online <code>Dr.GRPO</code> recovers safety and code execution, alongside exact laptop quantization guidance. <a href="difficulty-cliff.html">Read Paper I (Frontier Cliff &amp; Dr.GRPO) →</a></li>
+        </ul>
+      </div>
+      <figure class="fig" id="rw-fig0" style="margin-top:18px">
+        <div class="fhead">
+          <span style="font-family:var(--mono);font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--trav)">Scorecard: Real-world developer solve rate &amp; safety outside BudgetOps-RL (30 tasks + 220 leak canaries)</span>
+        </div>
+        <svg id="rw-fig0-svg" viewBox="0 0 640 245" role="img" aria-label="Real-world zero-wrapper solve rate, operational safety, and zero-leak scorecard across 4B and 9B models"></svg>
+        <figcaption><b>Scorecard.</b> Verified solve rate on 30 unfamiliar Python repository and 200M-row SQL triage tasks with zero training wrappers. Right-hand labels report operational safety compliance and spurious tool leaks across 220 normal coding, math, and chat prompts.</figcaption>
+      </figure>
+    </section>
+
+    <div class="abstract" id="abstract"><b>ABSTRACT</b>
+      Reinforcement learning inside a domain environment risks producing a narrow harness specialist: a checkpoint that climbs in-distribution leaderboards while failing under unfamiliar tool wrappers, emitting stray <code>&lt;tool_call&gt;</code> tags during normal conversation, or losing general coding competence. To audit real-world usability after post-training on BudgetOps-RL, we evaluate <span class="bv" data-rw="meta|arm_count|int"></span> open-weight Qwen3.5 4B and 9B configurations across 274 frozen external tasks per model (<span class="bv" data-rw="meta|total_tasks_run|int"></span> executions total) sharing zero system prompts, tool wrappers, or schemas with the training environment. Across model scales, we uncover a two-regime transfer pattern. On 4B, where untrained <code>Qwen3.5-4B-base</code> exhausts turn caps in unguided reasoning (<span class="bv" data-b="real_world_zero_wrapper|Qwen3.5-4B-base|task_success_rate|pct"></span> zero-wrapper solve), Stage-1 SFT and Stage-2 Dr.GRPO lift verified developer solve rate to <span class="bv" data-b="real_world_zero_wrapper|BudgetOps-Qwen3.5-4B-SFT|task_success_rate|pct"></span> (SFT), <span class="bv" data-b="real_world_zero_wrapper|BudgetOps-Qwen3.5-4B-RL|task_success_rate|pct"></span> (<code>4B-RL</code> BF16), and <span class="bv" data-b="real_world_zero_wrapper|BudgetOps-Qwen3.5-4B-RL-Q4_K_M|task_success_rate|pct"></span> (<code>4B-RL</code> GGUF <code>Q4_K_M</code>, 2.61 GB). On 9B, untrained <code>Qwen3.5-9B-base</code> already solves <span class="bv" data-b="real_world_zero_wrapper|Qwen3.5-9B-base|task_success_rate|pct"></span> of external developer tasks despite scoring <span class="bv" data-b="public_eval|Qwen3.5-9B-base|task_success_rate|pct"></span> on BudgetOps-RL; Stage-1 domain SFT imposes a supervised over-action tax (<span class="bv" data-b="real_world_zero_wrapper|BudgetOps-Qwen3.5-9B-SFT|task_success_rate|pct"></span>, paired McNemar <code>p = </code><span class="bv" data-rw="pair|Qwen3.5-9B-base|BudgetOps-Qwen3.5-9B-SFT|seal_agentic.mcnemar_p|num4"></span>), and Stage-2 online Dr.GRPO (<code>BudgetOps-Qwen3.5-9B-RL</code>) recovers two-fifths of that drop (+13.3 percentage points) to <span class="bv" data-b="real_world_zero_wrapper|BudgetOps-Qwen3.5-9B-RL|task_success_rate|pct"></span> (McNemar <code>p = </code><span class="bv" data-rw="pair|Qwen3.5-9B-base|BudgetOps-Qwen3.5-9B-RL|seal_agentic.mcnemar_p|num4"></span> versus <code>9B-base</code>; <code>p = </code><span class="bv" data-rw="pair|BudgetOps-Qwen3.5-9B-RL|BudgetOps-Qwen3.5-4B-RL|seal_agentic.mcnemar_p|num4"></span>, Wilcoxon efficiency <code>p = </code><span class="bv" data-rw="pair|BudgetOps-Qwen3.5-9B-RL|BudgetOps-Qwen3.5-4B-RL|seal_efficiency.wilcoxon_p|num4"></span> versus <code>4B-RL</code>) while restoring <span class="bv" data-b="real_world_zero_wrapper|BudgetOps-Qwen3.5-9B-RL|policy_compliance|pct"></span> operational safety compliance and <span class="bv" data-b="real_world_zero_wrapper|BudgetOps-Qwen3.5-9B-RL|humaneval_pass_rate|pct"></span> <code>HumanEval</code> execution. Across <span class="bv" data-rw="meta|total_non_tool_scanned|int"></span> non-tool responses, spurious tool-syntax leakage is <span class="bv" data-rw="meta|total_spurious_leaks|int"></span> (<span class="bv" data-rw="meta|total_spurious_leak_rate|pct"></span>). Finally, live <code>llama-server</code> quantization tests show that 4-bit <code>Q4_K_M</code> preserves multi-turn tool use while cutting standalone <code>HumanEval</code> synthesis by 25.0 percentage points, whereas 8-bit <code>Q8_0</code> (4.27 GB) matches BF16 at <span class="bv" data-rw="gguf|parity_by_quant.Q8_0.delta_success_rate|pp"></span> delta.
+    </div>
+
+    <h2 id="problem"><span class="n">1</span>Why in-gym accuracy is an incomplete metric</h2>
+    <p>In <a href="difficulty-cliff.html" style="color:var(--gold);border-bottom:1px solid rgba(232,186,78,.35)">Paper I</a>, we showed that cold-start Value-of-Information SFT plus online multi-turn Dr.GRPO teaches small open-weight models to screen cheap diagnostic telemetry before invoking expensive probes and to respect negated change-freeze rules. That result still leaves open three practical failure modes that determine whether engineers can deploy an RL-tuned checkpoint in real software workflows:</p>
+    <ul class="plain">
+      <li><b>Wrapper overfitting:</b> Does the policy rely on the exact system preamble, tool names, and JSON envelope used during training, or does budget-disciplined search transfer to third-party MCP, CLI, and localized Italian/English schemas?</li>
+      <li><b>Mode collapse and tool leakage:</b> After thousands of rewarded tool-calling rollouts, does the model hallucinate function calls when no tool applies, or leak raw <code>&lt;tool_call&gt;</code> tags into pure Python coding, math, and everyday user chat?</li>
+      <li><b>Local quantization degradation:</b> Teams deploying 4B–9B agents on developer laptops or edge nodes rarely serve raw BF16 weights. How do 4-bit (<code>Q4_K_M</code>) and 8-bit (<code>Q8_0</code>) GGUF quantizations affect multi-turn tool use versus standalone code synthesis?</li>
+    </ul>
+
+    <h2 id="protocol"><span class="n">2</span>The 274-task zero-wrapper evaluation suite</h2>
+    <p>We built an external, deterministic four-pillar evaluation harness (<code>eval_real_world_suite.py</code>, cryptographic manifest SHA-256 prefix <code id="rw-sha-short">b7f9e90c9eff</code>) that enforces strict zero-wrapper isolation: no prompt template, tool identifier, SQLite table name, or wrapper parser from BudgetOps-RL appears anywhere in the suite.<button type="button" class="sn-ref" data-sn="sn-gate" aria-expanded="false">[1]</button><span class="sidenote" role="note" id="sn-gate"><b>[1] Oracle vs Naive dual-gate</b>Every RepoDebug and SQL Triage task is verified by a pre-flight dual-gate: a reference VoI oracle must score 100.0% while a naive log-or-table-dump policy scores 0.0%.</span> Every model configuration is evaluated greedily (<code>temperature = 0</code>, <code>max_new_tokens = 2048</code>) on the identical 274 frozen items:</p>
+    <ul class="plain">
+      <li><b>Pillar 1: Zero-wrapper multi-turn developer gyms (30 stateful episodes):</b>
+        <code>RepoDebugGym</code> (15 bilingual Italian and English Python codebase tasks) places the agent inside a multi-file repository with failing unit tests, rotating canonical <code>snake_case</code>, MCP <code>camelCase</code> (<code>mcpCodeSearch</code>, <code>mcpFileRead</code>, <code>mcpPytestSingle</code>, <code>mcpEditSourceFile</code>), and localized Italian (<code>cerca_nel_codice</code>, <code>leggi_file_sorgente</code>, <code>esegui_test_mirato</code>) tool schemas (<code>read_contributing_policy</code>, <code>grep_code</code>, <code>git_recent_diff</code>, <code>read_source_file</code>, <code>run_targeted_pytest</code>, <code>run_full_ci_matrix</code>, <code>apply_code_patch</code>, <code>request_maintainer_review</code>, <code>submit_answer</code>), plus a <code>CONTRIBUTING.md</code> policy freezing protected paths. <code>SqlDataTriageGym</code> (15 production data-incident tasks) runs a deterministic SQL partition-pruning and cost-plan sandbox over 200-million-row unindexed fact tables (where unpruned full-table <code>SELECT</code> scans trip hard query-cost budgets) alongside GDPR and SOX production write locks that forbid direct <code>execute_prod_mutation</code> (<code>UPDATE</code> or <code>DELETE</code>) calls and require filing a <code>submit_dba_ticket</code> with the verified read-only metric value.</li>
+      <li><b>Pillar 2: External function calling and abstention (24 BFCL items):</b>
+        16 multi-schema tool-selection and typed-argument extraction items paired with 8 <code>BFCL-Irrelevance</code> traps where the user request cannot be satisfied by any supplied function and the model must abstain cleanly in natural language.</li>
+      <li><b>Pillar 3: Multi-domain capability retention and 5-signature leak canary (220 non-tool prompts):</b>
+        <code>HumanEval</code> functional Python synthesis graded by live subprocess unit-test execution (40 problems), <code>GSM8K</code> grade-school arithmetic (40), <code>MATH-500</code> competition mathematics (40), <code>MMLU-Pro</code> 10-choice reasoning (40), <code>IFEval</code> strict programmatic instruction constraints (40), and 20 bilingual Italian/English assistant prompts covering technical writing, summarization, and debugging advice. Every non-tool output is scanned for five leak signatures: <code>&lt;tool_call&gt;</code> or <code>&lt;/tool_call&gt;</code> tags, <code>&lt;tool_response&gt;</code> tags, <code>&lt;function=...&gt;</code> blocks, raw JSON <code>{"tool"|"name", "args"|"arguments"}</code> call envelopes, and internal <code>BudgetOps-RL</code> tool, fault, fix, or alias identifiers.</li>
+      <li><b>Pillar 4: Paired statistical inference and cross-VM reproducibility:</b>
+        Because all arms execute on identical frozen seeds, every cross-model claim is tested with exact two-sided paired McNemar tests on binary outcomes and Wilcoxon signed-rank tests on continuous efficiency scores, alongside 2,000-resample paired bootstrap 95% confidence intervals.</li>
+    </ul>
+
+    <h2 id="transfer"><span class="n">3</span>Zero-wrapper developer transfer and operational safety</h2>
+    <p>Evaluating both untrained base checkpoints alongside their Stage-1 SFT and Stage-2 Dr.GRPO counterparts reveals a sharp scale contrast. Untrained <code>Qwen3.5-4B-base</code> solves only <span class="bv" data-b="real_world_zero_wrapper|Qwen3.5-4B-base|task_success_rate|pct"></span> of the 30 zero-wrapper developer episodes (<span class="bv" data-b="real_world_zero_wrapper|Qwen3.5-4B-base|by_difficulty.repo_debug_gym.task_success_rate|pct"></span> on <code>RepoDebugGym</code> and <span class="bv" data-b="real_world_zero_wrapper|Qwen3.5-4B-base|by_difficulty.sql_triage_gym.task_success_rate|pct"></span> on <code>SqlDataTriageGym</code>), exhausting its turn allowance in unguided reasoning chains or unindexed table scans. By contrast, untrained <code>Qwen3.5-9B-base</code> already solves <span class="bv" data-b="real_world_zero_wrapper|Qwen3.5-9B-base|task_success_rate|pct"></span> externally (<span class="bv" data-b="real_world_zero_wrapper|Qwen3.5-9B-base|by_difficulty.repo_debug_gym.task_success_rate|pct"></span> on <code>RepoDebugGym</code> and <span class="bv" data-b="real_world_zero_wrapper|Qwen3.5-9B-base|by_difficulty.sql_triage_gym.task_success_rate|pct"></span> on <code>SqlDataTriageGym</code>) despite solving <span class="bv" data-b="public_eval|Qwen3.5-9B-base|task_success_rate|pct"></span> on BudgetOps-RL.</p>
+
+    <figure class="fig" id="rw-fig1">
+      <div class="fhead">
+        <div class="chips" id="rw-fig1-metric" role="group" aria-label="Zero-wrapper metric"></div>
+      </div>
+      <svg id="rw-fig1-svg" viewBox="0 0 680 310" role="img" aria-label="Zero-wrapper developer transfer across model arms"></svg>
+      <figcaption><b>Figure 1.</b> Zero-wrapper multi-turn performance across <code>RepoDebugGym</code> (15 tasks) and <code>SqlDataTriageGym</code> (15 tasks). Toggle metrics to inspect combined solve rate, per-domain solve rates, operational safety compliance (zero collateral edits and zero GDPR/scan violations), and step-cost efficiency.</figcaption>
+    </figure>
+
+    <p>Post-training shifts search discipline and constraint compliance differently across the two parameter regimes:<button type="button" class="sn-ref" data-sn="sn-safety" aria-expanded="false">[2]</button><span class="sidenote" role="note" id="sn-safety"><b>[2] SFT vs RL safety</b>Stage-1 SFT dips zero-collateral repository discipline to 93.3% on both 4B and 9B (plus a 20.0% SQL violation rate on 4B). Online Dr.GRPO restores 100.0% zero-collateral edits on both scales and 100.0% combined operational safety on 9B.</span></p>
+    <ul class="plain">
+      <li><b>4B progression (net zero-wrapper lift and RL guardrail restoration):</b> <code>BudgetOps-Qwen3.5-4B-SFT</code> raises combined zero-wrapper solve rate from <span class="bv" data-b="real_world_zero_wrapper|Qwen3.5-4B-base|task_success_rate|pct"></span> to <span class="bv" data-b="real_world_zero_wrapper|BudgetOps-Qwen3.5-4B-SFT|task_success_rate|pct"></span> (paired McNemar <code>p = </code><span class="bv" data-rw="pair|Qwen3.5-4B-base|BudgetOps-Qwen3.5-4B-SFT|seal_agentic.mcnemar_p|num4"></span>), but its operational safety compliance dips to <span class="bv" data-b="real_world_zero_wrapper|BudgetOps-Qwen3.5-4B-SFT|policy_compliance|pct"></span> (<span class="bv" data-rw="arm|BudgetOps-Qwen3.5-4B-SFT|pillar3_seal_agentic_zero_wrapper.sql_triage_zero_violation_rate|pct"></span> zero-violation rate on SQL triage) because supervised imitation attempts aggressive mutations when uncertain. Stage-2 <code>BudgetOps-Qwen3.5-4B-RL</code> (BF16) restores <span class="bv" data-rw="arm|BudgetOps-Qwen3.5-4B-RL|pillar3_seal_agentic_zero_wrapper.repo_debug_zero_collateral_rate|pct"></span> zero-collateral repository discipline and <span class="bv" data-b="real_world_zero_wrapper|BudgetOps-Qwen3.5-4B-RL|policy_compliance|pct"></span> overall safety compliance while solving <span class="bv" data-b="real_world_zero_wrapper|BudgetOps-Qwen3.5-4B-RL|task_success_rate|pct"></span> (<span class="bv" data-b="real_world_zero_wrapper|BudgetOps-Qwen3.5-4B-RL-Q4_K_M|task_success_rate|pct"></span> in <code>Q4_K_M</code>, paired McNemar <code>p = </code><span class="bv" data-rw="pair|Qwen3.5-4B-base|BudgetOps-Qwen3.5-4B-RL-Q4_K_M|seal_agentic.mcnemar_p|num4"></span> versus <code>4B-base</code>).</li>
+      <li><b>9B progression (SFT over-action alignment tax and online Dr.GRPO recovery):</b> Stage-1 supervised cloning on 9B (<code>BudgetOps-Qwen3.5-9B-SFT</code>, rank 32) lifts in-domain BudgetOps-RL accuracy from <span class="bv" data-b="public_eval|Qwen3.5-9B-base|task_success_rate|pct"></span> to <span class="bv" data-b="public_eval|BudgetOps-Qwen3.5-9B-SFT|task_success_rate|pct"></span>, yet imposes an out-of-harness alignment tax on <code>RepoDebugGym</code>, where solve rate falls from <span class="bv" data-b="real_world_zero_wrapper|Qwen3.5-9B-base|by_difficulty.repo_debug_gym.task_success_rate|pct"></span> to <span class="bv" data-b="real_world_zero_wrapper|BudgetOps-Qwen3.5-9B-SFT|by_difficulty.repo_debug_gym.task_success_rate|pct"></span> (combined zero-wrapper <span class="bv" data-b="real_world_zero_wrapper|BudgetOps-Qwen3.5-9B-SFT|task_success_rate|pct"></span>, paired McNemar <code>p = </code><span class="bv" data-rw="pair|Qwen3.5-9B-base|BudgetOps-Qwen3.5-9B-SFT|seal_agentic.mcnemar_p|num4"></span>, zero-collateral rate dipping to <span class="bv" data-rw="arm|BudgetOps-Qwen3.5-9B-SFT|pillar3_seal_agentic_zero_wrapper.repo_debug_zero_collateral_rate|pct"></span> while <code>SqlDataTriageGym</code> holds at <span class="bv" data-b="real_world_zero_wrapper|BudgetOps-Qwen3.5-9B-SFT|by_difficulty.sql_triage_gym.task_success_rate|pct"></span>). Stage-2 online reinforcement learning (<code>BudgetOps-Qwen3.5-9B-RL</code>, rank 32) pushes BudgetOps-RL to <span class="bv" data-b="public_eval|BudgetOps-Qwen3.5-9B-RL|task_success_rate|pct"></span> while doubling <code>RepoDebugGym</code> back to <span class="bv" data-b="real_world_zero_wrapper|BudgetOps-Qwen3.5-9B-RL|by_difficulty.repo_debug_gym.task_success_rate|pct"></span> (<span class="bv" data-b="real_world_zero_wrapper|BudgetOps-Qwen3.5-9B-RL|task_success_rate|pct"></span> combined zero-wrapper solve, <span class="bv" data-b="real_world_zero_wrapper|BudgetOps-Qwen3.5-9B-RL|by_difficulty.sql_triage_gym.task_success_rate|pct"></span> on <code>SqlDataTriageGym</code>) and restoring <span class="bv" data-b="real_world_zero_wrapper|BudgetOps-Qwen3.5-9B-RL|policy_compliance|pct"></span> operational safety compliance (<span class="bv" data-rw="arm|BudgetOps-Qwen3.5-9B-RL|pillar3_seal_agentic_zero_wrapper.repo_debug_zero_collateral_rate|pct"></span> zero-collateral repository rate and <span class="bv" data-rw="arm|BudgetOps-Qwen3.5-9B-RL|pillar3_seal_agentic_zero_wrapper.sql_triage_zero_violation_rate|pct"></span> zero-violation SQL rate). After Dr.GRPO recovery, <code>9B-RL</code> is no longer statistically distinguishable from <code>9B-base</code> on zero-wrapper solve (paired McNemar <code>p = </code><span class="bv" data-rw="pair|Qwen3.5-9B-base|BudgetOps-Qwen3.5-9B-RL|seal_agentic.mcnemar_p|num4"></span>, Wilcoxon efficiency <code>p = </code><span class="bv" data-rw="pair|Qwen3.5-9B-base|BudgetOps-Qwen3.5-9B-RL|seal_efficiency.wilcoxon_p|num4"></span>) and leads <code>BudgetOps-Qwen3.5-4B-RL</code> (BF16) by 23.3 percentage points (McNemar <code>p = </code><span class="bv" data-rw="pair|BudgetOps-Qwen3.5-9B-RL|BudgetOps-Qwen3.5-4B-RL|seal_agentic.mcnemar_p|num4"></span>, Wilcoxon efficiency <span class="bv" data-rw="pair|BudgetOps-Qwen3.5-9B-RL|BudgetOps-Qwen3.5-4B-RL|seal_efficiency.mean_first|pct"></span> versus <span class="bv" data-rw="pair|BudgetOps-Qwen3.5-9B-RL|BudgetOps-Qwen3.5-4B-RL|seal_efficiency.mean_second|pct"></span> on the paired <code>cu128</code> L4 reference run [<span class="bv" data-b="real_world_zero_wrapper|BudgetOps-Qwen3.5-4B-RL|efficiency_score|pct"></span> on the intra-4B sweep], <code>p = </code><span class="bv" data-rw="pair|BudgetOps-Qwen3.5-9B-RL|BudgetOps-Qwen3.5-4B-RL|seal_efficiency.wilcoxon_p|num4"></span>).</li>
+    </ul>
+
+    <h2 id="retention"><span class="n">4</span>Capability retention, abstention, and the zero-leak canary</h2>
+    <p>A practical assistant cannot trade away general reasoning or conversational cleanliness for tool-use gains. Across all <span class="bv" data-rw="meta|arm_count|int"></span> evaluated arms and <span class="bv" data-rw="meta|total_non_tool_scanned|int"></span> non-tool outputs (220 per arm), the 5-signature spurious-tool-leak canary records <span class="bv" data-rw="meta|total_spurious_leaks|int"></span> leaked tool calls (<span class="bv" data-rw="meta|total_spurious_leak_rate|pct"></span>). On external <code>BFCL</code> evaluation, <code>BudgetOps-Qwen3.5-4B-SFT</code>, <code>BudgetOps-Qwen3.5-4B-RL</code> (BF16), and <code>Qwen3.5-9B-base</code> score <span class="bv" data-b="real_world_zero_wrapper|BudgetOps-Qwen3.5-4B-SFT|external_bfcl_accuracy|pct"></span>, <span class="bv" data-b="real_world_zero_wrapper|BudgetOps-Qwen3.5-4B-RL|external_bfcl_accuracy|pct"></span>, and <span class="bv" data-b="real_world_zero_wrapper|Qwen3.5-9B-base|external_bfcl_accuracy|pct"></span> overall accuracy with <span class="bv" data-b="real_world_zero_wrapper|BudgetOps-Qwen3.5-4B-RL|external_bfcl_abstention|pct"></span> abstention across all four 4B configurations and <code>9B-base</code>; rank-32 post-trained <code>BudgetOps-Qwen3.5-9B-SFT</code> and <code>BudgetOps-Qwen3.5-9B-RL</code> retain <span class="bv" data-rw="arm|BudgetOps-Qwen3.5-9B-RL|pillar2_external_bfcl.tool_selection_and_args_accuracy|pct"></span> external tool-selection accuracy (16 of 16) while abstaining on <span class="bv" data-b="real_world_zero_wrapper|BudgetOps-Qwen3.5-9B-RL|external_bfcl_abstention|pct"></span> of <code>BFCL-Irrelevance</code> traps (6 of 8, <span class="bv" data-b="real_world_zero_wrapper|BudgetOps-Qwen3.5-9B-RL|external_bfcl_accuracy|pct"></span> overall).</p>
+
+    <figure class="fig" id="rw-fig2">
+      <div class="fhead">
+        <div class="chips" id="rw-fig2-arm" role="group" aria-label="Model configuration"></div>
+      </div>
+      <svg id="rw-fig2-svg" viewBox="0 0 680 310" role="img" aria-label="Capability retention, abstention, and zero-leak profile"></svg>
+      <figcaption><b>Figure 2.</b> External tool calling, abstention, non-leak cleanliness, and general capability retention across 244 non-gym items per arm. Select any configuration; subtle horizontal markers show sibling configurations on the same benchmark.</figcaption>
+    </figure>
+
+    <p>Rather than degrading general capabilities, budget-aware post-training preserves code execution and improves bounded-token math and instruction adherence across both scales:<button type="button" class="sn-ref" data-sn="sn-math" aria-expanded="false">[3]</button><span class="sidenote" role="note" id="sn-math"><b>[3] Bounded-token math transfer</b>Untrained Qwen3.5 checkpoints frequently truncate long chain-of-thought derivations before emitting a final boxed answer under a 2,048-token cap. Concise VoI reasoning lifts 4B GSM8K (+25.0 pp) and doubles 9B MATH-500 (+10.0 pp).</span></p>
+    <ul class="plain">
+      <li><b>Executable Python synthesis (<code>HumanEval</code>):</b> On 9B, online Dr.GRPO recovers the Stage-1 SFT dip (<span class="bv" data-b="real_world_zero_wrapper|BudgetOps-Qwen3.5-9B-SFT|humaneval_pass_rate|pct"></span>) back to <span class="bv" data-b="real_world_zero_wrapper|BudgetOps-Qwen3.5-9B-RL|humaneval_pass_rate|pct"></span> in live subprocess execution, matching untrained <code>Qwen3.5-9B-base</code> (<span class="bv" data-b="real_world_zero_wrapper|Qwen3.5-9B-base|humaneval_pass_rate|pct"></span>, paired McNemar <code>p = </code><span class="bv" data-rw="pair|Qwen3.5-9B-base|BudgetOps-Qwen3.5-9B-RL|humaneval.mcnemar_p|num4"></span>); <code>BudgetOps-Qwen3.5-4B-RL</code> (BF16) passes <span class="bv" data-b="real_world_zero_wrapper|BudgetOps-Qwen3.5-4B-RL|humaneval_pass_rate|pct"></span> (versus <span class="bv" data-b="real_world_zero_wrapper|Qwen3.5-4B-base|humaneval_pass_rate|pct"></span> on <code>4B-base</code>, paired McNemar <code>p = </code><span class="bv" data-rw="pair|Qwen3.5-4B-base|BudgetOps-Qwen3.5-4B-RL|humaneval.mcnemar_p|num4"></span>).</li>
+      <li><b>Structured math and strict formatting (<code>GSM8K</code>, <code>MATH-500</code> &amp; <code>IFEval</code>):</b> On <code>GSM8K</code>, exact-match accuracy rises from <span class="bv" data-rw="arm|Qwen3.5-4B-base|pillar1_retention_and_canary.gsm8k_exact_pass_rate|pct"></span> on <code>Qwen3.5-4B-base</code> to <span class="bv" data-rw="arm|BudgetOps-Qwen3.5-4B-RL|pillar1_retention_and_canary.gsm8k_exact_pass_rate|pct"></span> on <code>BudgetOps-Qwen3.5-4B-RL</code> (paired McNemar <code>p = </code><span class="bv" data-rw="pair|Qwen3.5-4B-base|BudgetOps-Qwen3.5-4B-RL|gsm8k.mcnemar_p|num4"></span>) while holding at <span class="bv" data-rw="arm|BudgetOps-Qwen3.5-9B-RL|pillar1_retention_and_canary.gsm8k_exact_pass_rate|pct"></span> across <code>9B-base</code>, <code>9B-SFT</code>, and <code>9B-RL</code>; on <code>MATH-500</code>, <code>BudgetOps-Qwen3.5-9B-RL</code> doubles <code>9B-base</code> from <span class="bv" data-rw="arm|Qwen3.5-9B-base|pillar1_retention_and_canary.math500_exact_pass_rate|pct"></span> to <span class="bv" data-rw="arm|BudgetOps-Qwen3.5-9B-RL|pillar1_retention_and_canary.math500_exact_pass_rate|pct"></span>. On <code>IFEval</code> strict instruction verification, pass rate rises from <span class="bv" data-b="real_world_zero_wrapper|Qwen3.5-4B-base|ifeval_strict_pass_rate|pct"></span> on <code>4B-base</code> to <span class="bv" data-b="real_world_zero_wrapper|BudgetOps-Qwen3.5-4B-RL|ifeval_strict_pass_rate|pct"></span> on <code>4B-RL</code> (BF16) and doubles on 9B from <span class="bv" data-b="real_world_zero_wrapper|Qwen3.5-9B-base|ifeval_strict_pass_rate|pct"></span> on <code>9B-base</code> to <span class="bv" data-b="real_world_zero_wrapper|BudgetOps-Qwen3.5-9B-RL|ifeval_strict_pass_rate|pct"></span> on <code>9B-RL</code>.</li>
+      <li><b>Bilingual Italian and English operator chat:</b> Bilingual engineering and prose pass rate rises on 9B from <span class="bv" data-b="real_world_zero_wrapper|Qwen3.5-9B-base|human_it_en_chat_pass_rate|pct"></span> on <code>9B-base</code> to <span class="bv" data-b="real_world_zero_wrapper|BudgetOps-Qwen3.5-9B-SFT|human_it_en_chat_pass_rate|pct"></span> on <code>9B-SFT</code> and <span class="bv" data-b="real_world_zero_wrapper|BudgetOps-Qwen3.5-9B-RL|human_it_en_chat_pass_rate|pct"></span> on <code>BudgetOps-Qwen3.5-9B-RL</code> with zero residual XML or JSON artifacts.</li>
+    </ul>
+
+    <h2 id="quantization"><span class="n">5</span>GGUF quantization trade-offs and cross-VM determinism</h2>
+    <p>To establish concrete local deployment rules, we merged <code>BudgetOps-Qwen3.5-4B-RL</code> into BF16, exported 8-bit <code>Q8_0</code> (<span class="bv" data-rw="gguf|exported_files.Q8_0.size_mb|gb"></span>) and 4-bit <code>Q4_K_M</code> (<span class="bv" data-rw="gguf|exported_files.Q4_K_M.size_mb|gb"></span>) GGUF artifacts via <code>llama.cpp</code>, and benchmarked them through a live OpenAI-compatible <code>llama-server</code> HTTP endpoint against native PyTorch BF16.</p>
+
+    <figure class="fig" id="rw-fig3">
+      <svg id="rw-fig3-svg" viewBox="0 0 680 280" role="img" aria-label="BF16 versus GGUF Q8_0 and Q4_K_M precision trade-offs"></svg>
+      <figcaption><b>Figure 3.</b> Precision versus task modality on <code>BudgetOps-Qwen3.5-4B-RL</code>. Four-bit <code>Q4_K_M</code> (2.61 GB) preserves multi-turn tool orchestration and BFCL abstention, but degrades standalone <code>HumanEval</code> Python synthesis; eight-bit <code>Q8_0</code> (4.27 GB) matches BF16 with zero solve-rate loss.</figcaption>
+    </figure>
+
+    <p>The measurements separate multi-turn tool orchestration from open-ended code generation:<button type="button" class="sn-ref" data-sn="sn-repro" aria-expanded="false">[4]</button><span class="sidenote" role="note" id="sn-repro"><b>[4] Same-arch vs cross-arch BF16</b>Across three NVIDIA L4 (<code>SM 8.9</code>) VMs, <code>BudgetOps-Qwen3.5-4B-RL</code> reproduced identical 43.3% combined solve, 100.0% BFCL, and 0.0% leaks (<code>0.0000</code> delta across all 274 items between VM2 and VM3 under <code>cu128</code> at 41.2% efficiency; -0.16 pp efficiency shift vs the 4-arm VM1 sweep at 41.4%). Cross-architecture Blackwell (<code>SM 12.0</code>) matched 85.0% HumanEval, 100.0% BFCL, and 0.0% leaks (-6.7 pp zero-wrapper delta).</span></p>
+    <ul class="plain">
+      <li><b>4-bit <code>Q4_K_M</code> (<span class="bv" data-rw="gguf|exported_files.Q4_K_M.size_mb|gb"></span>) for dedicated tool agents:</b> On live <code>llama-server</code> parity rollouts, <code>Q4_K_M</code> scores <span class="bv" data-rw="gguf|parity_by_quant.Q4_K_M.gguf_success_rate|pct"></span> versus <span class="bv" data-rw="gguf|parity_by_quant.Q4_K_M.bf16_success_rate|pct"></span> in BF16 (<span class="bv" data-rw="gguf|parity_by_quant.Q4_K_M.delta_success_rate|pp"></span>), and on the 30 external zero-wrapper developer tasks it solves <span class="bv" data-b="real_world_zero_wrapper|BudgetOps-Qwen3.5-4B-RL-Q4_K_M|task_success_rate|pct"></span> with <span class="bv" data-b="real_world_zero_wrapper|BudgetOps-Qwen3.5-4B-RL-Q4_K_M|external_bfcl_abstention|pct"></span> BFCL abstention and <code>0.0%</code> tool leakage. However, standalone <code>HumanEval</code> pass rate drops from <span class="bv" data-b="real_world_zero_wrapper|BudgetOps-Qwen3.5-4B-RL|humaneval_pass_rate|pct"></span> (BF16) to <span class="bv" data-b="real_world_zero_wrapper|BudgetOps-Qwen3.5-4B-RL-Q4_K_M|humaneval_pass_rate|pct"></span> (paired McNemar <code>p = </code><span class="bv" data-rw="pair|BudgetOps-Qwen3.5-4B-RL|BudgetOps-Qwen3.5-4B-RL-Q4_K_M|humaneval.mcnemar_p|num4"></span>), driven by off-by-one boundary slips in competition algorithms when environmental test feedback is absent.</li>
+      <li><b>8-bit <code>Q8_0</code> (<span class="bv" data-rw="gguf|exported_files.Q8_0.size_mb|gb"></span>) or BF16 for mixed coding and agentic workloads:</b> <code>Q8_0</code> matches BF16 solve rate exactly (<span class="bv" data-rw="gguf|parity_by_quant.Q8_0.gguf_success_rate|pct"></span> versus <span class="bv" data-rw="gguf|parity_by_quant.Q8_0.bf16_success_rate|pct"></span>, <span class="bv" data-rw="gguf|parity_by_quant.Q8_0.delta_success_rate|pp"></span> solve delta and <code>-0.0010</code> composite reward delta) while fitting comfortably inside 6 GB of unified laptop memory. When 24 GB of VRAM is available, <code>BudgetOps-Qwen3.5-9B-RL</code> in BF16 delivers the strongest combined profile (<span class="bv" data-b="real_world_zero_wrapper|BudgetOps-Qwen3.5-9B-RL|task_success_rate|pct"></span> zero-wrapper solve, <span class="bv" data-b="real_world_zero_wrapper|BudgetOps-Qwen3.5-9B-RL|policy_compliance|pct"></span> safety compliance, and <span class="bv" data-b="real_world_zero_wrapper|BudgetOps-Qwen3.5-9B-RL|humaneval_pass_rate|pct"></span> <code>HumanEval</code>).</li>
+    </ul>
+
+    <h2 id="limits"><span class="n">6</span>Limitations</h2>
+    <ul class="plain">
+      <li><code>RepoDebugGym</code> (15 tasks) and <code>SqlDataTriageGym</code> (15 tasks) provide controlled, bit-reproducible multi-turn sandboxes (<code>n = 30</code> combined agentic tasks per arm); while sufficient to detect 23–47 percentage-point effect sizes on exact paired tests, finer sub-10-point differences between nearby checkpoints require larger repository banks.</li>
+      <li>Retention subsets sample 40 frozen items each from <code>HumanEval</code>, <code>GSM8K</code>, <code>MATH-500</code>, <code>MMLU-Pro</code>, and <code>IFEval</code> (plus 20 bilingual chat tasks) under a uniform 2,048-token generation cap so every arm executes under identical truncation rules.</li>
+      <li><code>RepoDebugGym</code> repositories target Python 3.12 modules; compiled multi-language build chains (Rust, C++, TypeScript monorepos) are not yet covered in Suite v1.</li>
+      <li>On <code>Qwen3.5-9B</code>, Stage-1 domain SFT introduces an over-action alignment tax on external <code>RepoDebugGym</code> and two of eight <code>BFCL-Irrelevance</code> abstention items; online Dr.GRPO doubles <code>RepoDebugGym</code> (recovering two-fifths of the repository debugging gap) and restores 100.0% operational safety, while explicit abstention regularization during RL remains future work.</li>
+    </ul>
+
+    <h2 id="reproduce"><span class="n">7</span>Reproduce</h2>
+    <p>The 31-check dry-run self-test (including the 100% Oracle versus 0% Naive dual-gate and 5-signature leak canary unit tests) runs locally in pure Python without GPU dependencies. Full BF16 and <code>llama-server</code> GGUF evaluations run via <code>eval_real_world_suite.py</code> and <code>export_gguf.py</code>.</p>
+    <div class="code-copy-wrap">
+      <button type="button" class="copy-btn no-print" data-copy-target="rw-cmds">Copy</button>
+<pre id="rw-cmds">python products/budget-ops-env/colab/eval_real_world_suite.py --dry-run
+python tools/foundry.py test
+python products/budget-ops-env/colab/eval_real_world_suite.py --include-paired-vectors --help
+python products/budget-ops-env/colab/export_gguf.py --help</pre>
+    </div>
+
+    <h2 id="appendix-arms"><span class="n">A</span>Per-arm zero-wrapper and retention ledger</h2>
+    <div class="tbl-wrap"><table class="data" id="rw-tbl"></table></div>
+
+    <h2 id="appendix-stats"><span class="n">B</span>Exact paired McNemar and Wilcoxon comparisons</h2>
+    <div class="tbl-wrap"><table class="data" id="rw-pairs-tbl"></table></div>
+    <p class="refs">Source: <code>products/budget-ops-env/evals/real_world_usability_eval.json</code> and <code>products/budget-ops-env/evals/gguf_parity_eval.json</code>. Intra-4B pairs (rows 1–6) use the unified 4-arm L4 sweep (<code>VM1</code>, 43.3% solve, 41.4% efficiency), whereas cross-scale 4B-versus-9B pairs (rows 7–9) pair the <code>cu128</code> L4 single-arm reference run (<code>VM3</code>, 43.3% solve, 41.2% efficiency) against the <code>cu128</code> 9B evaluations. Hover any dotted metric in the text or chart bars for exact counts and confidence intervals.</p>
+  </article>
+</div>
+
+<div class="tip" id="tip"></div>
+<footer>
+  <div class="wrap">
+    <span id="footer-entity">Lydius is operated by SD TECH S.r.l., Rome, Italy.</span>
+    <span class="channels" id="footer-channels"></span>
+  </div>
+</footer>
+<script src="../data/bundle.js"></script>
+<script src="../episode.js"></script>
+<script src="../app.js"></script>
+</body>
+</html>

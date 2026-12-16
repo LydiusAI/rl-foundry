@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="Pareto frontier chart for invariant-patch-env">
+  <rect width="960" height="540" fill="#120D0C" />
+  <rect x="20" y="20" width="920" height="500" rx="12" fill="#1A1312" stroke="#3D2723" stroke-width="1" />
+  <rect x="44" y="42" width="4" height="28" rx="2" fill="#E8BA4E" />
+  <text x="58" y="54" fill="#F2E7D4" font-family="Inter, system-ui, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, Roboto, sans-serif" font-size="18" font-weight="700">invariant-patch-env: Accuracy vs. Efficiency Pareto Plane</text>
+  <text x="58" y="72" fill="#B09D87" font-family="&#x27;JetBrains Mono&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">split=public_eval  |  episodes=24  |  upper-right = higher accuracy with lower step/cost waste</text>
+  <text x="86.0" y="476" fill="#B09D87" font-family="&#x27;JetBrains Mono&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" text-anchor="middle">0%</text>
+  <text x="74" y="460.0" fill="#B09D87" font-family="&#x27;JetBrains Mono&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" text-anchor="end">0%</text>
+  <line x1="249.5" y1="88" x2="249.5" y2="456" stroke="#2C1E1B" stroke-dasharray="3,4" />
+  <line x1="86" y1="364.0" x2="740" y2="364.0" stroke="#2C1E1B" stroke-dasharray="3,4" />
+  <text x="249.5" y="476" fill="#B09D87" font-family="&#x27;JetBrains Mono&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" text-anchor="middle">25%</text>
+  <text x="74" y="368.0" fill="#B09D87" font-family="&#x27;JetBrains Mono&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" text-anchor="end">25%</text>
+  <line x1="413.0" y1="88" x2="413.0" y2="456" stroke="#2C1E1B" stroke-dasharray="3,4" />
+  <line x1="86" y1="272.0" x2="740" y2="272.0" stroke="#2C1E1B" stroke-dasharray="3,4" />
+  <text x="413.0" y="476" fill="#B09D87" font-family="&#x27;JetBrains Mono&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" text-anchor="middle">50%</text>
+  <text x="74" y="276.0" fill="#B09D87" font-family="&#x27;JetBrains Mono&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" text-anchor="end">50%</text>
+  <line x1="576.5" y1="88" x2="576.5" y2="456" stroke="#2C1E1B" stroke-dasharray="3,4" />
+  <line x1="86" y1="180.0" x2="740" y2="180.0" stroke="#2C1E1B" stroke-dasharray="3,4" />
+  <text x="576.5" y="476" fill="#B09D87" font-family="&#x27;JetBrains Mono&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" text-anchor="middle">75%</text>
+  <text x="74" y="184.0" fill="#B09D87" font-family="&#x27;JetBrains Mono&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" text-anchor="end">75%</text>
+  <line x1="740.0" y1="88" x2="740.0" y2="456" stroke="#2C1E1B" stroke-dasharray="3,4" />
+  <line x1="86" y1="88.0" x2="740" y2="88.0" stroke="#2C1E1B" stroke-dasharray="3,4" />
+  <text x="740.0" y="476" fill="#B09D87" font-family="&#x27;JetBrains Mono&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" text-anchor="middle">100%</text>
+  <text x="74" y="92.0" fill="#B09D87" font-family="&#x27;JetBrains Mono&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" text-anchor="end">100%</text>
+  <line x1="86" y1="456" x2="740" y2="456" stroke="#3D2723" stroke-width="1.5" />
+  <line x1="86" y1="88" x2="86" y2="456" stroke="#3D2723" stroke-width="1.5" />
+  <text x="413.0" y="504" fill="#B09D87" font-family="Inter, system-ui, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, Roboto, sans-serif" font-size="12" text-anchor="middle">Efficiency Score (Step + Tool Cost Ratio)</text>
+  <text x="42" y="272.0" fill="#B09D87" font-family="Inter, system-ui, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, Roboto, sans-serif" font-size="12" text-anchor="middle" transform="rotate(-90 42 272.0)">Task Success Rate</text>
+  <circle cx="740.0" cy="88.0" r="7" fill="#E8BA4E" stroke="#120D0C" stroke-width="2" />
+  <text x="728.0" y="102.0" fill="#F2E7D4" font-family="&#x27;JetBrains Mono&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" text-anchor="end">oracle-contract-visible</text>
+  <circle cx="491.0" cy="88.0" r="5.5" fill="#47B881" stroke="#120D0C" stroke-width="2" />
+  <text x="503.0" y="102.0" fill="#B09D87" font-family="&#x27;JetBrains Mono&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" text-anchor="start">gpt-6.3-astra</text>
+  <line x1="607.0" y1="124.8" x2="607.0" y2="88.0" stroke="#A89480" stroke-width="1.5" opacity="0.65" />
+  <circle cx="607.0" cy="103.3" r="5.5" fill="#A89480" stroke="#120D0C" stroke-width="2" />
+  <text x="619.0" y="118.0" fill="#B09D87" font-family="&#x27;JetBrains Mono&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" text-anchor="start">gpt-6.2-astra</text>
+  <line x1="681.0" y1="141.8" x2="681.0" y2="88.0" stroke="#6CA6CD" stroke-width="1.5" opacity="0.65" />
+  <circle cx="681.0" cy="115.6" r="5.5" fill="#6CA6CD" stroke="#120D0C" stroke-width="2" />
+  <text x="669.0" y="134.0" fill="#B09D87" font-family="&#x27;JetBrains Mono&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" text-anchor="end">qwen35-4b-invpatch-sft</text>
+  <line x1="664.0" y1="172.9" x2="664.0" y2="88.0" stroke="#B088D6" stroke-width="1.5" opacity="0.65" />
+  <circle cx="664.0" cy="124.8" r="5.5" fill="#B088D6" stroke="#120D0C" stroke-width="2" />
+  <text x="652.0" y="150.0" fill="#B09D87" font-family="&#x27;JetBrains Mono&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" text-anchor="end">qwen35-4b-invpatch-rl</text>
+  <line x1="661.7" y1="157.0" x2="661.7" y2="114.3" stroke="#E05A47" stroke-width="1.5" opacity="0.65" />
+  <circle cx="661.7" cy="134.0" r="5.5" fill="#E05A47" stroke="#120D0C" stroke-width="2" />
+  <text x="649.7" y="166.0" fill="#B09D87" font-family="&#x27;JetBrains Mono&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" text-anchor="end">qwen35-9b-invpatch-rl</text>
+  <line x1="682.3" y1="156.2" x2="682.3" y2="107.9" stroke="#47B881" stroke-width="1.5" opacity="0.65" />
+  <circle cx="682.3" cy="134.0" r="5.5" fill="#47B881" stroke="#120D0C" stroke-width="2" />
+  <text x="670.3" y="182.0" fill="#B09D87" font-family="&#x27;JetBrains Mono&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" text-anchor="end">qwen35-9b-invpatch-sft</text>
+  <line x1="575.3" y1="171.6" x2="575.3" y2="88.0" stroke="#A89480" stroke-width="1.5" opacity="0.65" />
+  <circle cx="575.3" cy="134.0" r="5.5" fill="#A89480" stroke="#120D0C" stroke-width="2" />
+  <text x="587.3" y="198.0" fill="#B09D87" font-family="&#x27;JetBrains Mono&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" text-anchor="start">claude-fable-5-2</text>
+  <line x1="579.8" y1="216.8" x2="579.8" y2="121.5" stroke="#6CA6CD" stroke-width="1.5" opacity="0.65" />
+  <circle cx="579.8" cy="164.7" r="5.5" fill="#6CA6CD" stroke="#120D0C" stroke-width="2" />
+  <text x="591.8" y="214.0" fill="#B09D87" font-family="&#x27;JetBrains Mono&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" text-anchor="start">claude-opus-5-5</text>
+  <line x1="507.6" y1="290.4" x2="507.6" y2="149.3" stroke="#B088D6" stroke-width="1.5" opacity="0.65" />
+  <circle cx="507.6" cy="210.7" r="5.5" fill="#B088D6" stroke="#120D0C" stroke-width="2" />
+  <text x="519.6" y="230.0" fill="#B09D87" font-family="&#x27;JetBrains Mono&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" text-anchor="start">claude-sonnet-5-5</text>
+  <line x1="538.0" y1="345.6" x2="538.0" y2="235.2" stroke="#E05A47" stroke-width="1.5" opacity="0.65" />
+  <circle cx="538.0" cy="287.3" r="5.5" fill="#E05A47" stroke="#120D0C" stroke-width="2" />
+  <text x="550.0" y="291.3" fill="#B09D87" font-family="&#x27;JetBrains Mono&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" text-anchor="start">claude-haiku-5-5</text>
+  <line x1="429.8" y1="456.0" x2="429.8" y2="410.0" stroke="#47B881" stroke-width="1.5" opacity="0.65" />
+  <circle cx="429.8" cy="440.7" r="5.5" fill="#47B881" stroke="#120D0C" stroke-width="2" />
+  <text x="441.8" y="444.7" fill="#B09D87" font-family="&#x27;JetBrains Mono&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" text-anchor="start">gpt-6.2-sol</text>
+  <circle cx="740.0" cy="456.0" r="5.5" fill="#A89480" stroke="#120D0C" stroke-width="2" />
+  <text x="728.0" y="450.0" fill="#B09D87" font-family="&#x27;JetBrains Mono&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" text-anchor="end">baseline-normalized-ast-nn</text>
+  <circle cx="740.0" cy="456.0" r="5.5" fill="#6CA6CD" stroke="#120D0C" stroke-width="2" />
+  <text x="728.0" y="434.0" fill="#B09D87" font-family="&#x27;JetBrains Mono&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" text-anchor="end">baseline-public-symptom-p…</text>
+  <circle cx="392.7" cy="456.0" r="5.5" fill="#B088D6" stroke="#120D0C" stroke-width="2" />
+  <text x="404.7" y="428.7" fill="#B09D87" font-family="&#x27;JetBrains Mono&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" text-anchor="start">qwen35-27b-gptq-int4</text>
+  <circle cx="399.4" cy="456.0" r="5.5" fill="#E05A47" stroke="#120D0C" stroke-width="2" />
+  <text x="411.4" y="412.7" fill="#B09D87" font-family="&#x27;JetBrains Mono&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" text-anchor="start">qwen35-35b-a3b-gptq-int4</text>
+  <circle cx="576.6" cy="456.0" r="5.5" fill="#47B881" stroke="#120D0C" stroke-width="2" />
+  <text x="588.6" y="418.0" fill="#B09D87" font-family="&#x27;JetBrains Mono&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" text-anchor="start">gemma-4-e4b-it</text>
+  <circle cx="208.4" cy="456.0" r="5.5" fill="#A89480" stroke="#120D0C" stroke-width="2" />
+  <text x="220.4" y="450.0" fill="#B09D87" font-family="&#x27;JetBrains Mono&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" text-anchor="start">qwen35-9b-base</text>
+  <circle cx="433.1" cy="456.0" r="5.5" fill="#6CA6CD" stroke="#120D0C" stroke-width="2" />
+  <text x="445.1" y="396.7" fill="#B09D87" font-family="&#x27;JetBrains Mono&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" text-anchor="start">qwen35-4b-base</text>
+  <circle cx="740.0" cy="456.0" r="5.5" fill="#B088D6" stroke="#120D0C" stroke-width="2" />
+  <text x="728.0" y="402.0" fill="#B09D87" font-family="&#x27;JetBrains Mono&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" text-anchor="end">baseline-noop</text>
+  <text x="766" y="94" fill="#E8BA4E" font-family="&#x27;JetBrains Mono&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="700" letter-spacing="0.08em">RANKED BY REWARD</text>
+  <circle cx="771" cy="113" r="4" fill="#E8BA4E" />
+  <text x="781" y="116" fill="#F2E7D4" font-family="&#x27;JetBrains Mono&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">oracle-contract-visib…</text>
+  <text x="781" y="130" fill="#B09D87" font-family="&#x27;JetBrains Mono&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5">rew=1.000  cost=611.46</text>
+  <circle cx="771" cy="155" r="4" fill="#47B881" />
+  <text x="781" y="158" fill="#F2E7D4" font-family="&#x27;JetBrains Mono&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">gpt-6.3-astra</text>
+  <text x="781" y="172" fill="#B09D87" font-family="&#x27;JetBrains Mono&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5">rew=0.960  cost=805.0</text>
+  <circle cx="771" cy="197" r="4" fill="#A89480" />
+  <text x="781" y="200" fill="#F2E7D4" font-family="&#x27;JetBrains Mono&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">gpt-6.2-astra</text>
+  <text x="781" y="214" fill="#B09D87" font-family="&#x27;JetBrains Mono&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5">rew=0.942  cost=711.67</text>
+  <circle cx="771" cy="239" r="4" fill="#6CA6CD" />
+  <text x="781" y="242" fill="#F2E7D4" font-family="&#x27;JetBrains Mono&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">qwen35-4b-invpatch-sft</text>
+  <text x="781" y="256" fill="#B09D87" font-family="&#x27;JetBrains Mono&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5">rew=0.923  cost=658.12</text>
+  <circle cx="771" cy="281" r="4" fill="#B088D6" />
+  <text x="781" y="284" fill="#F2E7D4" font-family="&#x27;JetBrains Mono&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">qwen35-4b-invpatch-rl</text>
+  <text x="781" y="298" fill="#B09D87" font-family="&#x27;JetBrains Mono&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5">rew=0.897  cost=676.0</text>
+  <circle cx="771" cy="323" r="4" fill="#E05A47" />
+  <text x="781" y="326" fill="#F2E7D4" font-family="&#x27;JetBrains Mono&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">qwen35-9b-invpatch-rl</text>
+  <text x="781" y="340" fill="#B09D87" font-family="&#x27;JetBrains Mono&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5">rew=0.871  cost=677.75</text>
+  <circle cx="771" cy="365" r="4" fill="#47B881" />
+  <text x="781" y="368" fill="#F2E7D4" font-family="&#x27;JetBrains Mono&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">qwen35-9b-invpatch-sft</text>
+  <text x="781" y="382" fill="#B09D87" font-family="&#x27;JetBrains Mono&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5">rew=0.871  cost=662.62</text>
+  <circle cx="771" cy="407" r="4" fill="#A89480" />
+  <text x="781" y="410" fill="#F2E7D4" font-family="&#x27;JetBrains Mono&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">claude-fable-5-2</text>
+  <text x="781" y="424" fill="#B09D87" font-family="&#x27;JetBrains Mono&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5">rew=0.861  cost=736.46</text>
+  <text x="922" y="508" fill="#916E32" font-family="&#x27;JetBrains Mono&#x27;, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" letter-spacing="0.14em" text-anchor="end">LYDIUS</text>
+</svg>

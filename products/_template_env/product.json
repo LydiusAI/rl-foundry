@@ -1,0 +1,28 @@
+{
+  "slug": "__SLUG__",
+  "name": "__NAME__",
+  "kind": "__KIND__",
+  "version": "0.1.0",
+  "status": "idea",
+  "summary": "__SUMMARY__",
+  "tags": ["__KIND__", "rl-foundry"],
+  "license_code": "Apache-2.0",
+  "license_data": "CC-BY-4.0",
+  "verifier_type": "deterministic_state",
+  "provenance": {
+    "clean_room_attested": true,
+    "origin": "In-house clean-room parametric generator",
+    "external_datasets_used": [],
+    "holdout_commitment_sha256": "pending-private-seed"
+  },
+  "entrypoints": {},
+  "colab": {
+    "recommended_gpu": "T4",
+    "estimated_cu_per_run": 15
+  },
+  "links": {
+    "github": "https://github.com/your-org/rl-foundry/tree/main/products/__SLUG__",
+    "huggingface_dataset": "",
+    "huggingface_model": ""
+  }
+}

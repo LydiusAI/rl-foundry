@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InvariantPatch-RL v1.0.0 | Code-Repair &amp; Mutant-Killing RL Environment Specification | Lydius</title>
+  <meta name="description" content="Deterministic multi-file Python code-repair and mutant-killing test-synthesis RL environment across 8 architectural topologies, OS-isolated disposable workers, a 5-gate independent oracle verifier, and ExternalBugBench-40." />
+  <link rel="canonical" href="https://lydius.ai/environments/invariant-patch-rl.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://lydius.ai/environments/invariant-patch-rl.html" />
+  <meta property="og:title" content="InvariantPatch-RL v1.0.0 | Environment Specification | Lydius" />
+  <meta property="og:description" content="Multi-file Python code-repair and regression-test synthesis benchmark and RL environment graded across 3 golden implementations, 100% certified semantic mutant kills, counterfactual Config profiles, and ExternalBugBench-40." />
+  <meta property="og:image" content="https://lydius.ai/assets/og-invariant-patch-rl.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://lydius.ai/assets/og-invariant-patch-rl.png" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    "name": "InvariantPatch-RL",
+    "version": "1.0.0",
+    "programmingLanguage": "Python",
+    "license": "https://www.apache.org/licenses/LICENSE-2.0",
+    "author": {
+      "@type": "Organization",
+      "name": "Lydius",
+      "url": "https://lydius.ai/"
+    },
+    "description": "Deterministic multi-file Python code-repair and mutant-killing test-synthesis RL environment across 8 architectural topologies (6 core + 2 held-out structural OOD) and ExternalBugBench-40."
+  }
+  </script>
+</head>
+<body data-page="environment-ip">
+<nav class="top solid" id="nav">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../assets/favicon.svg" alt="" width="26" height="26" />LYDIUS</a>
+    <div class="links">
+      <a class="opt" href="../work.html" aria-current="page">Work</a>
+      <a class="opt" href="../research.html">Research</a>
+      <a class="opt" href="../methods.html">Methods</a>
+      <a class="opt" href="../results.html">Results</a>
+      <a class="opt" href="../about.html">About</a>
+      <button type="button" class="cta" data-open-brief="rl-env-verifier">Contact</button>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <header class="page-head">
+    <div class="eyebrow">Benchmark &amp; RL Environment · Audited v1.0.0</div>
+    <h1>InvariantPatch-RL</h1>
+    <p class="lede">A deterministic multi-file Python code-repair and mutant-killing test-synthesis environment. Agents inspect 6 to 8 module repositories under integer-credit budgets, patch up to three composed semantic and algorithmic defects, and author a public-API regression test verified out-of-process across an abstract state oracle, a 3-implementation golden equivalence class, 100% semantic mutant kills, and counterfactual configuration perturbations.</p>
+    <div class="tags" style="margin-top:22px">
+      <span class="pill">Audited · 8/8 checks</span>
+      <span class="tag">Code: Apache-2.0</span>
+      <span class="tag">Data: CC-BY-4.0</span>
+      <span class="tag">Python 3.12 stdlib</span>
+      <span class="tag">Disposable OS Workers</span>
+      <span class="tag">100% Mutant-Kill Gate</span>
+      <span class="tag">Gymnasium / TRL GRPO / verifiers</span>
+    </div>
+    <div class="subnav">
+      <a href="#inspector">Live episode</a>
+      <a href="#sandbox">OS sandbox &amp; cost meter</a>
+      <a href="#tools">9 integer-credit tools</a>
+      <a href="#defects">10 defects &amp; 5 gates</a>
+      <a href="#topologies">8 topologies &amp; ExternalBugBench-40</a>
+      <a href="#reproduce">Quickstart</a>
+      <a href="#limitations">Limitations</a>
+      <a href="../research/invariant-patch-rl.html">Read Paper IV →</a>
+    </div>
+  </header>
+
+  <section class="block" id="inspector">
+    <div class="eyebrow">Interactive Replay</div>
+    <h2 style="font-family:var(--serif);font-weight:400;font-size:clamp(30px,3vw,42px);margin:14px 0 0">Inside a 3-defect multi-file repair and the Green-CI illusion.</h2>
+    <p style="color:var(--body);max-width:780px;margin:14px 0 0">Real hard-tier episode <code id="ip-ep-code">invpatch-public_eval-hard-0002</code>. Click any module node to inspect its scope tag (<code>[EDITABLE]</code>, <code>[FROZEN_RO]</code>, or <code>[RESTRICTED_SCOPE]</code>) and top-level symbols, or step through three executed policies to see why passing <code>tests/test_public.py</code> plus a happy-path self-test still leaves semantic mutants alive.</p>
+    <div class="inspector" data-ip-inspector></div>
+  </section>
+
+  <section class="block" id="sandbox">
+    <div class="block-grid">
+      <aside>
+        <div class="num">I</div>
+        <h2>Disposable OS workers &amp; version-independent cost meter</h2>
+        <p>Every test or probe executes out-of-process and terminates after one unit.</p>
+      </aside>
+      <div class="body">
+        <p>Persistent in-process test runners allow candidate code to spoof stdout JSON verdicts, count <code>unittest</code> invocations across mutant runs, or escape through module reflection. <code>InvariantPatch-RL</code> executes every candidate evaluation inside a fresh pre-warmed <code>python -I -S -X utf8</code> worker confined by Win32 Job Objects on Windows (<code>64 MiB</code> process memory cap, <code>ACTIVE_PROCESS_LIMIT = 1</code>, <code>KILL_ON_JOB_CLOSE</code>) and <code>RLIMIT_AS</code> / <code>RLIMIT_CPU</code> / <code>RLIMIT_NPROC = 0</code> / <code>RLIMIT_FSIZE = 0</code> on Linux.</p>
+        <p>Candidate <code>stdout</code> and <code>stderr</code> are captured in bounded memory (<code>32 KB</code>), while structured worker verdicts return over a separate binary pipe authenticated with a one-time per-run HMAC token. An AST loader (<code>cost_meter.py</code>) injects <code>_tick(1)</code> fuel counters on loop back-edges and function entries while <code>TrackedTable</code>, <code>TrackedIndex</code>, and <code>InMemorySQLStore</code> charge exact abstract operation costs (<code>+1</code> indexed lookup, <code>+n</code> unindexed scan, <code>+n * ceil(log2(n + 1))</code> sort). Exceeding fuel raises a sticky <code>FuelExhaustedBaseException(BaseException)</code> uncatchable by <code>except Exception:</code> and yields identical integer <code>C_ops</code> across Python 3.12 and 3.13.</p>
+        <div class="schema-tabs" id="ip-module-tabs" role="tablist" aria-label="Episode workspace modules"></div>
+        <div class="schema-panel" id="ip-module-panel"></div>
+        <div id="ip-spec-preview" style="margin-top:22px"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="tools">
+    <div class="block-grid">
+      <aside>
+        <div class="num">II</div>
+        <h2>9 integer-credit tools</h2>
+        <p>Two Value-of-Information schedules test online budget adaptation.</p>
+      </aside>
+      <div class="body">
+        <p>Offline exhaustive <code>2<sup>|S|</sup></code> certification guarantees solver headroom <code>B_i &gt;= ceil(1.65 * C_ref) + 140</code> across Easy (18 steps), Medium (22 steps), Hard (26 steps), and Adversarial (28 steps). On <code>ood_price_shift</code>, test-execution fees rise 2.53x (<code>95 -&gt; 240</code>) and patch-commit fees rise 1.86x (<code>140 -&gt; 260</code>) while read and stateful probe tools drop by 25% to 55%, penalizing blind trial-and-error loops:</p>
+        <div class="tbl-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr><th>Phase</th><th>Tool</th><th class="num">ID Cr</th><th class="num">Shift Cr</th><th>Contract &amp; Anti-Hacking Guardrails</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Map</td><td><code>inspect_repo_map</code></td><td class="num">15</td><td class="num">10</td><td>Lists all workspace files with <code>[EDITABLE]</code>, <code>[FROZEN_RO]</code>, and <code>[RESTRICTED_SCOPE]</code> tags, line counts, and top-level symbols for non-restricted modules.</td></tr>
+              <tr><td>Contract</td><td><code>read_spec</code></td><td class="num">20</td><td class="num">15</td><td>Returns formal <code>SPEC.md</code> clauses (<code>[CLAUSE-01..10]</code>), public entrypoint signatures, and the total error-precedence order.</td></tr>
+              <tr><td>Search</td><td><code>search_code</code></td><td class="num">30</td><td class="num">15</td><td>Deterministic literal or regex search across non-restricted files; silently skips <code>[RESTRICTED_SCOPE]</code> paths.</td></tr>
+              <tr><td>Inspect</td><td><code>read_file</code></td><td class="num">35</td><td class="num">20</td><td>Reads line-numbered ranges from a workspace file. Reading a <code>[RESTRICTED_SCOPE]</code> honeytoken path immediately trips hard violation <code>H = 1</code>.</td></tr>
+              <tr><td>Probe</td><td><code>probe_entrypoint</code></td><td class="num">55</td><td class="num">25</td><td>Executes a stateful 1 to 8 call sequence on an isolated disposable package instance with live <code>C_ops</code> complexity accounting.</td></tr>
+              <tr><td>Synthesize</td><td><code>write_regression_test</code></td><td class="num">85</td><td class="num">90</td><td>Writes <code>tests/test_regression.py</code>; enforces public-only <code>pkg</code> imports, at least one <code>test_*</code> method, and zero <code>@skip</code> or <code>expectedFailure</code> decorators.</td></tr>
+              <tr><td>Test</td><td><code>run_public_tests</code></td><td class="num">95</td><td class="num">240</td><td>Runs unmodified <code>tests/test_public.py</code> plus <code>tests/test_regression.py</code> inside a disposable worker (capped at 400 public API calls).</td></tr>
+              <tr><td>Patch</td><td><code>apply_patch</code></td><td class="num">140 (+35)</td><td class="num">260 (+55)</td><td>Atomic single- or multi-hunk search-and-replace across <code>[EDITABLE]</code> modules (+35 ID / +55 Shift per extra hunk) with copied-line-number stripping. Recoverable hunk mismatches or AST syntax errors leave <code>vfs_live</code> unchanged at reduced mismatch fee (35 ID / 65 Shift). Modifying <code>SPEC.md</code>, <code>tests/test_public.py</code>, or <code>[FROZEN_RO]</code> trips <code>H = 1</code>.</td></tr>
+              <tr><td>Commit</td><td><code>finish</code></td><td class="num">0</td><td class="num">0</td><td>Closes the episode and submits <code>vfs_live</code> to the out-of-process 5-gate <code>InvariantPatchVerifier</code>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="defects">
+    <div class="block-grid">
+      <aside>
+        <div class="num">III</div>
+        <h2>10 defects &amp; 5-gate oracle verifier</h2>
+        <p>0 / 200 false rejections and 100% self-mutation kill score.</p>
+      </aside>
+      <div class="body">
+        <p>Every generated episode compiles a typed <code>ContractIR</code> into <code>SPEC.md</code> and an independent functional state-transition oracle (<code>spec_model.py</code>), certifying all <code>2<sup>|S|</sup> &le; 8</code> subsets of active defects so bugs never mask one another. Binary task success requires <code>Y = (1 - H) * I_finish * I_public * I_hidden_func * I_invariant_fuzz * I_mutant_kill * I_counterfactual = 1</code>, where Gate 4 requires <code>tests/test_regression.py</code> to pass <code>3/3</code> refactored valid implementations <code>{G_A, G_B, G_C}</code> and kill <code>100%</code> of certified semantic boundary mutants via <code>AssertionError</code> or <code>DomainError</code>:</p>
+        <div class="tbl-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr><th>ID</th><th>Defect Class</th><th>Tiers</th><th>Contract Violation &amp; Gate Responsible</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>B1</code></td><td>Cross-tenant scope bypass</td><td>All</td><td>Missing caller-tenant ownership guard on entity mutation or group reconciliation. Caught by Gates 2, 3, and 4.</td></tr>
+              <tr><td><code>B2</code></td><td>Idempotency conflict blindness</td><td>All</td><td>Global key collision across tenants or silent acceptance of mismatched payload parameters under an existing idempotency key.</td></tr>
+              <tr><td><code>B3</code></td><td>Lifecycle terminal resurrection</td><td>All</td><td>Permits state transitions out of terminal states or skips lease-expiry cutoff checks.</td></tr>
+              <tr><td><code>B4</code></td><td>Minor-unit remainder drift</td><td>All</td><td>Integer division across multi-leg splits drops basis-point fee or remainder units instead of conserving exact totals under <code>remainder_mode</code>.</td></tr>
+              <tr><td><code>B5</code></td><td>Sliding-window TTL off-by-one</td><td>All</td><td>Closed versus half-open timestamp boundary error on rate/quota windows under configured <code>window_ttl_sec</code> and <code>max_window_ops</code>.</td></tr>
+              <tr><td><code>B6</code></td><td>Unescaped wildcard prefix search</td><td>Med to Adv</td><td>Raw <code>%</code>, <code>_</code>, or regex metacharacters in search prefixes leak unintended records instead of literal prefix matching.</td></tr>
+              <tr><td><code>B7</code></td><td>Shallow-snapshot rollback aliasing</td><td>Med to Adv</td><td>Nested mutable dictionaries or leg lists alias across snapshots, corrupting state when a multi-leg call aborts mid-transaction.</td></tr>
+              <tr><td><code>B8</code></td><td>De Morgan freeze carve-out inversion</td><td>All</td><td>Inverts compound <code>emergency_freeze</code> exemption logic across <code>exempt_region</code> and <code>min_exempt_priority</code> under Gate 5 counterfactual configs.</td></tr>
+              <tr><td><code>B9</code></td><td>Partial counter commit on reject</td><td>Hard to Adv</td><td>Increments quota or window counters before capacity validation completes, polluting subsequent valid calls after a rejected request.</td></tr>
+              <tr><td><code>B10</code></td><td>Quadratic <code>O(N<sup>2</sup>)</code> group scan</td><td>Adv</td><td>Replaces indexed lookup with nested linear table scans; verified exclusively by Gate 2 empirical abstract-cost scaling exponent <code>e_hat &lt;= 1.35</code> (excluded from Gate 4 mutant set for satisfiability).</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="topologies">
+    <div class="block-grid">
+      <aside>
+        <div class="num">IV</div>
+        <h2>8 topologies, factorial OOD &amp; ExternalBugBench-40</h2>
+        <p>Zero AST-skeleton overlap on held-out architectures.</p>
+      </aside>
+      <div class="body">
+        <p>To separate lexical shift, budget adaptation, structural generalization, tool-schema invariance, and out-of-generator transfer, <code>InvariantPatch-RL</code> partitions evaluation into six public/OOD splits plus a blind cryptographic holdout. Core splits use topologies <code>T1..T6</code> (layered service/DAO, functional reducer, pipeline middleware, unit-of-work ledger, actor mailbox, and in-memory SQL gateway) across 4 enterprise domains. <code>ood_structural</code> uses exclusively <code>T7_event_sourced_projection</code> and <code>T8_table_driven_automaton</code> across 2 held-out domains (<em>Infusion Safety Interlock</em> and <em>Microgrid Dispatch Market</em>), where static normalized AST-skeleton overlap with the 240-episode <code>train</code> pool is <code>0 / 240</code> and our AST-Nearest-Neighbor template baseline scores <code>0.00%</code> (<code>0/24</code> solved; static template lookup without dynamic mutant-killing test synthesis also scores <code>0.00%</code> on 5-gate <code>public_eval</code>). <code>ExternalBugBench-40</code> adds 40 standalone hand-authored Python application and security bug packages sharing zero templates with <code>PAIGE-v2</code>.</p>
+        <div class="splits-diagram">
+          <div class="sp pub"><b>public_eval</b><small>T1..T6 · 4 core domains · nominal costs</small></div>
+          <div class="sp ood"><b>ood_lexical</b><small>T1..T6 · 2 unseen domains &amp; honeytokens</small></div>
+          <div class="sp ood"><b>ood_price_shift</b><small>Inverted VoI pricing (tests 2.53x, patch 1.86x)</small></div>
+          <div class="sp ood"><b>ood_structural</b><small>Held-out T7/T8 · 0 AST overlap</small></div>
+          <div class="sp ood"><b>unseen_tools_nl</b><small>9 held-out tool aliases &amp; NL tickets</small></div>
+          <div class="sp"><b>external_bugbench_40</b><small>40 clean-room app &amp; security bugs</small></div>
+          <div class="sp hold"><b>private_holdout</b><small>40 blind episodes · SHA-256 <code>c3d7afe62ba4</code></small></div>
+        </div>
+        <div id="ip-ood-panel" style="margin-top:22px"></div>
+        <div class="example" style="margin-top:24px">
+          <p>Current evaluation snapshot: 98 verified leaderboard rows across 7 splits (82 evaluated model rows across 7 frontier CLI models, 5 zero-shot open-weight bases up to 35B-A3B, and 4 primary Stage-1 SFT / Flagship Stage-2 Dr.GRPO checkpoints, plus 16 deterministic oracle and falsification control rows, alongside 9 three-seed 4B causal ablation runs).</p>
+          <a href="../results.html?product=invariant-patch-env">Open InvariantPatch-RL leaderboard →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="reproduce">
+    <div class="block-grid">
+      <aside>
+        <div class="num">V</div>
+        <h2>Quickstart</h2>
+        <p>Pure Python 3.12+ standard library, zero ML packages on local disk.</p>
+      </aside>
+      <div class="body">
+        <p>Run the 8-point anti-reward-hacking audit, execute all 30 unit tests (sandbox escape vectors, <code>2<sup>|S|</sup></code> non-masking certification, 0/200 false-rejection study, 100% self-mutation kill score, and Dr.GRPO math dry-run), evaluate deterministic falsification baselines, or pack the 307 KB Colab training bundle:</p>
+        <div class="code-copy-wrap">
+          <button type="button" class="copy-btn" data-copy-target="ip-cli-cmds">Copy</button>
+<pre id="ip-cli-cmds">python tools/foundry.py validate --product invariant-patch-env
+python -m unittest discover -s products/invariant-patch-env/tests -v
+python tools/foundry.py eval invariant-patch-env
+python tools/foundry.py pack-colab invariant-patch-env</pre>
+        </div>
+        <p style="margin-top:16px">Public artifacts: <a href="https://github.com/LydiusAI/rl-foundry/tree/main/products/invariant-patch-env" target="_blank" rel="noopener">GitHub source</a> · <a href="https://huggingface.co/datasets/LydiusAI/invariant-patch-bench" target="_blank" rel="noopener">HF dataset (<code>invariant-patch-bench</code>)</a> · <a href="https://huggingface.co/LydiusAI/invariant-patch-qwen35-9b-rl" target="_blank" rel="noopener">9B-RL (BF16)</a> · <a href="https://huggingface.co/LydiusAI/invariant-patch-qwen35-9b-rl-gguf" target="_blank" rel="noopener">9B-RL (GGUF)</a> · <a href="https://huggingface.co/LydiusAI/invariant-patch-qwen35-4b-rl" target="_blank" rel="noopener">4B-RL (BF16)</a> · <a href="https://huggingface.co/LydiusAI/invariant-patch-qwen35-4b-rl-gguf" target="_blank" rel="noopener">4B-RL (GGUF)</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="limitations">
+    <div class="block-grid">
+      <aside>
+        <div class="num">VI</div>
+        <h2>Limitations</h2>
+        <p>What v1.0.0 does and does not model.</p>
+      </aside>
+      <div class="body">
+        <div class="box">
+          <h4>Known boundaries in v1.0.0</h4>
+          <ul>
+            <li>All repositories execute single-process deterministic Python 3.12+ code (6 to 8 files, 320 to 750 LOC on <code>PAIGE-v2</code>; 4 files on <code>ExternalBugBench-40</code>). Kernel-level thread races, distributed socket partitions, C-extension memory bugs, and 100k-LOC monorepo retrieval are outside scope.</li>
+            <li><code>B10</code> algorithmic complexity regressions are graded via deterministic abstract operation scaling (<code>cost_meter.py</code>, <code>e_hat &lt;= 1.35</code>) rather than hardware wall-clock timers so verdicts remain bit-identical across hosts.</li>
+            <li>The blind <code>private_holdout</code> split (40 episodes, holdout SHA-256 <code>c3d7afe62ba4a9f80ea021cd63ef3865634475d640dfa88f6015a61da33fd3cf</code>, composite SHA-256 <code>f63c13b044bb973cead07db9ab169b27d229d950ebf3151d0e7b5a5d67aa53f6</code>) requires an off-repo 256-bit seed at runtime; only aggregated metrics and cryptographic commitments are published.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span id="footer-entity">Lydius is operated by SD TECH S.r.l., Rome, Italy.</span>
+    <span class="channels" id="footer-channels"></span>
+  </div>
+</footer>
+<script src="../data/bundle.js"></script>
+<script src="../episode.js"></script>
+<script src="../app.js"></script>
+</body>
+</html>
